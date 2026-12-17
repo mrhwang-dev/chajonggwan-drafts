@@ -1,0 +1,27 @@
+# 옛 노션(oopy) 주소를 새 쪽으로 보낸다. 형식: 옛 주소  새 주소  상태 코드(301 = 영구 이동)
+# Cloudflare Pages는 리다이렉트를 파일보다 먼저 따른다. 실제 쪽이 있는 주소는 여기에 넣지 않는다.
+# /20s(20대의 서사)와 /info(차종관에 대하여)는 노션에서 옮긴 기록(content/pages)이 같은 주소로 열리므로 넣지 않았다.
+# 옮긴 기록에서 /20s가 빠지면 아래 줄의 # 를 지운다(홈의 스토리라인으로 보냄).
+# /20s  /  301
+# npm run check가 도착 쪽이 있는지, 리다이렉트가 쪽을 가리지 않는지 검사한다.
+
+/whatido        /#now               301
+/whatido/       /#now               301
+/npo            /portfolio/npo/     301
+/npo/           /portfolio/npo/     301
+/journalist     /portfolio/press/   301
+/journalist/    /portfolio/press/   301
+/photographer   /portfolio/photo/   301
+/photographer/  /portfolio/photo/   301
+/service        /work/              301
+/service/       /work/              301
+/donate         /support/           301
+/donate/        /support/           301
+/loveandpeace   /love/              301
+/loveandpeace/  /love/              301
+
+# 2026-12-17 성과보고는 후원하기 쪽 아래로 합쳤고, 연구·발제는 저작으로 옮겼다
+/report          /support/#report    301
+/report/         /support/#report    301
+/portfolio/talk  /portfolio/book/    301
+/portfolio/talk/ /portfolio/book/    301
