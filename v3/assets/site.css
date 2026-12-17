@@ -166,7 +166,9 @@ nav.mn a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
 .cd > a, .cd > div { display: flex; flex-direction: column; gap: 6px; height: 100%; color: inherit; text-decoration: none; }
 .cv { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r); background: var(--surface); outline: 1px solid var(--line); outline-offset: -1px; margin-bottom: 8px; }
 .cv img { width: 100%; height: 100%; object-fit: cover; }
-.nc { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 12px 14px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink-3); }
+.nc { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 14px 16px 16px; }
+.nc .nk { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.nc .nv { font-size: clamp(16px, 1.5vw, 20px); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .cm { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
 .cm .dt { color: var(--ink-2); }
 .xa { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
