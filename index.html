@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>차종관 사이트 2차 시안</title>
-<link rel="icon" href="v2/favicon.svg" type="image/svg+xml">
+<title>차종관 사이트 3차 시안</title>
+<link rel="icon" href="v3/favicon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.290718f4e5.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.11e2e27bea.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
 :root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
 @media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
 * { box-sizing: border-box; }
@@ -15,6 +15,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.
 .w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
 h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
 h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
 p { margin: 0 0 1em; }
 .lead { font-size: 18px; color: var(--ink-2); }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
@@ -26,9 +27,12 @@ a:hover { text-decoration-color: currentColor; }
 .pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
 .pages a { font-weight: 600; font-size: 18px; }
 .pages span { display: block; font-size: 15px; color: var(--ink-3); }
-ul.dots { padding: 0; list-style: none; margin: 0; }
+ul.dots, ol.qs { padding: 0; list-style: none; margin: 0; }
 ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
 ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
 .mark { width: 26px; height: 26px; display: block; margin-bottom: 20px; }
 .foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
 </style>
@@ -36,49 +40,104 @@ ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; wid
 <body>
 <main class="w">
 <svg class="mark" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#ffd84a"><circle r="4.4" cy="-6.2"/><circle r="4.4" cy="-6.2" transform="rotate(72)"/><circle r="4.4" cy="-6.2" transform="rotate(144)"/><circle r="4.4" cy="-6.2" transform="rotate(216)"/><circle r="4.4" cy="-6.2" transform="rotate(288)"/></g><circle r="3.4" fill="#17181b"/><circle r="1.7" fill="#ffd84a"/></svg>
-<h1>차종관 사이트 2차 시안</h1>
-<p class="lead">1차 시안 A를 바탕으로 다시 만들었습니다. 글자는 고딕 한 가지(원티드 산스)만 쓰고, 색은 미색 바탕과 먹색 글자에 노란 꽃 하나만 남겼습니다. 펼쳐 보기 단추는 모두 없앴습니다. 쪽이 길어져도 글이 처음부터 끝까지 다 보입니다.</p>
+<h1>차종관 사이트 3차 시안</h1>
+<p class="lead">보내 주신 의견을 반영해 2차 시안을 고쳤습니다. 글꼴과 색은 그대로 두고, 메뉴와 쪽 구성, 글을 바꿨습니다.</p>
 <p>쪽마다 주소가 따로 있습니다. 번호를 붙여 의견을 주시면 그대로 고치겠습니다.</p>
 
-<h2>쪽 목록 17쪽</h2>
+<h2>이번에 바뀐 것</h2>
+<ul class="dots">
+<li>위 메뉴의 '외주용역 의뢰' 자리를 '연락하기'로 바꿨습니다. '외주의뢰'는 화면 아래 '후원하기' 옆으로 옮겼습니다.</li>
+<li>성과보고를 후원하기 쪽 아래로 합쳤습니다. 구글 캘린더 대신 소식에 올라온 글을 달마다 묶어 보여 줍니다. 개인 일정은 드러나지 않습니다.</li>
+<li>홈 첫 화면에 종관 님 사진을 화면 폭 가득 깔았습니다. 언론보도는 최근 6건, 최근 소식은 16건을 썸네일과 함께 보여 줍니다.</li>
+<li>보도자료를 뺀 취재기사와 종관 님이 나온 언론보도를 한 건씩 게시글로 만들었습니다. 지금 게시글은 687건입니다. 게시글마다 기사 첫머리, 사진, 원문 링크가 있습니다.</li>
+<li>소식에서 단체를 옆으로 밀어 고르는 줄을 넣었습니다. 단체가 늘어나도 한 줄로 넘겨 볼 수 있습니다.</li>
+<li>매체 이름을 합쳤습니다. 뉴스통은 뉴스토마토, 오마이스타는 오마이뉴스, 쿡깸은 쿠키뉴스로 적었습니다. 틈새꽃·공익저널로 쓴 글은 틈새꽃, 토끼풀신문 글은 기고로 적었습니다.</li>
+<li>포트폴리오를 공익활동, 기사, 사진, 저작 네 쪽으로 나눴습니다. 쪽마다 주소가 있어 기사만, 사진만 따로 보낼 수 있습니다. 연구는 뺐고, 저작에 저술·정책 제안·PT·발제를 모았습니다.</li>
+<li>공익활동 9곳을 문제의식, 한 일, 바뀐 것, 앞으로 순서로 다시 썼습니다.</li>
+<li>스토리라인을 '20대의 서사'를 바탕으로 13장으로 길게 다시 썼습니다.</li>
+<li>사랑과 평화를 포스트잇 판으로 바꿨습니다. 사진을 누르면 뒷면의 글이 나옵니다. 사진이 없는 글은 쪽지로 붙였습니다.</li>
+<li>사실은 그대로 두고, 모든 글을 존댓말로 다듬었습니다. 알려 주신 숫자와 직함(아카데미 9개 기수 1만 명 이상, 손편지 밴드 약 3,500명, 대언넷 집행위원장, 십시일밥 봉사자 연 200명, 대학언론법 윤영덕·정을호 의원 발의)을 고쳤습니다. 중부일보 칼럼은 뺐습니다.</li>
+<li>이력을 숨기는 기능을 넣었습니다. 숨긴 이력은 사이트에서만 빠지고 기록 파일은 남습니다. 숨기고 싶은 것이 있으면 알려 주세요.</li>
+</ul>
+
+<h2>쪽 목록 18쪽</h2>
 <ol class="pages">
-<li><div><a href="v2/">홈</a><span>소개, 현재 하고 있는 것, 스토리라인, 언론보도, 최근 소식, 연락</span></div></li>
-<li><div><a href="v2/portfolio/">포트폴리오 전체</a><span>공익활동부터 저술까지 다섯 분야를 한 쪽에</span></div></li>
-<li><div><a href="v2/portfolio/npo/">포트폴리오 · 공익활동</a><span>단체마다 설립 배경, 프로젝트, 임팩트, 비전</span></div></li>
-<li><div><a href="v2/portfolio/press/">포트폴리오 · 기자</a><span>연재와 매체별 기사 목록</span></div></li>
-<li><div><a href="v2/portfolio/photo/">포트폴리오 · 사진</a><span>사진 현장 목록</span></div></li>
-<li><div><a href="v2/portfolio/photo/march/">사진 현장 · 행진이 끝나고 난 뒤</a><span>현장 한 곳의 사진 전체</span></div></li>
-<li><div><a href="v2/portfolio/talk/">포트폴리오 · 연구·발제</a><span>연구, 정책, PT, 발제</span></div></li>
-<li><div><a href="v2/portfolio/book/">포트폴리오 · 저술</a><span>책</span></div></li>
-<li><div><a href="v2/news/">소식</a><span>기사와 활동 249건, 분류·단체·검색으로 거르기</span></div></li>
-<li><div><a href="v2/love/">사랑과 평화</a><span>좋아하는 것들</span></div></li>
-<li><div><a href="v2/career/">커리어 플랜</a><span>생각과 관심, 신념, 커리어 목표, 사회변화 비전</span></div></li>
-<li><div><a href="v2/support/">후원하기</a><span>후원 계좌, 후원이 필요한 이유, 후원금 사용처</span></div></li>
-<li><div><a href="v2/report/">성과보고</a><span>달마다 한 일을 달력으로</span></div></li>
-<li><div><a href="v2/contact/">연락</a><span>이메일과 SNS</span></div></li>
-<li><div><a href="v2/work/">외주용역 의뢰</a><span>강의, 촬영, 엽서</span></div></li>
-<li><div><a href="v2/archive/">노션에서 옮긴 기록</a><span>옛 노션 쪽 383개 목록</span></div></li>
-<li><div><a href="v2/info/">옮긴 기록 한 쪽 · 차종관에 대하여</a><span>옮긴 쪽 하나가 보이는 모양</span></div></li>
+<li><div><a href="v3/">홈</a><span>첫 화면 사진, 지금 하는 일, 스토리라인, 언론보도 6건, 최근 소식 16건, 연락하기</span></div></li>
+<li><div><a href="v3/portfolio/">포트폴리오 전체</a><span>네 분야를 한 쪽에</span></div></li>
+<li><div><a href="v3/portfolio/npo/">포트폴리오 · 공익활동</a><span>단체마다 문제의식, 한 일, 바뀐 것, 앞으로</span></div></li>
+<li><div><a href="v3/portfolio/press/">포트폴리오 · 기사</a><span>분야별 대표 기사와 매체별 전체 기사</span></div></li>
+<li><div><a href="v3/portfolio/photo/">포트폴리오 · 사진</a><span>사진 현장 목록</span></div></li>
+<li><div><a href="v3/portfolio/photo/march/">사진 현장 · 행진이 끝나고 난 뒤</a><span>현장 한 곳의 사진 전체</span></div></li>
+<li><div><a href="v3/portfolio/book/">포트폴리오 · 저작</a><span>저술, 정책 제안, PT, 발제</span></div></li>
+<li><div><a href="v3/news/">소식</a><span>기사와 활동 861건, 분류·단체·검색으로 거르기</span></div></li>
+<li><div><a href="v3/news/2024-02-02-7d3bc7/">게시글 예시 · 기사</a><span>쿠키뉴스, 「이상헌 의원의 ‘게임 정치’ 소회를 묻다」</span></div></li>
+<li><div><a href="v3/news/2026-11-04-b200b5/">게시글 예시 · 언론보도</a><span>아주경제, 학도호국단 학칙 기사에 실린 코멘트</span></div></li>
+<li><div><a href="v3/love/">사랑과 평화</a><span>포스트잇 판. 사진을 누르면 글이 나옵니다</span></div></li>
+<li><div><a href="v3/career/">커리어 플랜</a><span>인스타그램 기록을 받으면 새로 씁니다</span></div></li>
+<li><div><a href="v3/support/">후원하기 · 성과보고</a><span>후원 계좌, 함께하는 단체 후원, 달마다 한 일</span></div></li>
+<li><div><a href="v3/contact/">연락하기</a><span>이메일과 SNS</span></div></li>
+<li><div><a href="v3/work/">외주의뢰</a><span>강의와 촬영</span></div></li>
+<li><div><a href="v3/archive/">노션에서 옮긴 기록</a><span>옛 노션 쪽 383개 목록</span></div></li>
+<li><div><a href="v3/info/">옮긴 기록 한 쪽 · 차종관에 대하여</a><span>옮긴 쪽 하나가 보이는 모양</span></div></li>
+<li><div><a href="v3/support/#report">성과보고로 바로 가기</a><span>옛 성과보고 주소로 들어와도 이곳으로 옵니다</span></div></li>
 </ol>
+
+<h2>확인해 주세요</h2>
+<p>원문끼리 다르거나 원문에 없는 내용입니다. 지금은 아래처럼 적어 두었습니다.</p>
+<ol class="qs">
+<li><div>첫 화면 사진으로 대학알리 행사에서 마이크를 들고 말하는 사진을 골랐습니다. 다른 사진이 좋으시면 알려 주세요.</div></li>
+<li><div>기자 이름으로 찾은 기사는 1,359건으로, 말씀하신 650여 건보다 많았습니다. 쿠키뉴스 기자 목록 하나에만 749건이 있고, 그 가운데 394건이 업체 발표를 옮긴 보도자료였습니다. 보도자료 469건은 뺐습니다. 외신을 옮긴 기사 144건과 사진 기사 74건은 기록에만 넣고 사이트에서는 숨겼습니다. 이 둘도 보이게 할까요?</div></li>
+<li><div>종관 님인지 동명이인인지 확실하지 않은 기사 4건을 숨겨 두었습니다. 오마이뉴스 「이런 사연 때문에... 화장실에 '망치' 가져다 두는 청년들」(2023년 6월), 쿠키뉴스 「우리 동거합니다」(2023년 2월), MTN 나라사랑카드 입찰 기사(2024년 8월), 한겨레 언론인 시국선언 기사(2024년 12월, 서명 명단)입니다. 종관 님이 맞으면 알려 주세요.</div></li>
+<li><div>불씨 인원은 대언넷 결과보고서의 "180여 명(누적 270여 명)"을 따라 "누적 270여 명"으로 적었습니다. 스토리라인 8장의 "18인의 동료와 함께 800만 원의 후원금을 유치"에서 18인은 결과보고서에서 찾지 못했습니다. 맞는 숫자인지 봐 주세요.</div></li>
+<li><div>불씨에서 고대신문은 주최·주관 기관인가요, 후원 기관인가요? 콘퍼런스 쪽 글을 따라 주최·주관으로 적었습니다.</div></li>
+<li><div>교육부 대응 방침을 받은 때가 2022년 12월인가요, 2023년인가요? 지금은 날짜 없이 적었습니다.</div></li>
+<li><div>스토리라인 4장에 "쿠키뉴스 청년기자단은 6기째 이어졌습니다"라고 적혀 있습니다. 지금은 몇 기인가요?</div></li>
+<li><div>웰엔딩의 직함과 기간, 그리고 이미 세웠는지 세울 예정인지 알려 주세요.</div></li>
+<li><div>와이라노는 지금 만들고 있나요, 구상 단계인가요? 지금은 "제작합니다"로 적었습니다.</div></li>
+<li><div>대학알리 2019년 직함을 "대표이자 발행인"과 "이사회 대표" 가운데 무엇으로 맞출까요?</div></li>
+<li><div>학생자치전환을위한모임은 2020년 12월에 시작했나요, 2021년에 시작했나요?</div></li>
+<li><div>'2026 대학언론인 콘퍼런스: 도약'은 2026년 3월에 열렸나요?</div></li>
+<li><div>스토리라인 2장은 2016–2017년으로 잡았습니다. 이 장의 "대학 본부의 일방적인 학사구조 개편"이 2018년 규탄대회 때 일과 같은지, 2016년 카드 사진을 이 장에 둔 것이 맞는지 봐 주세요.</div></li>
+<li><div>스토리라인 6장(반지하 침수)은 바깥 기사에 나온 사실만 짧게 적었습니다. 따로 쓰신 글이 있으면 그 글로 바꾸겠습니다.</div></li>
+</ol>
+
+<h2>물어보신 것</h2>
+<h3>Cloudflare Pages 무료로 하루 방문자 몇 명까지 되나요?</h3>
+<p>이 사이트는 미리 만들어 둔 쪽을 그대로 내보내는 정적 사이트입니다. Cloudflare Pages 무료 요금제에서 정적 파일 요청은 횟수 제한 없이 무료여서, 방문자 수로 정해진 한도가 없습니다. 하루에 몇 명이 와도 요금이 붙지 않습니다.</p>
+<p>한도가 있는 것은 따로 있습니다. 한 달에 다시 올리기 500번, 사이트 하나에 파일 2만 개, 파일 하나에 25MB입니다. 지금 사이트는 파일 3,328개라 넉넉합니다. 나중에 서버에서 돌아가는 기능을 붙이면 그 기능만 하루 10만 번 요청까지 무료입니다.</p>
+<h3>Claude를 프리미엄 시트로 올려야 하나요?</h3>
+<p>지금은 스탠다드로 충분하다고 봅니다. 스탠다드 시트에도 Claude Code가 들어 있어 휴대폰 앱의 Code 탭으로 사이트에 글을 올릴 수 있습니다. 쓸 수 있는 양은 개인 Pro 요금제의 1.25배이고, 프리미엄은 Pro의 6.25배입니다.</p>
+<p>한 달쯤 써 보시고 사용량 한도 안내가 자주 뜨면 그때 한 자리만 프리미엄으로 올리시면 됩니다. 시트 종류는 팀 소유자(Owner)가 바꿀 수 있습니다.</p>
+<h3>'B안(전용 올리기 화면)… 구글 포토 선택창이 꼭 필요할 때만'은 무슨 뜻인가요?</h3>
+<p>기획안에서 글과 사진을 올리는 길을 두 가지로 잡았습니다. A안은 휴대폰 Claude 앱의 Code 탭에 기사 링크나 드라이브 사진 폴더 주소를 붙이고 "올려줘"라고 쓰는 방식입니다. 이 길은 이미 만들어 두었습니다. B안은 사이트 안 비밀 주소에 글상자와 사진 넣는 칸이 있는 화면을 따로 만드는 방식입니다.</p>
+<p>B안이 꼭 필요한 경우는 하나입니다. 휴대폰 구글 포토 앨범에서 사진을 바로 고르고 싶을 때입니다. 구글 포토는 2025년 3월부터 바깥 프로그램이 앨범을 읽지 못하게 바뀌었습니다. 구글이 띄우는 사진 선택창을 써야 하는데, 이 창을 붙이려면 B안 같은 화면이 있어야 합니다. 사진을 드라이브 폴더에 넣어 주신다면 B안은 만들지 않아도 됩니다.</p>
+<h3>Buffer</h3>
+<p>처음에는 Buffer 없이 시작하겠습니다. 게시글을 올리면 페이스북·인스타그램·X에 붙여 넣을 글을 채널마다 따로 만들어 보여 드립니다. 복사해서 올리시면 됩니다. 이 기능은 만들어 두었습니다. 번거로워지면 그때 Buffer 무료 요금제를 연결하겠습니다.</p>
+<h3>커리어 플랜은 홈 끝에 둘까요, 따로 둘까요?</h3>
+<p>따로 두는 편을 권합니다. 신념과 관심을 다루는 글이라 길어지고, 승인을 받아 고칠 일도 잦기 때문입니다. 대신 홈 스토리라인 끝에 "앞으로의 계획은 커리어 플랜에" 링크를 달아 이어지게 했습니다.</p>
+
+<h2>보내 주시면 넣겠습니다</h2>
+<ul class="dots">
+<li>구글 드라이브 사진 폴더(보기 권한): 외주와 취재 현장 사진을 사진 포트폴리오에 넣습니다.</li>
+<li>인스타그램 기록 내보내기 파일: 커리어 플랜을 새로 씁니다. 매우 민감한 표현은 빼고, 올리기 전에 승인을 받겠습니다.</li>
+<li>크몽 상품 주소: 외주의뢰 쪽에 '크몽에서 의뢰하기' 단추가 생깁니다.</li>
+<li>새로 만드실 페이스북 페이지와 인스타그램 프로페셔널 계정 주소: 연락하기 쪽과 SNS 글 만들기에 넣습니다.</li>
+<li>빠진 기사 주소: 쿠키뉴스 공동 취재 기사는 대표 기자 이름으로만 잡혀 빠진 것이 있을 수 있습니다.</li>
+<li>가비아 계정은 도메인을 옮기는 날 필요합니다. 그 전에는 보내지 않으셔도 됩니다.</li>
+</ul>
 
 <h2>의견 주실 때</h2>
 <ul class="dots">
-<li>"3번, 대학알리 칸 사진이 너무 작음"처럼 번호와 함께 적어 주시면 됩니다.</li>
+<li>"9번, 사진이 너무 작음"처럼 번호와 함께 적어 주시면 됩니다.</li>
 <li>휴대폰과 컴퓨터에서 배치가 다릅니다. 둘 다 봐 주시면 좋습니다.</li>
 <li>휴대폰이나 컴퓨터를 어두운 화면으로 설정해 두셨다면 사이트도 어두운 색으로 보입니다.</li>
-<li>글은 모두 chajonggwan.me와 노션 원문에서 옮겼습니다. 고칠 문장이 있으면 그것도 같이 알려 주세요.</li>
-</ul>
-
-<h2>맞는 숫자를 알려 주세요</h2>
-<p>같은 성과가 쪽마다 다르게 적혀 있습니다. 어느 쪽이 맞는지 알려 주시면 한 가지로 맞추겠습니다.</p>
-<ul class="dots">
-<li>대학언론인 아카데미: 공익활동 쪽에는 "4개 기수 동안 8,000명", 홈 스토리라인에는 "8개 기수 동안 누적 1만 명"</li>
-<li>손편지 밴드: 사랑과 평화 쪽에는 "3500명을 모객", 옛 노션의 '네이버 BAND 동아리 서포터즈' 쪽에는 "최대 회원 3,000명"</li>
+<li>합치거나 빼야 할 게시글이 있으면 소식 쪽의 제목을 그대로 적어 주세요.</li>
 </ul>
 
 <h2>이전 자료</h2>
 <ul class="dots">
-<li><a href="plan.html">사이트 기획안</a> · 정할 것과 처음 채우기 목록도 여기 있습니다</li>
+<li><a href="v2/">2차 시안</a></li>
+<li><a href="plan.html">사이트 기획안</a> · 글과 사진을 올리는 길, 정할 것 목록</li>
 <li><a href="a/">1차 시안 A · 밤 아스팔트와 틈새꽃</a></li>
 <li><a href="b/">1차 시안 B · 대자보 벽</a></li>
 <li><a href="c/">1차 시안 C · 대학신문 1면</a></li>
