@@ -7,7 +7,7 @@
 <title>차종관 사이트 6차 시안</title>
 <link rel="icon" href="v6/favicon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.196f77bc22.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.f9715015aa.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
 :root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
 @media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
 * { box-sizing: border-box; }
@@ -41,6 +41,13 @@ ol.todo b { font-weight: 600; }
 ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
 .mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
 .foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
 </style>
 </head>
 <body>
@@ -193,6 +200,17 @@ ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
 <li>"쪽 목록 2번, 날짜가 틀림"처럼 번호와 함께 적어 주시면 됩니다.</li>
 <li>휴대폰과 컴퓨터에서 배치가 다릅니다. 둘 다 봐 주시면 좋습니다.</li>
 </ul>
+
+<h2>사용한 토큰과 금액</h2>
+<table class="cost">
+<thead><tr><th scope="col">도구</th><th scope="col">토큰</th><th scope="col">금액</th></tr></thead>
+<tbody>
+<tr><th scope="row">Claude Code</th><td>7억 8,332만</td><td>428달러</td></tr>
+<tr><th scope="row">Codex</th><td>9,896만</td><td>75달러</td></tr>
+<tr><th scope="row">agy</th><td>1억 1,435만</td><td>58달러</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">합계</th><td>9억 9,663만</td><td>561달러<small>약 75만 원</small></td></tr></tfoot>
+</table>
 
 <h2>이전 자료</h2>
 <ul class="dots">
