@@ -22,16 +22,22 @@
     if (box.dataset.ready) return; box.dataset.ready = 1;
     const KEYS = ['area', 'kind', 'year', 'org'];
     const qs = new URLSearchParams(location.search);
-    const st = { q: '', page: Math.max(1, parseInt(qs.get('page'), 10) || 1), more: false };
+    const st = { q: qs.get('q') || '', page: Math.max(1, parseInt(qs.get('page'), 10) || 1), more: false };
     KEYS.forEach(k => { st[k] = qs.get(k) || '전체'; });
+    for (const sel of $$('select[data-sel]', box)) {
+      const k = sel.dataset.sel;
+      if (![...sel.options].some(o => o.value === st[k])) st[k] = '전체';
+    }
+    if (!$$('button[data-area]', box).some(b => b.dataset.area === st.area)) st.area = '전체';
     const data = $$('[data-list] > li', box).map(li => ({ li, area: li.dataset.area, kind: li.dataset.kind, year: li.dataset.year, org: li.dataset.org.split('|'), text: li.dataset.text }));
     const orgs = $$('[data-orgs] > li', box), orgMore = $('[data-orgmore]', box), note = $('[data-orgnote]', box);
     const PAGE = 40, list = $('[data-list]', box), pager = $('[data-pager]', box);
     const fit = (d, k) => st[k] === '전체' || (k === 'org' ? d.org.includes(st[k]) : d[k] === st[k]);
-    const pass = (d, skip) => KEYS.every(k => k === skip || fit(d, k)) && (!st.q || d.text.includes(st.q));
+    const pass = (d, skip) => KEYS.every(k => k === skip || fit(d, k)) && (!st.q || d.text.includes(st.q.trim().toLowerCase()));
     const save = () => {
       const p = new URLSearchParams();
       KEYS.forEach(k => st[k] !== '전체' && p.set(k, st[k]));
+      if (st.q) p.set('q', st.q);
       if (st.page > 1) p.set('page', st.page);
       const s = p.toString();
       history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
@@ -80,12 +86,16 @@
       if (note) { note.classList.toggle('hide', st.org === '전체'); $('span', note).textContent = st.org === '전체' ? '' : `단체: ${st.org}`; }
       pager.innerHTML = pageBtns(pages);
       save();
-      if (scroll) list.scrollIntoView({ block: 'start', behavior: calm() });
+      if (scroll) {
+        $('li:not(.hide) a', list)?.focus({ preventScroll: true });
+        list.scrollIntoView({ block: 'start', behavior: calm() });
+      }
     };
     box.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || b.disabled) return;
       if (b.dataset.page) { st.page = +b.dataset.page; apply(true); return; }
-      if (b.dataset.orgmore != null) { st.more = true; apply(false); return; }
+      if (b.dataset.orgmore != null) { const first = $('li.hide a', orgMore.closest('section'));
+        st.more = true; apply(false); first?.focus(); return; }
       if (b.dataset.area != null) { st.area = b.dataset.area; st.page = 1; apply(false); return; }
       if (b.dataset.org != null) { st.org = '전체'; st.page = 1; apply(false); }
     });
@@ -94,7 +104,11 @@
       st[s.dataset.sel] = s.value; st.page = 1; apply(false);
     });
     const q = $('#nq', box);
-    if (q) q.addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); st.page = 1; apply(false); });
+    if (q) {
+      q.value = st.q;
+      q.addEventListener('input', () => { st.q = q.value; st.page = 1; apply(false); });
+      addEventListener('pageshow', () => { q.value = st.q; });
+    }
     apply(false);
   }
 
@@ -111,8 +125,14 @@
       pick(b.dataset.cat);
       history.replaceState(null, '', location.pathname + location.search + (b.dataset.cat === '전체' ? '' : '#c-' + encodeURIComponent(b.dataset.cat)));
     });
-    const h = decodeURIComponent(location.hash.replace(/^#c-/, ''));
-    if (h && secs.some(s => s.dataset.cat === h)) pick(h);
+    const syncCategory = () => {
+      let h = '';
+      try { h = decodeURIComponent(location.hash.replace(/^#c-/, '')); }
+      catch { /* 잘못 인코딩된 주소는 전체 사진을 보여 준다. */ }
+      pick(secs.some(s => s.dataset.cat === h) ? h : '전체');
+    };
+    syncCategory();
+    if (!DATA.preview) addEventListener('hashchange', syncCategory);
   }
 
   // ---- 성과보고 달력 ----
@@ -159,7 +179,14 @@
       const b = e.target.closest('button'); if (!b || b.disabled) return;
       if (b.dataset.m) { mi = Math.min(months.length - 1, Math.max(0, mi + Number(b.dataset.m))); sel = null; draw(); }
       else if (b.dataset.d) { sel = sel === b.dataset.d ? null : b.dataset.d; draw(); }
-      else if (b.dataset.all != null) { sel = null; draw(); }
+      else if (b.dataset.all != null) {
+        const previous = sel;
+        sel = null; draw();
+        $(`[data-d="${previous}"]`, grid)?.focus();
+        return;
+      } else return;
+      const target = b.dataset.m ? `[data-m="${b.dataset.m}"]:enabled` : `[data-d="${b.dataset.d}"]`;
+      ($(target, grid) || $('[data-m]:enabled', grid))?.focus();
     });
     draw();
   }
