@@ -7,7 +7,7 @@
 <title>차종관 사이트 7차 시안</title>
 <link rel="icon" href="v7/favicon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.17e255776b.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.b359b81807.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
 :root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
 @media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
 * { box-sizing: border-box; }
@@ -184,7 +184,8 @@ table.cost small { display: block; font-size: 15px; font-weight: 400; color: var
 </ul>
 <h3>계정이나 키가 있어야 하는 것</h3>
 <ul class="dots">
-<li><b>정식 사이트 열기</b>시안은 지금 황치웅 계정에 있습니다. 승인하신 내용을 1~2분 안에 사이트에 반영하는 기능을 만들었습니다. 매주 월요일 새벽에 자동으로 백업하는 기능도 마련했습니다. 다만 차종관 님 명의의 GitHub와 Cloudflare 계정이 없어 켜지 못했습니다. 두 계정을 만들고 황치웅을 협업자로 초대해 주시면 연결하고 시험하겠습니다.</li>
+<li><b>정식 사이트 열기</b>시안은 지금 황치웅 계정에 있습니다. 승인하신 내용을 1~2분 안에 사이트에 반영하는 기능을 만들었습니다. 매주 월요일 새벽에 사이트 전체를 구글 드라이브에 백업하는 기능도 마련했습니다. 다만 차종관 님 명의의 GitHub와 Cloudflare 계정이 없어 켜지 못했습니다. 두 계정을 만들고 황치웅을 협업자로 초대해 주시면 연결하고 시험하겠습니다.</li>
+<li><b>구글 드라이브 백업 켜기</b>GitHub 저장소가 생기면 컴퓨터 앞에서 10분쯤 함께 설정합니다. 차종관 님 구글 계정으로 '허용'을 한 번 누르고 GitHub에 비밀값 세 개를 넣습니다. 비밀값은 저장소 주인만 넣을 수 있어 차종관 님 계정으로 해야 합니다. 백업이 실패했을 때 오는 알림 메일은 이 설정을 처음 올린 계정으로 갑니다. 그래서 처음 올리는 일도 차종관 님 계정으로 하겠습니다.</li>
 <li><b>휴대폰에서 직접 올리기</b>위 계정으로 옮길 때 휴대폰 Claude 앱에서 올리는 방법을 함께 맞춰 드리겠습니다.</li>
 <li><b>chajonggwan.me 주소 옮기기</b>주소를 새 사이트로 옮기고 oopy를 해지하는 일은 시안을 확정하고 계정을 연결한 뒤에 합니다. 옮기는 날 가비아 계정이 필요합니다.</li>
 <li><b>구글 드라이브 사진과 유튜브 검색</b>드라이브 폴더에서 사진을 가져오는 도구는 있지만 Google API 키가 없어 실제 폴더로는 아직 써 보지 못했습니다. 유튜브에서 '차종관'을 검색해 새 영상을 모으는 일도 이 키가 있어야 합니다. 정식 운영 계정 명의로 키를 만들면 두 가지를 켜겠습니다. 드라이브 폴더가 바뀔 때마다 저절로 맞추는 일은 매주 자동 실행을 켤 때 함께 붙이겠습니다.</li>
@@ -228,6 +229,7 @@ table.cost small { display: block; font-size: 15px; font-weight: 400; color: var
 <li><b>페이스북 자료</b> 12월 20일에 잘 받았습니다. 메시지는 열지 않았습니다. 할 일 목록에서 뺐습니다.</li>
 <li><b>네이버 인물정보</b> 고치지 않으셔도 된다고 하셔서 할 일 목록에서 뺐습니다.</li>
 <li><b>커리어 플랜 문장 고르기</b> 문장 번호를 없앴습니다. 빼고 싶은 내용이 있으면 주제 이름으로 알려 주세요.</li>
+<li><b>구글 드라이브 백업</b> 처음에는 옛 노션 백업을 말씀하신 줄 알았습니다. 새 홈페이지를 정기적으로 백업하는 기능을 만들었습니다. 매주 월요일 새벽 3시에 사이트 전체를 zip 파일 하나로 묶어 구글 드라이브의 '차종관 홈페이지 백업' 폴더에 올립니다. 기록, 쪽 글, 사진 원본, 엑셀에서 열리는 기록 목록이 들어갑니다. 폴더에는 최근 8개(두 달 치)가 남습니다. 더 오래된 것은 휴지통으로 갑니다. 오래 두실 백업은 폴더 밖으로 옮기시면 지워지지 않습니다. 한 개가 약 230MB라 드라이브 공간을 2.5GB 안팎 씁니다. 드라이브 권한은 이 도구가 만든 파일만 다루는 범위로 받아서 다른 파일은 보지 못합니다. 가짜 드라이브 서버로만 시험했습니다. 켜는 방법은 위 '계정이나 키가 있어야 하는 것'에 적었습니다.</li>
 <li><b>사이트 전체 JSON</b> 위 '그 밖'에 적은 대로 모든 쪽 아래에서 내려받을 수 있습니다.</li>
 </ul>
 
@@ -395,11 +397,11 @@ table.cost small { display: block; font-size: 15px; font-weight: 400; color: var
 <table class="cost">
 <thead><tr><th scope="col">도구</th><th scope="col">토큰</th><th scope="col">금액</th></tr></thead>
 <tbody>
-<tr><th scope="row">Claude Code</th><td>10억 1,866만</td><td>524달러</td></tr>
-<tr><th scope="row">Codex</th><td>1억 8,487만</td><td>141달러</td></tr>
-<tr><th scope="row">agy</th><td>3억 3,218만</td><td>136달러</td></tr>
+<tr><th scope="row">Claude Code</th><td>10억 3,509만</td><td>532달러</td></tr>
+<tr><th scope="row">Codex</th><td>1억 8,550만</td><td>142달러</td></tr>
+<tr><th scope="row">agy</th><td>3억 3,465만</td><td>138달러</td></tr>
 </tbody>
-<tfoot><tr><th scope="row">합계</th><td>15억 3,570만</td><td>801달러<small>약 107만 원</small></td></tr></tfoot>
+<tfoot><tr><th scope="row">합계</th><td>15억 5,524만</td><td>813달러<small>약 108만 원</small></td></tr></tfoot>
 </table>
 <!--COST:END-->
 
