@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 8차 시안 · 답해 주실 것</title>
+<link rel="icon" href="v8/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.8e26eaf704.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 4px 0; font-size: 16px; break-inside: avoid; }
+</style>
+</head>
+<body>
+<main class="w">
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f2023"/><g fill="none" stroke="#ffd84a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 10H55V55"/><path d="M17.5 16V20"/><path d="M10 24.5H25M17.5 25.5L11 46M14.25 35.75L25 46"/><path d="M31 24.5H46M38.5 25.5L32 46M35.25 35.75L46 46"/></g></svg>
+<p class="back"><a href="./">← 8차 시안 첫 쪽</a></p>
+<h1>답해 주실 것</h1>
+<p class="lead">아직 답하지 않으셨거나 다시 여쭙는 것을 모았습니다. 시간 나실 때 묶음 이름과 번호로 답해 주시면 됩니다. 답을 받은 것은 다음 시안부터 이 목록에서 뺍니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#dates">소속 날짜</a></li>
+<li><a href="#oldsite">옛 홈페이지 기록</a></li>
+<li><a href="#remember">기억나시면 알려 주실 것</a></li>
+<li><a href="#again">다시 여쭙는 것</a></li>
+<li><a href="#review">검토 목록에서 고르실 것</a></li>
+<li><a href="#worldgov">세계 정부 구상 문답</a></li>
+</ol></nav>
+
+<h2 id="dates">소속 날짜</h2>
+<p>소속마다 들어가고 나온 날을 게시글로 만들다가 날짜를 정하지 못한 것입니다. 달만 알려 주셔도 됩니다.</p>
+<ol class="todo">
+<li><div><b>투더문과 '데스크는 나가있어'</b><span>두 밴드 모두 언제부터 언제까지 하셨는지 알려 주세요. 지금은 기간 없이 적었습니다.</span></div></li>
+<li><div><b>대학알리 대표로 돌아오신 달</b><span>2022년 4월 11일 자문위원 복귀 글이 있고 8월 24일 글에는 '〈대학알리〉 대표'로 서명하셨습니다. 그사이 언제 대표를 다시 맡으셨나요?</span></div></li>
+<li><div><b>대학알리 자문위원을 마치신 달</b><span>단체 카드와 옛 노션은 2026년 9월입니다. 2026년 2월 10일 글에는 '모든 역할을 제거'했다고 쓰셨고 3월 신입기자교육은 자문위원으로 하셨습니다.</span></div></li>
+<li><div><b>푸른나눔을 그만두신 달</b><span>옛 노션은 2017년 9월입니다. 2017년 10월 17일 글에는 '#퇴사 #D-4'라고 쓰셨습니다.</span></div></li>
+<li><div><b>십시일밥 활동을 마치신 달</b><span>옛 노션은 2016년 6월입니다. 2016년 7월 28일 3기 모집 글과 8월 27일 '#이사회' 글도 있습니다.</span></div></li>
+<li><div><b>학생자치 전환을 위한 모임을 시작하신 달</b><span>옛 노션은 2020년 12월입니다. 2021년 1월 23일 글에는 '모임을 시작했다'고 나옵니다.</span></div></li>
+<li><div><b>디-톡스를 시작하신 달</b><span>옛 노션은 2024년 9월입니다. 2024년 11월 4일 글에는 '죽음주간을 함께 만들기로 했다'고 쓰셨습니다. 커리어 플랜에는 '2025~2026년'으로 적혀 있어 함께 맞추겠습니다.</span></div></li>
+<li><div><b>〈참여사회〉 편집회의 참관을 시작하신 달</b><span>옛 노션과 단체 카드는 2024년 5월, 인스타그램 글은 6월 5일과 13일입니다. 지금은 6월로 적었습니다.</span></div></li>
+<li><div><b>한양대 대학원 제96대 시민사회학과 홍보차장을 맡으신 날</b><span>단체 카드 소개에만 있고 날짜를 찾지 못했습니다.</span></div></li>
+<li><div><b>대학언론인 콘퍼런스 사무국장을 맡으신 달</b><span>옛 노션은 2023년 9월입니다. 8월 11일 글에는 '컨퍼런스 준비 시작'이라고 쓰셨습니다.</span></div></li>
+</ol>
+
+<h2 id="oldsite">옛 홈페이지 기록</h2>
+<ol class="todo">
+<li><div><b>날짜 없이 적힌 옛 노션 기록</b><span>아웃캠퍼스 '제4회 명품동아리 TOP 10' 선정, DANFESTA 축제 부스 기획(2016년인지 2017년인지), 단국 리터러시 페스티벌 장려상, CTL 스터디그룹. 언제였는지 알려 주세요.</span></div></li>
+<li><div><b>매거진 MIRROR Vol.1·2·6</b><span>옛 노션의 MIRROR 활동 목록에 Vol.1과 Vol.6은 없습니다. Vol.2는 발행 시기와 맡으신 일을 모릅니다. 세 호에서 하신 일이 있으면 알려 주세요.</span></div></li>
+<li><div><b>Vol.3·Vol.5에서 직접 쓰거나 찍으신 아티클</b><span>제목을 알려 주시면 아티클마다 게시글로 만들겠습니다.</span></div></li>
+<li><div><b>네이버 BAND 동아리 서포터즈 숫자</b><span>경쟁률은 옛 노션에 6000:1, 2026년 1월 인스타그램에 3600대 1로 나옵니다. '하루 끝, 손편지' 회원 수는 옛 노션 BAND 쪽에 3,000명, 옛 홈페이지 사랑과 평화 글에 3,500명입니다. 어느 쪽이 맞나요? 지금 우승 게시글에는 3,000명만 적었고, 포트폴리오 MIRROR 카드에는 3,500명과 6000:1, 사랑과 평화와 커리어 플랜에는 3,500명이 적혀 있습니다. 알려 주시면 모두 맞추겠습니다.</span></div></li>
+<li><div><b>'당신을 비추다' 세 번째 인터뷰</b><span>2017년 4월 26일에 공유하신 글입니다. 이 인터뷰에서 맡으신 일이 글에 없어 게시글을 만들지 못했습니다.</span></div></li>
+<li><div><b>양천구 청소년기자단 사업 운영</b><span>옛 노션에 '2021.XX'로만 적혀 있습니다. 몇 월이었나요?</span></div></li>
+</ol>
+
+<h2 id="remember">기억나시면 알려 주실 것</h2>
+<ol class="todo">
+<li><div><b>뉴스토마토 사내 상</b><span>지금은 옛 노션 상장 사진대로 '영상제작상(발전 부문), 2025년 3월 24일, 제2025008호'로 적었습니다. 다시 확인해 주세요. 2024년 9월 20일 인스타그램에 올리신 '포상'이 같은 상인지도 알려 주세요.</span></div></li>
+<li><div><b>근거가 한 줄뿐인 기록 2건</b><span>2025년 7월 서울시공익활동지원센터 공익활동 사진전, 2019년 6월 비영리스타트업 네트워킹 포럼. 관련 링크나 설명을 찾으시면 알려 주세요.</span></div></li>
+<li><div><b>대학알리 검색 제휴 달</b><span>구글은 옛 노션에는 2019년 9월이지만 2019년 11월 25일 페이스북 글에는 '지난 8월'로 나옵니다. 뉴스랭키는 옛 노션에 2019년 11월로 적혀 있지만 11월 25일 글에서는 아직 '다음 제휴 대상'입니다. 언제 맺으셨나요?</span></div></li>
+<li><div><b>청대신문과 서강학보 기사</b><span>두 학보에 실린 기사의 제목과 발행 달을 알려 주세요. 원래 주소는 열리지 않고 옛 노션에도 제목과 날짜가 없습니다. 지금은 노션에 담아 두신 날로 적었습니다.</span></div></li>
+<li><div><b>2025년 3월 '죽음과 장례를 묻다' 시민대화 모임 기사</b><span>이 모임을 다룬 기사가 있으면 주소를 알려 주세요.</span></div></li>
+<li><div><b>2018년 7~8월 카드뉴스와 웹툰을 만드신 회사</b><span>그때 페이스북 글입니다. 7월 18일 "사심이 가득한 카드뉴스 맹글기.. 거 이벤트 하시고 상품권 받아가소!", 7월 27일 죠스치즈떡볶이 이벤트 글, 7월 30일 "#하다하다_회사에서_웹툰도_그림". 회사 이름과 그곳에서 맡으신 일을 알려 주세요.</span></div></li>
+<li><div><b>2017년 8월 29일 봉사 모집 포스터</b><span>페이스북에 "예 이거 포스터 제가 만들었습니다 / 포토샵 처음으로 만든 결과물입니다 … 봉사 좀 해주십시오 여석이 많습니다"라고 쓰신 글입니다. 어느 단체의 봉사 모집이었나요? 받은 자료에는 포스터 그림이 없습니다.</span></div></li>
+<li><div><b>2017년 6월 22일 "요거 사진 제가 찌금 / 기사 보조도 해씀"</b><span>다른 글을 공유하며 쓰신 말입니다. 공유한 원래 글은 지워져 남아 있지 않습니다. 어느 매체의 무슨 기사였나요?</span></div></li>
+<li><div><b>2022년 2월 14일 '20대 대선 청년최고위원 토론회'</b><span>2월 3일 페이스북 그룹에 올리신 안내 글입니다. 일정은 2월 14일 19~21시 온라인(메타버스), 주관은 대학알리·대학언론인 네트워크·쿠키뉴스로 적혀 있습니다. 패널은 민주당 이동학, 국민의힘 김용태, 국민의당 김근태 최고위원과 청년정의당 강민진 대표였습니다. 실제로 열렸나요? 그 자리에서 무엇을 맡으셨는지도 알려 주세요.</span></div></li>
+<li><div><b>〈빅이슈〉 호수</b><span>2018년 2월 28일 무렵 팔리던 호는 173호(2월 15일 발행)나 174호(3월 1일 발행)입니다. 둘 가운데 어느 호인지 가리지 못했습니다. 표지를 기억하시거나 사진이 있으면 알려 주세요.</span></div></li>
+</ol>
+
+<h2 id="again">다시 여쭙는 것</h2>
+<ol class="qs">
+<li><div><p>7차의 '미리보기 주소로 확인하실까요, 채팅에서 요약만 받으실까요?'는 새 글이나 고친 내용을 사이트에 올리기 전에 어디서 보고 승인하실지 여쭌 것입니다. 방법은 세 가지입니다.</p>
+<ul class="dots">
+<li><b>미리보기 주소</b>올라갈 모습 그대로 봅니다. 다만 주소를 아는 사람은 누구나 열 수 있습니다.</li>
+<li><b>채팅 요약</b>바뀌는 내용을 글로만 받아 보고 승인합니다. 화면 모습은 볼 수 없습니다.</li>
+<li><b>관리자 페이지</b>이번에 새로 만들었습니다. 로그인한 분만 봅니다. 고치기 전과 뒤를 나란히 보고 승인합니다.</li>
+</ul>
+<p>관리자 페이지에서 확인하시기를 권합니다. 이대로 정해도 될까요?</p></div></li>
+<li><div>시정일보 기사 2건을 숨겨 두었습니다. 2026년 12월 3일 복지건설위원회 행정사무감사 기사와 12월 19일 박창배 의원 의정최우수상 기사입니다. 사진 설명이 각각 '(사진=중구의회 강현미 위원장)', '(사진=중구의회 박창배 의원)'이라 의원이 낸 사진으로 읽힙니다. 직접 찍으신 현장 사진이면 다시 공개하겠습니다.</div></li>
+<li><div>이은주 의원실 입사와 퇴사 게시글을 공개해도 될까요? 단체 카드가 이미 공개돼 있어 맞춰 공개했고 정당 이름은 적지 않았습니다. 2022년 7월 2일 거제 대우조선해양 하청 노동자 농성 현장 촬영은 의원실 일로 동행하신 것이라 숨겨 두었습니다. 이것도 공개할까요?</div></li>
+<li><div>커리어 플랜에서 정치와 맞닿은 주제 17개는 강한 표현을 덜고 지향점 위주로 썼습니다. 아직 못 보셨다고 하셨습니다. 이번에 넣은 명예훼손죄 비범죄화 문장과 함께 어조가 괜찮은지 봐 주세요.</div></li>
+<li><div><p>커리어 플랜에서 지금의 생각과 이어지는지 헷갈려 남겨 둔 6건입니다. 뺄 것을 알려 주세요.</p>
+<ul class="dots">
+<li>청년 예산 8.8배, 청년단체 자율 지원, 공정과 젠더 갈등. 2022년 국무조정실 청년정책조정위원회 시절 인터뷰에만 나옵니다.</li>
+<li>2026년 가을 대학언론인 아카데미 10기. 2026년 8월 글에 9월 개강 계획이 있지만 대언넷 누리집에는 3월 9기 수료까지만 있습니다. 10기가 열렸는지 준비 중인지 알려 주세요.</li>
+<li>대학자치기본법 구상. 2020년 10월에 추진했고 2022년 5월에 모임이 해산됐습니다. 지금의 대학언론법·학칙 활동으로 이어진 일로 남길까요?</li>
+<li>2020년 '1인 활동가·작은 NPO 가이드북'. 결과물 없이 구상에 그쳤습니다. 2023년 '공익활동의 시작을 위한 내비게이션'과 틈새꽃으로 이어진 기획으로 남겼습니다.</li>
+<li>2024년 사진 입문 워크북 집필 구상. 지금 단행본 목표는 언론자유와 당사자언론입니다.</li>
+<li>중간지원조직 고용 안정과 청년 지원 절차 간소화(2021~2022년), 배달 앱 배리어프리 연동(2020년), 동시 수어통역(2022년). 지금도 품고 계신 비전인가요?</li>
+</ul></div></li>
+<li><div>스토리 '대학 공동체의 현실과 저의 결심' 장의 2016년 카드 사진이 당시 학사구조 개편 상황과 맞나요? 아직 사진을 못 보셨다고 하셨습니다.</div></li>
+<li><div>후원하기 맨 위 문장이 옛 홈페이지 그대로입니다. "공익활동만으로는 먹고살 수 없습니다. 그래서 각종 아르바이트를 전전하고 있습니다. 사업비가 부족해 지금까지 대출받은 돈이 모두 5000만 원입니다." 지금도 맞는지 고칠 곳이 있는지 알려 주세요.</div></li>
+</ol>
+
+<h2 id="review">검토 목록에서 고르실 것</h2>
+<p><a href="review/">검토 목록</a>에서 게시글로 올릴 번호를 골라 주세요. 1번(학교밖청소년지원센터 감사패), 4번(충북대 개신교지와 총학생회 분쟁 중재), 5번(2026 국정감사)은 이미 있는 게시글과 같은 일일 수 있습니다. 같은 일이면 그 게시글에 합치겠습니다. 3번 '차종관칼럼'은 동명이인일 수 있습니다. 본인 글이 아니면 빼겠습니다.</p>
+
+<h2 id="worldgov">세계 정부 구상 문답</h2>
+<p>나중에 답하시겠다고 하셨습니다. 편하게 답해 주시면 커리어 플랜 '사회변화 비전'에 정리하겠습니다.</p>
+<ol class="qs">
+<li><div>세계 정부를 처음 떠올리신 때와 계기가 있나요?</div></li>
+<li><div>지금의 유엔과 가장 달라야 할 점은 무엇인가요?</div></li>
+<li><div>세계 정부가 맨 먼저 풀었으면 하는 문제 하나를 고른다면 무엇인가요?</div></li>
+<li><div>그 안에서 맡고 싶은 역할이 있나요? 지금 하시는 기록과 공익활동과는 어떻게 이어지나요?</div></li>
+</ol>
+
+<p class="foot"><a href="./">← 8차 시안 첫 쪽</a></p>
+</main>
+</body>
+</html>

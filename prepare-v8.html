@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 8차 시안 · 준비해 주실 것</title>
+<link rel="icon" href="v8/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.8e26eaf704.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 4px 0; font-size: 16px; break-inside: avoid; }
+</style>
+</head>
+<body>
+<main class="w">
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f2023"/><g fill="none" stroke="#ffd84a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 10H55V55"/><path d="M17.5 16V20"/><path d="M10 24.5H25M17.5 25.5L11 46M14.25 35.75L25 46"/><path d="M31 24.5H46M38.5 25.5L32 46M35.25 35.75L46 46"/></g></svg>
+<p class="back"><a href="./">← 8차 시안 첫 쪽</a></p>
+<h1>준비해 주실 것</h1>
+<p class="lead">나중에 주시겠다고 하신 것과 할 일로 넣어 달라고 하신 것을 모았습니다. 시간 나실 때 묶음 이름과 번호를 적어 보내 주시면 됩니다. 받은 것은 다음 시안부터 이 목록에서 뺍니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#photos">사진과 캡션</a></li>
+<li><a href="#materials">보내 주실 자료</a></li>
+<li><a href="#accounts">계정과 문의</a></li>
+</ol></nav>
+
+<h2 id="photos">사진과 캡션</h2>
+<p><a href="todo/">사진과 캡션 요청</a> 쪽에 사진과 함께 따로 모았습니다. 캡션이 빈 사진 현장 133곳, 캡션이 빈 스토리 사진 5장, 스토리 그림 대신 쓸 사진 34건입니다. 34건 가운데 합친 게시글 세 곳은 두 번씩 나와 실제로 사진을 보내실 곳은 31곳입니다.</p>
+
+<h2 id="materials">보내 주실 자료</h2>
+<ol class="todo">
+<li><div><b>사진 포트폴리오 전체(구글 드라이브)</b><span>고르고 확인하는 데 시간이 걸린다고 하셨습니다. 현장마다 폴더 하나에 사이트에 쓸 사진만 넣고 폴더 이름에 날짜와 현장명을 적어 보기 권한으로 공유해 주세요. 노란봉투법 제정 촉구 기자회견 날짜(지금은 원본 파일의 촬영 날짜인 2022년 9월 8일), 더플릭 정근식 캠프 촬영 기간, 서울교육 시민참여단 운영회의 날짜도 이 사진으로 다시 맞추겠습니다.</span></div></li>
+<li><div><b>스토리 그림 대신 쓸 사진과 캡션</b><span><a href="todo/">사진과 캡션 요청</a> 쪽의 목록대로 보내 주세요. 〈빅이슈〉 수록 게시글 사진도 여기에 들어 있습니다.</span></div></li>
+<li><div><b>청년기자 서울시장 인터뷰 공식 사진</b><span>함께 찍은 셀카 말고 활동 공식 사진이 있다고 하셨습니다. 지금 이 카드는 사진 없이 둡니다.</span></div></li>
+<li><div><b>반지하 이야기 자료와 사진</b><span>슬로우뉴스 등의 인터뷰, 유튜브 출연 대본, 라디오 출연 주소나 녹음. 반지하 장에 쓸 사진도 한 장 골라 주세요. 지금은 사진 없이 둡니다.</span></div></li>
+<li><div><b>연구계획 두 편</b><span>대학원 연구 개요를 한두 문장씩 넣겠습니다.</span></div></li>
+<li><div><b>〈참여사회〉 새 글 PDF</b><span>〈참여사회〉 누리집은 자동 접속을 막아 새 글을 읽지 못합니다. 새 호가 나오면 PDF로 주세요.</span></div></li>
+<li><div><b>첫 화면 사진</b><span>프로필 사진을 새로 찍으신 뒤 골라 주세요.</span></div></li>
+<li><div><b>업무 자료와 봉사 내역</b><span>업무 자료는 공개해도 되는 것만 단체별로 주세요. 봉사 내역은 이름과 날짜만 있으면 됩니다.</span></div></li>
+<li><div><b>단체소개서, 자기소개서와 경력기술서</b><span>틈새꽃·공익저널 소개와 스토리의 쿠키뉴스·뉴스토마토 장을 보강하겠습니다.</span></div></li>
+<li><div><b>레코더스 3·5·8차 모임 자료</b><span>날짜와 사진을 주시면 모임마다 적겠습니다.</span></div></li>
+<li><div><b>날짜와 장소</b><span>2023년 9월 23일 사진 실습 강의의 주최와 장소, 웨딩체크인 촬영 시기, 〈사라지지 않아〉 공연 날짜.</span></div></li>
+<li><div><b>노션 생존노트</b><span>공개해도 되는 부분이 어디까지인지 알려 주세요.</span></div></li>
+<li><div><b>크몽 주소</b><span>외주의뢰 쪽에 '크몽에서 의뢰하기' 단추를 답니다.</span></div></li>
+<li><div><b>오마이뉴스 기자 페이지와 레코더스 주소</b><span>있으면 단체 쪽에 링크로 달겠습니다. 새 글 모으기는 이제 이름으로 찾으니 없어도 됩니다.</span></div></li>
+</ol>
+
+<h2 id="accounts">계정과 문의</h2>
+<ol class="todo">
+<li><div><b>GitHub와 Cloudflare 계정</b><span>GitHub는 사이트 파일을 보관하는 곳이고, Cloudflare는 사이트를 띄우고 관리자 페이지 로그인을 맡는 곳입니다. 정식으로 공개할 때 차종관 님 명의로 만들어 주세요. 사이트를 담을 GitHub 저장소는 말씀대로 비공개로 만듭니다. 황치웅을 협업자로 초대해 주시면 사이트, 관리자 페이지, 매주 새 글 모으기, 드라이브 백업을 차례로 연결하겠습니다.</span></div></li>
+<li><div><b>관리자 페이지에 들어올 분</b><span>들어오실 분의 메일 주소와 권한(관리자 또는 편집자)을 알려 주세요. 차종관 님 메일 주소는 늘 관리자입니다.</span></div></li>
+<li><div><b>Claude API 키</b><span>API 키는 프로그램이 Claude를 부를 때 내미는 비밀번호입니다. 이 키는 SNS 글 제안에 씁니다. 차종관 님 명의로 만들어야 하고 쓴 만큼 요금이 나갑니다. 키가 없어도 관리자 페이지의 다른 기능은 모두 쓸 수 있습니다.</span></div></li>
+<li><div><b>구글 드라이브 백업 허용</b><span>GitHub 저장소가 생기면 차종관 님 구글 계정으로 '허용'을 한 번 누르셔야 합니다. 10분쯤 함께 설정합니다.</span></div></li>
+<li><div><b>Google API 키</b><span>드라이브 폴더에서 사진을 가져오는 도구에 씁니다. 차종관 님 구글 계정으로 만들어 주세요.</span></div></li>
+<li><div><b>가비아 계정</b><span>chajonggwan.me 주소를 새 사이트로 옮기는 날에만 필요합니다.</span></div></li>
+<li><div><b>후원금 문의</b><span>개인 후원이 한 해 1천만 원을 넘으면 기부금품 모집 등록이 필요한지 관할 시·도에 물어보시기로 했습니다. 틈새꽃 명의로 후원을 받아 인건비로 처리하는 방법도 함께 알아보시면 좋겠습니다. 정하시면 후원하기 안내를 맞추겠습니다.</span></div></li>
+</ol>
+
+<p class="foot"><a href="./">← 8차 시안 첫 쪽</a></p>
+</main>
+</body>
+</html>
