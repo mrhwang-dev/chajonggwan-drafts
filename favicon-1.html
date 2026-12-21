@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 · 파비콘 1차 후보</title>
+<link rel="icon" href="v8/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.bbc6ae690c.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 4px 0; font-size: 16px; break-inside: avoid; }
+.fav { margin: 28px 0 0; padding-top: 28px; border-top: 1px solid var(--line); }
+.fav h2 { margin: 0 0 16px; padding: 0; border: 0; }
+.fav .by { font-size: 15px; font-weight: 400; color: var(--ink-3); margin-left: 8px; }
+.show { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 20px 28px; align-items: start; }
+.show > img { width: 128px; height: 128px; display: block; }
+.mock { display: grid; gap: 10px; }
+.tabs { display: flex; align-items: flex-end; height: 40px; padding: 6px 8px 0; border-radius: 10px 10px 0 0; }
+.tabs.l { background: #dee1e6; } .tabs.d { background: #202124; }
+.tab { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 8px 8px 0 0; font-size: 13px; line-height: 1; white-space: nowrap; overflow: hidden; }
+.tabs.l .tab { background: #fff; color: #202124; } .tabs.d .tab { background: #35363a; color: #e8eaed; }
+.tab img { width: 16px; height: 16px; flex: none; }
+.sizes { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.sizes .home { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 18px 10px; border-radius: 12px; background: linear-gradient(135deg, #6b8fb5, #c9a27a); color: #fff; font-size: 12px; }
+.sizes .home img { width: 60px; height: 60px; border-radius: 14px; }
+.sizes .px { display: flex; align-items: flex-end; gap: 10px; font-size: 12px; color: var(--ink-3); }
+.sizes .px small { font-size: 12px; margin-left: 2px; }
+dl.about { margin: 18px 0 0; display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 6px 12px; }
+dl.about dt { color: var(--ink-3); font-size: 15px; padding-top: 2px; } dl.about dd { margin: 0; }
+@media (max-width: 560px) { .show { grid-template-columns: 1fr; } .show > img { width: 96px; height: 96px; } }
+</style>
+</head>
+<body>
+<main class="w">
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f2023"/><g fill="none" stroke="#ffd84a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 10H55V55"/><path d="M17.5 16V20"/><path d="M10 24.5H25M17.5 25.5L11 46M14.25 35.75L25 46"/><path d="M31 24.5H46M38.5 25.5L32 46M35.25 35.75L46 46"/></g></svg>
+<p class="back"><a href="./">← 8차 시안 첫 쪽</a></p>
+<h1>파비콘 1차 후보</h1>
+<p class="lead">3회차에 "파비콘은 ㅊ ㅈ ㄱ 을 조합해서 로고 형태로 만들면 좋겠음"이라고 하셨습니다. 이 말에 맞춰 파비콘을 새로 그렸습니다.</p>
+<p>Claude, Codex, agy 세 AI가 다섯 개씩 모두 15개를 만들었습니다. 각 AI의 안은 만들지 않은 다른 두 AI가 일곱 가지 기준으로 점수를 매겼습니다. 탭 크기에서 ㅊ·ㅈ·ㄱ이 읽히는지와 차분하고 정갈한지를 가장 무겁게 봤습니다. 서로 짜임이 겹치지 않게 AI마다 하나씩 세 개를 골랐습니다.</p>
+<p>큰 그림을 뺀 나머지는 실제 크기입니다. 브라우저 탭에서는 16px, 휴대폰 홈 화면에서는 60px 안팎으로 보입니다.</p>
+<section class="fav" id="c1">
+<h2>1. 모아쓰기<span class="by">만든 AI: Claude</span></h2>
+<div class="show"><img src="favicon-1/1.svg" alt="1번 후보 모아쓰기">
+<div class="mock">
+<div class="tabs l"><span class="tab"><img src="favicon-1/1.svg" alt="">차종관 | 스토리</span></div>
+<div class="tabs d"><span class="tab"><img src="favicon-1/1.svg" alt="">차종관 | 스토리</span></div>
+<div class="sizes"><span class="px"><img src="favicon-1/1.svg" alt="" width="16" height="16"><img src="favicon-1/1.svg" alt="" width="32" height="32"><img src="favicon-1/1.svg" alt="" width="48" height="48"><small>16·32·48px</small></span><span class="home"><img src="favicon-1/1.svg" alt="">차종관</span></div>
+</div></div>
+<dl class="about"><dt>짜임</dt><dd>ㅊ과 ㅈ을 위에 나란히 두고 ㄱ을 받침 자리에 넓게 깔아 한 글자처럼 모았습니다.</dd><dt>색</dt><dd>숯빛 바탕에 미색 글자입니다. ㄱ에만 후원하기 단추와 같은 노랑을 썼습니다.</dd><dt>평가</dt><dd>교차 평가 합계 80점(90점 만점)으로 이 AI의 다섯 안 가운데 공동 1위입니다. 같은 점수인 다른 안은 2번과 짜임이 비슷해 이 안을 골랐습니다.</dd><dt>아쉬운 점</dt><dd>ㄱ의 세로획이 짧아 받침이나 노란 밑줄처럼 보일 수 있습니다.</dd><dt>고르시면</dt><dd>ㄱ의 세로획을 늘려 ㄱ으로 또렷하게 읽히도록 다듬겠습니다.</dd></dl>
+</section>
+<section class="fav" id="c2">
+<h2>2. 가로대 이음<span class="by">만든 AI: agy</span></h2>
+<div class="show"><img src="favicon-1/2.svg" alt="2번 후보 가로대 이음">
+<div class="mock">
+<div class="tabs l"><span class="tab"><img src="favicon-1/2.svg" alt="">차종관 | 스토리</span></div>
+<div class="tabs d"><span class="tab"><img src="favicon-1/2.svg" alt="">차종관 | 스토리</span></div>
+<div class="sizes"><span class="px"><img src="favicon-1/2.svg" alt="" width="16" height="16"><img src="favicon-1/2.svg" alt="" width="32" height="32"><img src="favicon-1/2.svg" alt="" width="48" height="48"><small>16·32·48px</small></span><span class="home"><img src="favicon-1/2.svg" alt="">차종관</span></div>
+</div></div>
+<dl class="about"><dt>짜임</dt><dd>ㅊ을 위 가운데에 두었습니다. 아래 ㅈ과 ㄱ은 가로획 하나를 나눠 씁니다.</dd><dt>색</dt><dd>숯빛 바탕에 미색 글자입니다. ㄱ에만 후원하기 단추와 같은 노랑을 썼습니다.</dd><dt>평가</dt><dd>교차 평가 합계 76점으로 이 AI의 다섯 안 가운데 1위입니다.</dd><dt>아쉬운 점</dt><dd>탭 크기에서는 위의 ㅊ이 작은 사람처럼 보일 수 있습니다.</dd><dt>고르시면</dt><dd>ㅊ·ㅈ의 ㅅ을 사이트 글꼴(원티드 산스)처럼 왼획에서 오른획이 갈라지는 꼴로 바꾸겠습니다.</dd></dl>
+</section>
+<section class="fav" id="c3">
+<h2>3. 큰 ㅊ<span class="by">만든 AI: Codex</span></h2>
+<div class="show"><img src="favicon-1/3.svg" alt="3번 후보 큰 ㅊ">
+<div class="mock">
+<div class="tabs l"><span class="tab"><img src="favicon-1/3.svg" alt="">차종관 | 스토리</span></div>
+<div class="tabs d"><span class="tab"><img src="favicon-1/3.svg" alt="">차종관 | 스토리</span></div>
+<div class="sizes"><span class="px"><img src="favicon-1/3.svg" alt="" width="16" height="16"><img src="favicon-1/3.svg" alt="" width="32" height="32"><img src="favicon-1/3.svg" alt="" width="48" height="48"><small>16·32·48px</small></span><span class="home"><img src="favicon-1/3.svg" alt="">차종관</span></div>
+</div></div>
+<dl class="about"><dt>짜임</dt><dd>왼쪽에 성의 ㅊ을 크게 쓰고 오른쪽에 이름의 ㅈ과 ㄱ을 위아래로 놓았습니다.</dd><dt>색</dt><dd>미색 바탕에 숯빛 한 가지입니다. 노랑을 쓰지 않아 사이트 본문과 색이 같습니다.</dd><dt>평가</dt><dd>교차 평가 합계 70점으로 이 AI의 다섯 안 가운데 2위이고 1위와는 1점 차입니다. 1위 안은 1번과 짜임이 비슷해 노랑을 쓰지 않는 이 안을 골랐습니다.</dd><dt>아쉬운 점</dt><dd>오른쪽 ㅈ과 ㄱ이 '즉'으로, 큰 ㅊ이 한자 天으로 읽힐 수 있습니다. 흰 탭에서는 미색 바탕의 경계가 보이지 않습니다.</dd><dt>고르시면</dt><dd>ㅈ과 ㄱ 사이를 더 띄우고 흰 탭에서도 바탕이 보이는 방법을 찾겠습니다.</dd></dl>
+</section>
+<section class="fav" id="now">
+<h2>비교: 지금 파비콘</h2>
+<div class="show"><img src="favicon-1/now.svg" alt="지금 파비콘">
+<div class="mock">
+<div class="tabs l"><span class="tab"><img src="favicon-1/now.svg" alt="">차종관 | 스토리</span></div>
+<div class="tabs d"><span class="tab"><img src="favicon-1/now.svg" alt="">차종관 | 스토리</span></div>
+<div class="sizes"><span class="px"><img src="favicon-1/now.svg" alt="" width="16" height="16"><img src="favicon-1/now.svg" alt="" width="32" height="32"><img src="favicon-1/now.svg" alt="" width="48" height="48"><small>16·32·48px</small></span><span class="home"><img src="favicon-1/now.svg" alt="">차종관</span></div>
+</div></div>
+<dl class="about"><dt>짜임</dt><dd>ㄱ이 테두리처럼 ㅊ과 ㅈ을 감쌉니다. 숯빛 바탕에 노란 선입니다.</dd><dt>아쉬운 점</dt><dd>탭 크기에서는 ㄱ이 글자보다 테두리로 먼저 보이고 안쪽 ㅊ과 ㅈ이 작게 뭉칩니다.</dd></dl>
+</section>
+<h2>답해 주실 것</h2>
+<ul class="dots">
+<li>마음에 드는 번호 하나를 알려 주세요. 고르신 안은 위의 '고르시면'처럼 다듬어 사이트에 넣겠습니다.</li>
+<li>셋 다 아니면 무엇이 마음에 걸리는지 알려 주세요. 2차 후보를 다시 그리겠습니다.</li>
+<li>후보 15개 전체와 평가 기록은 따로 남겨 두었습니다. 보고 싶으시면 말씀해 주세요.</li>
+</ul>
+<p class="foot"><a href="./">← 8차 시안 첫 쪽</a></p>
+</main>
+</body>
+</html>
