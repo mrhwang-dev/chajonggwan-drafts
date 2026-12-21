@@ -1,0 +1,333 @@
+// 쪽에서 움직이는 부분: 소식 거르기(분야·분류·연도·단체 카드·쪽 번호), 사진 분류, 성과보고 달력, 사랑과 평화 포스트잇 뒤집기, 계좌·이메일 복사. 미리보기 한 파일에서는 #주소로 쪽을 바꾼다.
+{
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  // 꺾쇠가 줄 끝·줄 머리에 홀로 남지 않게 붙인다(U+2060). tools/lib.mjs의 esc와 같다
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/&lt;(?=\S)/g, '&lt;⁠').replace(/(\S)&gt;/g, '$1⁠&gt;');
+  const dataEl = $('#site-data');
+  const DATA = dataEl ? JSON.parse(dataEl.textContent) : {};
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+  const toast = t => {
+    const e = $('#toast'); if (!e) return;
+    e.textContent = t; e.classList.remove('hide');
+    clearTimeout(toast.k); toast.k = setTimeout(() => e.classList.add('hide'), 2600);
+  };
+
+  // ---- 소식 거르기 ----
+  // 분야(탭)·분류·연도(고르기 상자)·찾기 조건에 맞는 글을 40건씩 쪽 번호로 나눠 보인다. 조건은 주소(?area=…&kind=…)에 남아 링크로 건넬 수 있다.
+  // '단체와 이력'은 전체에서는 접혀 있고, 분야를 누르면 그 분야 단체만 펼쳐진다. 펼치기 단추로 열고 닫는다.
+  // 외주용역을 고르면 갈래(촬영·강의 및 강연·행사 참여 …) 고르기 상자가 나온다.
+  // 예전 주소의 ?org=… 도 그대로 거른다(단체 거르기 풀기 단추가 보인다)
+  function initNews(box) {
+    if (box.dataset.ready) return; box.dataset.ready = 1;
+    const KEYS = ['area', 'sub', 'kind', 'year', 'org'];
+    const qs = new URLSearchParams(location.search);
+    const st = { q: qs.get('q') || '', page: Math.max(1, parseInt(qs.get('page'), 10) || 1), more: false };
+    KEYS.forEach(k => { st[k] = qs.get(k) || '전체'; });
+    for (const sel of $$('select[data-sel]', box)) {
+      const k = sel.dataset.sel;
+      if (![...sel.options].some(o => o.value === st[k])) st[k] = '전체';
+    }
+    if (!$$('button[data-area]', box).some(b => b.dataset.area === st.area)) st.area = '전체';
+    if (st.area !== '외주용역') st.sub = '전체';
+    if (!$('[data-sel="org"]', box)) st.org = '전체';
+    const data = $$('[data-list] > li', box).map(li => ({ li, area: li.dataset.area.split('|'), sub: li.dataset.sub, kind: li.dataset.kind.split('|'), year: li.dataset.year, org: li.dataset.org.split('|'), text: li.dataset.text }));
+    const orgs = $$('[data-orgs] > li', box), orgList = $('[data-orgs]', box), orgTog = $('[data-orgtoggle]', box), note = $('[data-orgnote]', box);
+    const subSel = $('[data-subsel]', box);
+    st.open = st.area !== '전체' && st.org === '전체';
+    const PAGE = 40, list = $('[data-list]', box), pager = $('[data-pager]', box);
+    const fit = (d, k) => st[k] === '전체' || (Array.isArray(d[k]) ? d[k].includes(st[k]) : d[k] === st[k]);
+    const pass = (d, skip) => KEYS.every(k => k === skip || (skip === 'area' && k === 'sub') || fit(d, k)) && (!st.q || d.text.includes(st.q.trim().toLowerCase()));
+    const save = () => {
+      const p = new URLSearchParams();
+      KEYS.forEach(k => st[k] !== '전체' && p.set(k, st[k]));
+      if (st.q) p.set('q', st.q);
+      if (st.page > 1) p.set('page', st.page);
+      const s = p.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    };
+    const pageBtns = (pages) => {
+      if (pages < 2) return '';
+      const cur = st.page, set = new Set([1, pages, cur - 2, cur - 1, cur, cur + 1, cur + 2].filter(n => n >= 1 && n <= pages));
+      const nums = [...set].sort((a, b) => a - b);
+      let out = `<button type="button" class="pg-b" data-page="${cur - 1}"${cur === 1 ? ' disabled' : ''} aria-label="이전 쪽">이전</button>`;
+      nums.forEach((n, i) => {
+        if (i && n - nums[i - 1] > 1) out += '<span class="pg-gap" aria-hidden="true">…</span>';
+        out += `<button type="button" class="pg-b" data-page="${n}"${n === cur ? ' aria-current="page"' : ''} aria-label="${n}쪽">${n}</button>`;
+      });
+      return out + `<button type="button" class="pg-b" data-page="${cur + 1}"${cur === pages ? ' disabled' : ''} aria-label="다음 쪽">다음</button>`;
+    };
+    const apply = scroll => {
+      const hit = data.filter(d => pass(d));
+      const pages = Math.max(1, Math.ceil(hit.length / PAGE));
+      st.page = Math.min(st.page, pages);
+      const on = new Set(hit.slice((st.page - 1) * PAGE, st.page * PAGE));
+      data.forEach(d => d.li.classList.toggle('hide', !on.has(d)));
+      $('[data-count]', box).textContent = pages > 1 ? `${hit.length}건 · ${st.page}/${pages}쪽` : hit.length + '건';
+      // 분야 탭: 지금 조건에서 몇 건인지 다시 센다
+      $$('button[data-area]', box).forEach(b => {
+        const v = b.dataset.area, el = $('[data-n]', b);
+        const n = data.filter(d => pass(d, 'area') && (v === '전체' || d.area.includes(v))).length;
+        if (el) el.textContent = n;
+        b.setAttribute('aria-pressed', st.area === v);
+        b.disabled = n === 0 && st.area !== v;
+      });
+      // 분류·연도 고르기 상자: 항목마다 건수를 다시 세고 0건은 고를 수 없게 한다
+      $$('select[data-sel]', box).forEach(sel => {
+        const k = sel.dataset.sel;
+        const counts = new Map();
+        for (const d of data) {
+          if (!pass(d, k)) continue;
+          for (const v of [d[k]].flat()) counts.set(v, (counts.get(v) || 0) + 1);
+        }
+        [...sel.options].forEach(o => {
+          if (o.value === '전체') return;
+          const n = counts.get(o.value) || 0;
+          o.textContent = `${o.dataset.label} (${n})`; o.disabled = n === 0 && st[k] !== o.value;
+        });
+        sel.value = st[k];
+      });
+      // 단체와 이력 카드: 접힘·펼침
+      if (orgs.length) {
+        const mine = orgs.filter(li => st.area === '전체' || li.dataset.oarea === st.area);
+        orgs.forEach(li => li.classList.toggle('hide', !mine.includes(li)));
+        orgList.classList.toggle('open', st.open);
+        orgTog.setAttribute('aria-expanded', st.open);
+        $('[data-otl]', orgTog).textContent = st.open ? '접기' : '펼치기';
+        $('[data-on]', orgTog).textContent = mine.length + '곳';
+        const sec = orgs[0].closest('section'); if (sec) sec.classList.toggle('hide', !mine.length);
+      }
+      if (subSel) subSel.classList.toggle('hide', st.area !== '외주용역');
+      if (note) { note.classList.toggle('hide', st.org === '전체'); $('span', note).textContent = st.org === '전체' ? '' : `단체: ${st.org}`; }
+      const empty = $('[data-empty]', box);
+      if (empty) empty.classList.toggle('hide', hit.length > 0);
+      pager.innerHTML = pageBtns(pages);
+      save();
+      if (scroll) {
+        $('li:not(.hide) a', list)?.focus({ preventScroll: true });
+        list.scrollIntoView({ block: 'start', behavior: calm() });
+      }
+    };
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.disabled) return;
+      if (b.dataset.page) { st.page = +b.dataset.page; apply(true); return; }
+      if (b.dataset.orgtoggle != null) { st.open = !st.open; apply(false); return; }
+      if (b.dataset.area != null) { st.area = b.dataset.area; if (st.area !== '외주용역') st.sub = '전체'; st.open = st.area !== '전체' && st.org === '전체'; st.page = 1; apply(false); return; }
+      if (b.dataset.org != null) { st.org = '전체'; st.page = 1; apply(false); return; }
+      if (b.dataset.reset != null) { KEYS.forEach(k => { st[k] = '전체'; }); st.q = ''; st.open = false; st.page = 1; const qi = $('#nq', box); if (qi) qi.value = ''; apply(false); }
+    });
+    box.addEventListener('change', e => {
+      const s = e.target.closest('select[data-sel]'); if (!s) return;
+      st[s.dataset.sel] = s.value; st.page = 1; apply(false);
+    });
+    const q = $('#nq', box);
+    if (q) {
+      q.value = st.q;
+      q.addEventListener('input', () => { st.q = q.value; st.page = 1; apply(false); });
+      addEventListener('pageshow', () => { q.value = st.q; });
+    }
+    apply(false);
+  }
+
+  // ---- 사진 분류: 분류 단추를 누르면 그 분류의 현장만 ----
+  function initPhoto(box) {
+    if (box.dataset.ready) return; box.dataset.ready = 1;
+    const secs = $$('.pcat', box);
+    const pick = c => {
+      secs.forEach(s => s.classList.toggle('hide', c !== '전체' && s.dataset.cat !== c));
+      $$('button[data-cat]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === c));
+    };
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button[data-cat]'); if (!b) return;
+      pick(b.dataset.cat);
+      history.replaceState(null, '', location.pathname + location.search + (b.dataset.cat === '전체' ? '' : '#c-' + encodeURIComponent(b.dataset.cat)));
+    });
+    const syncCategory = () => {
+      let h = '';
+      try { h = decodeURIComponent(location.hash.replace(/^#c-/, '')); }
+      catch { /* 잘못 인코딩된 주소는 전체 사진을 보여 준다. */ }
+      pick(secs.some(s => s.dataset.cat === h) ? h : '전체');
+    };
+    syncCategory();
+    if (!DATA.preview) addEventListener('hashchange', syncCategory);
+  }
+
+  // ---- 성과보고 달력 ----
+  // 날짜가 있는 날은 단추가 되고 누르면 아래에 그날 한 일이 나온다. 날짜 없이 달만 적힌 기록은 '이 달에 한 일'에 함께 보인다
+  function initCal(box) {
+    if (box.dataset.ready) return; box.dataset.ready = 1;
+    const items = JSON.parse($('[data-cal-data]', box).textContent);
+    const grid = $('[data-grid]', box), day = $('[data-day]', box);
+    const byDay = {}, byMon = {};
+    items.forEach(x => {
+      const m = x.d.slice(0, 7);
+      (byMon[m] = byMon[m] || []).push(x);
+      if (x.d.length >= 10) (byDay[x.d] = byDay[x.d] || []).push(x);
+    });
+    const months = Object.keys(byMon).sort();
+    if (!months.length) return;
+    box.closest('#report').querySelector('[data-cal-help]').hidden = false;
+    const now = Date.now();
+    const kst = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 10);
+    const today = kst(now), start = kst(now - 9 * 86400000);
+    const recent = items.filter(x => x.d.length === 10 && start <= x.d && x.d <= today);
+    const current = months.indexOf(today.slice(0, 7));
+    const initial = current < 0 ? months.length - 1 : current;
+    let mi = initial, sel = null, monthly = false;
+    const dot = d => d.replace(/-/g, '.');
+    const row = x => `<li><span class="dt">${esc(dot(x.d))}</span><span>${x.u ? `<a href="${esc(x.u)}"${/^https?:/.test(x.u) ? ' target="_blank" rel="noopener"' : ''}>${esc(x.t)}</a>` : esc(x.t)}<span class="o">${esc(x.o)} · ${esc(x.k)}</span></span></li>`;
+    const show = () => {
+      const m = months[mi], [y, mo] = m.split('-').map(Number);
+      const a = sel ? byDay[sel] : monthly ? byMon[m] : recent;
+      const title = sel ? `${mo}월 ${+sel.slice(8)}일에 한 일` : monthly ? `${y}년 ${mo}월에 한 일` : '최근 열흘 동안 한 일';
+      const list = a.length ? `<ul class="al">${a.map(row).join('')}</ul>` : '<p>최근 열흘 동안 올린 일이 없습니다. 달력에서 날짜를 눌러 보세요.</p>';
+      const back = sel || monthly ? '<p><button type="button" class="more lnk" data-all>최근 열흘 동안 한 일 보기</button></p>' : '';
+      day.innerHTML = `<h3>${title} <span class="src">${a.length}건</span></h3>${list}${back}`;
+    };
+    const draw = () => {
+      const m = months[mi], [y, mo] = m.split('-').map(Number);
+      const first = new Date(y, mo - 1, 1).getDay(), last = new Date(y, mo, 0).getDate();
+      let cells = '';
+      for (let i = 0; i < first; i++) cells += '<span class="c0"></span>';
+      for (let d = 1; d <= last; d++) {
+        const k = `${m}-${String(d).padStart(2, '0')}`, n = (byDay[k] || []).length;
+        cells += n ? `<button type="button" class="c1" data-d="${k}"${sel === k ? ' aria-pressed="true"' : ' aria-pressed="false"'} aria-label="${mo}월 ${d}일, ${n}건">${d}<i>${n}</i></button>` : `<span class="c2">${d}</span>`;
+      }
+      const prevSvg = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+      const nextSvg = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+      grid.innerHTML = `<div class="cal-h"><button type="button" class="sc" data-m="-1"${mi === 0 ? ' disabled' : ''} aria-label="이전 달">${prevSvg}</button><h3>${y}년 ${mo}월 <span class="src">${(byMon[m] || []).length}건</span></h3><button type="button" class="sc" data-m="1"${mi === months.length - 1 ? ' disabled' : ''} aria-label="다음 달">${nextSvg}</button></div>
+<div class="cal-w" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="cal-c">${cells}</div>`;
+      show();
+    };
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.disabled) return;
+      if (b.dataset.m) { mi = Math.min(months.length - 1, Math.max(0, mi + Number(b.dataset.m))); monthly = true; sel = null; draw(); }
+      else if (b.dataset.d) { sel = sel === b.dataset.d ? null : b.dataset.d; draw(); }
+      else if (b.dataset.all != null) {
+        const previous = sel;
+        mi = initial; monthly = false; sel = null; draw();
+        ($(`[data-d="${previous}"]`, grid) || $('[data-d]', grid) || $('[data-m]:enabled', grid))?.focus();
+        return;
+      } else return;
+      const target = b.dataset.m ? `[data-m="${b.dataset.m}"]:enabled` : `[data-d="${b.dataset.d}"]`;
+      ($(target, grid) || $('[data-m]:enabled', grid))?.focus();
+    });
+    draw();
+  }
+
+  // ---- 사랑과 평화: 사진 넘기기 ----
+  // 사진 띠를 옆으로 넘기면 같은 쪽지의 다음 사진이 나온다. 화살표 단추와 키보드 ←→로도 넘긴다
+  function initNotes(root) {
+    $$('.nt-s', root).forEach(strip => {
+      if (strip.dataset.ready) return; strip.dataset.ready = 1;
+      const c = strip.closest('.nt-c'), n = strip.children.length;
+      if (n < 2) return;
+      const idx = () => Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+      const sync = () => {
+        const i = Math.min(n - 1, Math.max(0, idx()));
+        const el = $('[data-i]', c); if (el) el.textContent = i + 1;
+        const badge = $('.nt-n2', c); if (badge) badge.dataset.pos = i === 0 ? 'start' : i === n - 1 ? 'end' : 'mid';
+        $$('.nt-a', c).forEach(b => { b.disabled = b.dataset.dir === '-1' ? i === 0 : i === n - 1; });
+      };
+      strip.addEventListener('scroll', () => { cancelAnimationFrame(strip.k); strip.k = requestAnimationFrame(sync); }, { passive: true });
+      strip.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault(); go(strip, e.key === 'ArrowLeft' ? -1 : 1);
+      });
+      sync();
+    });
+  }
+  const go = (strip, d) => strip.scrollTo({ left: (Math.round(strip.scrollLeft / strip.clientWidth) + d) * strip.clientWidth, behavior: calm() });
+  const flip = li => {
+    const b = $('.nt-b', li), open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open); li.classList.toggle('open', open);
+    $('span', b).textContent = open ? '사진 보기' : '이야기 보기';
+  };
+
+  // ---- 공통 클릭 ----
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    // 사랑과 평화: 사진이나 뒷면 글을 누르면 뒤집는다(넘기기 화살표나 출처 링크는 그대로 동작한다)
+    if (!b) { if (e.target.closest('a')) return; const f = e.target.closest('.nt-s, .nt-t'); if (f) flip(f.closest('.nt')); return; }
+    if (b.classList.contains('nt-a')) { const c = b.closest('.nt-c'); if (c) go($('.nt-s', c), +b.dataset.dir); return; }
+    if (b.classList.contains('nt-b')) { flip(b.closest('.nt')); return; }
+    if (b.dataset.copy) {
+      const v = b.dataset.copy;
+      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast(b.dataset.msg || '복사했습니다'), () => toast(v));
+    }
+  });
+
+  // ---- 사진 현장 크게 보기·넘겨 보기 ----
+  function initGallery(root) {
+    $$('[data-gallery]', root).forEach(box => {
+      if (box.dataset.ready) return; box.dataset.ready = 1;
+      const dlg = $('[data-lbx]', box), strip = $('.lbx-s', box);
+      if (!dlg || !strip) return;
+      const n = strip.children.length;
+      let cur = 0, opener = null;
+      const idx = () => Math.min(n - 1, Math.max(0, Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth))));
+      const sync = () => {
+        cur = idx();
+        const el = $('[data-li]', dlg); if (el) el.textContent = cur + 1;
+        $$('.lbx-a', dlg).forEach(b => { b.disabled = b.dataset.ldir === '-1' ? cur === 0 : cur === n - 1; });
+      };
+      const step = d => {
+        const next = Math.min(n - 1, Math.max(0, idx() + d));
+        strip.scrollTo({ left: next * strip.clientWidth, behavior: calm() });
+      };
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-shot]'); if (!b) return;
+        opener = b;
+        cur = +b.dataset.shot || 0;
+        dlg.showModal();
+        strip.scrollTo({ left: cur * strip.clientWidth, behavior: 'instant' });
+        sync();
+        strip.focus({ preventScroll: true });
+      });
+      strip.addEventListener('scroll', () => { cancelAnimationFrame(strip.k); strip.k = requestAnimationFrame(sync); }, { passive: true });
+      dlg.addEventListener('click', e => {
+        const dir = e.target.closest('[data-ldir]');
+        if (dir && !dir.disabled) { step(+dir.dataset.ldir); return; }
+        if (e.target.closest('[data-close]') || e.target === dlg || e.target.classList.contains('lbx-p')) dlg.close();
+      });
+      dlg.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          step(e.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+      dlg.addEventListener('close', () => { opener?.focus(); opener = null; });
+      addEventListener('resize', () => { if (dlg.open) strip.scrollTo({ left: cur * strip.clientWidth, behavior: 'instant' }); });
+    });
+  }
+
+  const initAll = (root = document) => {
+    $$('[data-news]', root).forEach(initNews);
+    $$('[data-photo]', root).forEach(initPhoto);
+    $$('[data-cal]', root).forEach(initCal);
+    initNotes(root);
+    initGallery(root);
+  };
+
+  // ---- 미리보기: #주소로 쪽 바꾸기 ----
+  if (DATA.preview) {
+    const views = $$('main > section[data-v]');
+    const show = () => {
+      const h = location.hash.slice(1) || 'home';
+      const exact = views.find(s => s.dataset.v === h);
+      if (!exact && h) {
+        const target = document.getElementById(h);
+        if (target) { target.scrollIntoView({ behavior: calm() }); return; }
+      }
+      const v = exact || views[0];
+      views.forEach(s => s.classList.toggle('hide', s !== v));
+      $$('nav.mn a').forEach(a => a.dataset.r === v.dataset.top ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+      document.title = v.dataset.title || document.title;
+      initAll(v);
+      window.scrollTo(0, 0);
+    };
+    addEventListener('hashchange', show);
+    show();
+  } else initAll();
+}

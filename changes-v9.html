@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 9차 시안 · 이번에 바뀐 것</title>
+<link rel="icon" href="v9/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.624dc66826.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+</head>
+<body>
+<main class="w">
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="4" fill="#faf9f6"/><g fill="none" stroke="#1f2023" stroke-width="6"><path d="M12 11H26 M6 23H32 M20 23Q20 41 7 52 M17 36L30 52 M36 11H58 M47 11Q47 21 37 28 M46 18L57 28 M36 39H55V56"/></g></svg>
+<p class="back"><a href="./">← 9차 시안 첫 쪽</a></p>
+<h1>이번에 바뀐 것</h1>
+<p class="lead">12월 22일에 8차 시안을 보고 주신 의견 17가지를 이렇게 반영했습니다. 말씀대로 '준비해 주실 것'과 '답해 주실 것' 목록은 8차 내용을 이어서 계속 띄워 둡니다. 답을 주신 항목만 빼고 새로 생긴 항목을 더했습니다. 맨 아래 '쪽 목록'에서 바뀐 곳으로 바로 가실 수 있습니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#source">원문 되살리기</a></li>
+<li><a href="#posts">소식 게시글</a></li>
+<li><a href="#now">현재 하고 있는 것</a></li>
+<li><a href="#orgs">단체 소개</a></li>
+<li><a href="#career">커리어 플랜</a></li>
+<li><a href="#love">사랑과 평화</a></li>
+<li><a href="#support">후원하기와 외주의뢰</a></li>
+<li><a href="#favicon">파비콘</a></li>
+<li><a href="#admin">관리자 페이지</a></li>
+<li><a href="#check">화면과 검사</a></li>
+<li><a href="#remain">남은 일</a></li>
+<li><a href="#pages">쪽 목록</a></li>
+</ol></nav>
+
+<h2 id="source">원문 되살리기</h2>
+<ul class="dots">
+<li>미션과 비전을 옛 홈페이지 첫 화면 글자 그대로 되돌렸습니다. 굵은 글씨 세 곳도 원문대로입니다.</li>
+<li>다른 쪽 글도 옛 홈페이지와 하나씩 맞춰 봤습니다. AI가 쉬운 말로 풀어 쓴 84곳을 원문 표현으로 되돌렸습니다. 스토리 48곳, 포트폴리오 공익활동 27곳, 후원하기 4곳, 사랑과 평화 3곳, 외주의뢰 1곳, 화면에 보이지 않는 프로필 소개 칸 1곳입니다.</li>
+<li>앞 차례에 다듬은 소식 게시글 373건도 원문과 맞춰 봤습니다. 98건 180곳을 원문대로 되돌렸습니다.</li>
+<li>직접 설계해 쓰신 문장 129개를 따로 목록으로 만들었습니다. 이후 글을 고칠 때마다 이 문장이 한 글자도 바뀌지 않았는지 프로그램으로 확인합니다.</li>
+</ul>
+
+<h2 id="posts">소식 게시글</h2>
+<ul class="dots">
+<li>이은주 의원실 입사·퇴사 게시글 제목과 본문에 '정의당'을 넣었습니다. 거제 촬영 게시글은 아직 숨겨 두었습니다.</li>
+<li>함께주택협동조합 게시글 두 건을 새로 썼습니다. 2025년 성미산마을축제 부스에 아이유 굿즈를 기부하신 일과 2026년 4월 조직위원회 참여입니다. 2026년 함께살롱 사진 강의와 축제 사진 봉사 게시글은 내용을 보탰습니다.</li>
+<li>2021년 대학언론인 어워드 첫 기획을 숨겼습니다. 다른 실패한 기획 5건은 대언넷 누리집에 기록이 있어 남겼습니다.</li>
+<li>2021년 상반기 연구 게시글에는 대언넷 누리집의 미완성 연구 자료 링크를 달았습니다. 누리집에 없는 '대학자치기본법 제정' 팀원 모집 게시글은 숨기고 '답해 주실 것'에서 여쭙니다.</li>
+<li>동아일보 〈꿈이 뭐예요?〉 첫 상영을 알린 2020년 7월 2일 보도를 언론보도 게시글로 넣었습니다.</li>
+<li>소식 게시글 전체 검토는 말씀대로 구글 드라이브 자료를 받아 반영한 뒤에 하겠습니다.</li>
+</ul>
+
+<h2 id="now">현재 하고 있는 것</h2>
+<ul class="dots">
+<li>직함을 모두 뺐습니다. '박소은과 백현진에게 영감을 받은'도 뺐습니다.</li>
+<li>모든 쪽 맨 아래 바닥글에는 직함이 아직 남아 있습니다. 바닥글에서도 뺄지는 '답해 주실 것'에서 여쭙니다.</li>
+</ul>
+
+<h2 id="orgs">단체 소개</h2>
+<ul class="dots">
+<li>항목만 나열하던 더플릭과 빠띠 두 곳의 단체 소개를 줄글로 바꿨습니다. 원문에서 멀어진 단체 소개 17곳도 옛 홈페이지 표현으로 되돌렸습니다.</li>
+<li>모든 단체 소개를 세 문장 이내로 맞췄습니다. 줄이면서 뺀 활동은 그 단체 쪽의 게시글과 스토리, 포트폴리오에 그대로 남아 있습니다.</li>
+<li>단체마다 누리집과 SNS 주소를 받을 목록을 '준비해 주실 것'에 넣었습니다. 매거진 MIRROR를 맨 앞에 두었습니다.</li>
+</ul>
+
+<h2 id="career">커리어 플랜</h2>
+<ul class="dots">
+<li>스토리에서 이어지는 앞으로의 계획만 남겼습니다. '생각과 관심' 단계와 지나온 계획을 뺐습니다. 이제 커리어 목표, 사회변화 비전, 신념의 세 단계 17주제입니다.</li>
+<li>뺀 글 가운데 다시 넣을 만한 항목은 '답해 주실 것'의 '커리어 플랜에서 뺀 것'에 모았습니다. 되살릴 것을 골라 주시면 됩니다.</li>
+<li>원문에서 멀어진 26곳은 원래 표현으로 되돌렸습니다.</li>
+</ul>
+
+<h2 id="love">사랑과 평화</h2>
+<ul class="dots">
+<li>인스타그램과 페이스북 게시물을 처음부터 다시 읽어 쪽지 15개를 더했습니다. 팬케이크, 더벅머리, 외장하드, 고양이, 겨울, 라오스, 후쿠오카, 관종하우스 집들이, 밤하늘, 캠핑웨건, 당근마켓, 자전거와 배드민턴, 별 사진, 피자, 헬스장 이야기입니다. 이제 45개입니다.</li>
+<li>사진은 게시물 사진만 썼습니다. 사는 곳이 드러나는 내용은 뺐습니다.</li>
+</ul>
+
+<h2 id="support">후원하기와 외주의뢰</h2>
+<ul class="dots">
+<li>후원하기 성과보고는 '최근 열흘 동안 한 일'을 먼저 보여 줍니다. 오늘을 포함해 최근 열흘 날짜의 게시글만 나오고 앞으로 할 일과 일자가 없는 월 단위 기록은 빠집니다.</li>
+<li>외주의뢰 '강의 요청하기' 사진을 2024년 8월 서울청년센터 강동 '쉽고 빠른 사진 기초' 강의 때 수강생들과 찍은 셀카로 바꿨습니다. 양 끝 얼굴이 잘리지 않게 사진 전체를 보여 줍니다.</li>
+</ul>
+
+<h2 id="favicon">파비콘</h2>
+<ul class="dots">
+<li>고르신 3번을 사이트 파비콘으로 바꿨습니다. 브라우저 탭과 휴대폰 홈 화면 아이콘에 같은 그림이 쓰입니다.</li>
+</ul>
+
+<h2 id="admin">관리자 페이지</h2>
+<ul class="dots">
+<li>8차 때 찾은 고칠 점을 고친 뒤 다른 AI 작업자 둘이 화면과 코드를 다시 점검했습니다. 화면 시험에서 앞서 찾은 35건은 모두 고쳐졌습니다. 코드 검토에서는 앞서 찾은 12건 가운데 11건이 고쳐졌고 1건이 남았습니다. 남은 1건과 두 점검에서 새로 찾은 문제 5건을 지금 고치고 있습니다. 게시글을 불러오는 사이 '새 기록 쓰기'로 옮기면 쓰던 글이 덮이는 문제, 설정 점검이 오류 종류와 상관없이 같은 해결법을 알려 주던 문제, 깨진 기록의 표지를 목록 정리 때 지우는 문제 등입니다.</li>
+<li>고친 뒤에는 두 작업자가 다시 점검합니다. 찾은 문제가 하나도 남지 않으면 체험판을 새로 올립니다.</li>
+</ul>
+
+<h2 id="check">화면과 검사</h2>
+<ul class="dots">
+<li>글은 agy(Gemini)로 다시 다듬었습니다. 소식 게시글, 쪽 글, 커리어 플랜, 사랑과 평화를 나눠 맡겼습니다. 다듬은 뒤에는 숫자와 출처, 직접 쓰신 문장이 바뀌지 않았는지 프로그램으로 확인했습니다.</li>
+<li>1차부터 9차까지 주신 요구가 모두 반영됐는지 agy 셋이 나눠 396가지를 원문과 맞춰 봤습니다. 덜 된 것으로 나온 10건 가운데 지금 고칠 수 있는 것은 바로 고쳤습니다. 링크 미리보기 그림 3건과 이미 실린 글의 수정 감지, 관리자 페이지, 드라이브 자료처럼 아직 남은 일은 아래 '남은 일'에 적었습니다.</li>
+<li>화면은 Codex가 휴대폰과 컴퓨터, 밝은 화면과 어두운 화면에서 찍어 점검했습니다. 고칠 점 10건을 모두 고쳤습니다. 휴대폰 아래 메뉴가 쪽 맨 끝 글을 가리던 것, '답해 주실 것'의 질문 번호가 안쪽 목록까지 세던 것, 링크 누를 자리가 좁던 것 등입니다.</li>
+</ul>
+
+<h2 id="remain">남은 일</h2>
+<ul class="dots">
+<li><b>소식 전체 검토</b>구글 드라이브 자료를 받으면 빠진 이야기와 잘못 분류된 게시글을 바로잡겠습니다. 그다음 직접 확인하실 수 있게 올리겠습니다.</li>
+<li><b>단체 링크</b>주소를 받으면 단체 쪽에 달고 그 계정의 글에서 빠진 게시글을 더 찾겠습니다.</li>
+<li><b>관리자 페이지</b>위에 적은 대로 고치고 다시 점검하는 중입니다. 계정이 생기면 기록 저장, 사진 올리기, 편집 제안, 설정 점검을 직접 시험해 보겠습니다.</li>
+<li><b>네트워킹 파티 후기</b>12월 20일 네트워킹 파티 후기는 아직 웹에 올라오지 않았습니다. 올라오면 게시글로 넣겠습니다.</li>
+<li><b>링크 미리보기 그림 3건</b>토끼풀, 대학알리, 연세춘추 기사 3건은 그 누리집에서 미리보기 그림을 받지 못했습니다. 다음에 다시 받겠습니다.</li>
+<li><b>이미 실린 글의 수정 감지</b>매주 새 글 모으기는 새로 올라온 글만 찾습니다. 이미 넣은 기사가 나중에 고쳐졌는지는 아직 알아내지 못합니다. 네이버 뉴스는 자동 접속을 막아 읽지 못합니다.</li>
+<li><b>매주 자동 실행과 SNS 새 글 모으기</b>차종관 님 명의 GitHub 저장소와 SNS 앱 권한이 생기면 켜겠습니다.</li>
+</ul>
+
+<h2 id="pages">쪽 목록</h2>
+<ol class="pages">
+<li><div><a href="v9/">스토리(첫 쪽)</a><span>원문으로 되돌린 미션·비전과 스토리, 직함을 뺀 '현재 하고 있는 것'</span></div></li>
+<li><div><a href="v9/news/">소식</a><span>줄글로 바꾼 단체 소개와 새 게시글</span></div></li>
+<li><div><a href="v9/news/2022-05-16-1446a8/">게시글 · 정의당 이은주 의원실 입사</a><span>정당 이름을 넣은 게시글</span></div></li>
+<li><div><a href="v9/news/2025-11-08-bf6b32/">게시글 · 성미산마을축제 함께주택 부스에 아이유 굿즈 기부</a><span>함께주택협동조합 새 게시글</span></div></li>
+<li><div><a href="v9/news/2020-07-02-473fe1/">게시글 · 동아일보 〈꿈이 뭐예요?〉 첫 상영 보도</a><span>새로 넣은 언론보도</span></div></li>
+<li><div><a href="v9/news/org/hamkke/">단체 쪽 · 함께주택협동조합</a><span>새 게시글과 세 문장 소개</span></div></li>
+<li><div><a href="v9/news/org/theflick/">단체 쪽 · 더플릭</a><span>줄글로 바꾼 소개</span></div></li>
+<li><div><a href="v9/career/">커리어 플랜</a><span>앞으로의 계획만 남긴 세 단계</span></div></li>
+<li><div><a href="v9/love/">사랑과 평화</a><span>새 쪽지 15개</span></div></li>
+<li><div><a href="v9/support/">후원하기</a><span>최근 열흘 동안 한 일</span></div></li>
+<li><div><a href="v9/work/">외주의뢰</a><span>강의 요청하기 단체 셀카</span></div></li>
+<li><div><a href="v9/admin/">관리자 페이지 체험판</a><span>고친 내용은 이 브라우저에만 남습니다</span></div></li>
+<li><div><a href="review/">검토 목록</a><span>매주 모은 새 글 가운데 관련 있는 글</span></div></li>
+<li><div><a href="todo/">사진과 캡션 요청</a><span>캡션과 대신 쓸 사진을 받을 곳</span></div></li>
+</ol>
+
+<p class="foot"><a href="./">← 9차 시안 첫 쪽</a></p>
+</main>
+</body>
+</html>

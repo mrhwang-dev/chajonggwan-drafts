@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko" data-mode="demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>관리자 · 차종관</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="admin.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="demo-bar" data-demo-only hidden>시안 데모: 저장은 이 브라우저에만 됩니다 <button type="button" class="link" data-demo-reset>데모 처음으로</button></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home">차종관 관리자</a>
+    <span class="who" data-who></span>
+  </div>
+  <nav class="tabs" aria-label="관리자 메뉴">
+    <a href="#records" data-tab="records">기록</a>
+    <a href="#pages" data-tab="pages">쪽 글</a>
+    <a href="#sns" data-tab="sns">SNS 제안</a>
+    <a href="#proposals" data-tab="proposals">편집 제안</a>
+    <a href="#people" data-tab="people" data-admin-only>사람과 권한</a>
+    <a href="#backup" data-tab="backup" data-admin-only>백업</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><p class="muted pad">불러오는 중입니다…</p></main>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="pad">관리자 페이지는 자바스크립트를 켜야 쓸 수 있습니다.</p></noscript>
+</body>
+</html>
