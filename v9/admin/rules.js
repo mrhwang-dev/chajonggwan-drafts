@@ -337,20 +337,31 @@ export function listRow(r) {
 // 후원 계좌(support.json)와 연락처(profile.json)는 OWNER_EMAIL만 바로 저장한다. 다른 관리자가 고치면 편집 제안이 되고, 승인도 주인만 한다
 export const OWNER_ONLY = new Set(['content/support.json', 'content/profile.json']);
 // 그중에서도 차종관 님만 바꾸는 칸(A5). 다른 관리자·편집자가 이 칸을 바꿔 저장하거나 제안하면 서버가 403으로 막는다(같은 파일의 다른 칸은 제안할 수 있다).
-// 목록 칸(orgs[].url)은 값 묶음으로 견준다(순서만 바꾸면 바뀐 것으로 보지 않는다)
+// 목록 칸(orgs[].url)은 주소가 있는 항목의 이름과 주소를 한 묶음으로 견준다. 주소나 이름을 맞바꾸면 링크가 다른 단체로 이어지기 때문이다. 순서만 바꾸면 바뀐 것으로 보지 않는다
 export const OWNER_FIELDS = {
   'content/support.json': ['account_label', 'account', 'parti', 'orgs[].url'],
   'content/profile.json': ['email', 'sns[].url'],
   'content/work.json': ['postcard.form']
 };
+// 사이트가 링크 글로 쓰는 칸(tools/build.mjs의 후원 단체와 SNS). labelOf()처럼 id·title을 먼저 보면 그 칸을 새로 넣어 바꾼 이름을 가릴 수 있어 이 칸만 본다
+const ITEM_NAME = 'name';
+const filled = v => v !== undefined && v !== null && v !== '';
+// 견줄 값들. 목록 칸은 주소가 있는 항목마다 [이름, 주소]. 이름은 꼴을 바꾸지 않고 그대로 담아 배열·객체로 바꿔도 다른 값이 된다
 function fieldValues(o, field) {
   const [head, rest] = field.split('[].');
   let v = o;
-  if (rest === undefined) { for (const k of head.split('.')) v = v && typeof v === 'object' ? v[k] : undefined; return [v]; }
   for (const k of head.split('.')) v = v && typeof v === 'object' ? v[k] : undefined;
-  return Array.isArray(v) ? v.map(x => (x && typeof x === 'object' ? x[rest] : undefined)) : [];
+  if (rest === undefined) return filled(v) ? [v] : [];
+  return Array.isArray(v) ? v.filter(x => x && typeof x === 'object' && filled(x[rest])).map(x => [x[ITEM_NAME] ?? '', x[rest]]) : [];
 }
-const valueSet = vals => vals.filter(x => x !== undefined && x !== null && x !== '').map(x => JSON.stringify(x)).sort().join('\n');
+const valueSet = vals => vals.map(x => JSON.stringify(x)).sort().join('\n');
+// 이 칸이 주인 칸인가. field는 OWNER_FIELDS와 같은 꼴(orgs[].name), item은 그 칸이 든 항목. 주소가 있는 항목은 이름 칸도 주인 칸이다
+export function isOwnerField(path, field, item = null) {
+  return (OWNER_FIELDS[path] || []).some(f => {
+    const [head, rest] = f.split('[].');
+    return f === field || (rest !== undefined && field === `${head}[].${ITEM_NAME}` && filled(item?.[rest]));
+  });
+}
 export function ownerFieldChanges(path, before, after) {
   return (OWNER_FIELDS[path] || []).filter(f => valueSet(fieldValues(before, f)) !== valueSet(fieldValues(after, f)));
 }

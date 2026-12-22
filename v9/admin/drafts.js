@@ -43,6 +43,8 @@ export const RECORD_LABELS = {
 };
 
 export const OWNER_LOST_MSG = '계좌 같은 주인 칸은 보관하지 않습니다.';
+// 고친 주인 칸은 없지만 되살릴 때 주소를 채우지 못하는 항목이 있을 때(이름을 고친 SNS 항목 등)
+export const OWNER_BLANK_MSG = '되살릴 때 주소를 채우지 못하는 항목이 있어 그 주소는 다시 적어야 합니다.';
 export const QUOTA_TIP = '첫 화면을 새 창으로 열어 자동 보관 지우기로 비울 수 있습니다(보관한 글은 모두 지워집니다).';
 
 export const clone = o => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
@@ -97,18 +99,47 @@ export function stripOwner(path, obj, ownerFields = {}) {
   return out;
 }
 
-export function fillOwner(path, obj, cur, ownerFields = {}) {
+const filled = v => v !== undefined && v !== null && v !== '';
+const omit = (x, ...ks) => (x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).filter(([k]) => !ks.includes(k))) : x);
+// 목록 항목(mine)마다 지금 판(now)의 같은 항목을 찾는다: { k: 자리(-1이면 모름), renamed: 내가 이름을 고친 항목인가 }.
+// 다른 단체의 주소가 붙지 않게 확실할 때만 짝짓는다. 이름(또는 주소를 뺀 내용 모두)이 같은 항목이 양쪽에 하나씩이거나, 고치기 시작한 판(start)을 거쳐 같은 항목임을 알 때다.
+// 자리는 목록 전체가 같을 때만 믿는다. 이름을 고친 항목은 나머지 글이 같고 옛 이름이 내 목록에 없을 때만 같은 항목으로 본다
+function sureItems(mine, now, start, key) {
+  const same = (x, y) => sameJson(omit(x, key), omit(y, key));
+  const name = (x, y) => filled(x?.name) && sameJson(x.name, y?.name);
+  const text = (x, y) => Object.values(omit(x, key, 'name') || {}).some(filled) && sameJson(omit(x, key, 'name'), omit(y, key, 'name'));
+  const find = (a, b, renamed = false) => {
+    if (a.length === b.length && a.every((x, i) => same(x, b[i]))) return a.map((x, i) => i);
+    const only = (x, t) => (a.filter(y => t(x, y)).length === 1 && b.filter(y => t(x, y)).length === 1 ? b.findIndex(y => t(x, y)) : -1);
+    return a.map(x => {
+      const k = Math.max(only(x, same), only(x, name));
+      if (k >= 0 || !renamed) return k;
+      const r = only(x, text);
+      return r >= 0 && !a.some(y => name(b[r], y)) && !b.some(y => name(x, y)) ? r : -1;
+    });
+  };
+  const direct = find(mine, now), used = new Set(direct), via = find(mine, start, true), next = find(start, now);
+  return mine.map((x, i) => {
+    const k = direct[i] >= 0 ? direct[i] : next[via[i]] ?? -1;
+    if (direct[i] < 0 && used.has(k)) return { k: -1, renamed: false };
+    return { k, renamed: k >= 0 && !sameJson(x?.name, now[k]?.name) };
+  });
+}
+
+// from: 이 글이 고치기 시작한 판. 어느 항목의 주소인지 알 수 없으면 비워 둔다(칸은 남겨 다시 적을 수 있게 한다)
+export function fillOwner(path, obj, cur, ownerFields = {}, from = null) {
   const fs = ownerFields?.[path] || [];
   if (!fs.length || !obj || typeof obj !== 'object') return clone(obj);
   const out = clone(obj);
   for (const f of fs) {
     const [head, rest] = f.split('[].');
     if (rest !== undefined) {
-      const now = Array.isArray(cur?.[head]) ? cur[head] : [];
-      (Array.isArray(out[head]) ? out[head] : []).forEach((x, i) => {
+      if (!Array.isArray(out[head])) continue;
+      const now = listOf(cur, head), at = sureItems(out[head], now, listOf(from, head), rest);
+      out[head].forEach((x, i) => {
         if (!x || typeof x !== 'object') return;
-        const m = now.find(y => y && x.name && y.name === x.name) || now[i];
-        if (m && rest in m) x[rest] = clone(m[rest]); else delete x[rest];
+        const m = now[at[i].k];
+        if (!m) x[rest] = ''; else if (rest in m) x[rest] = clone(m[rest]); else delete x[rest];
       });
       continue;
     }
@@ -121,6 +152,88 @@ export function fillOwner(path, obj, cur, ownerFields = {}) {
     }
   }
   return out;
+}
+
+const listOf = (o, head) => (Array.isArray(o?.[head]) ? o[head] : []);
+// 되살린 글(obj)에서 주인이 살펴야 할 목록 항목: blank는 주소를 비워 둔 것, renamed는 이름을 고친 항목이라 지금 주소가 맞는지 봐야 하는 것
+export function ownerGaps(path, obj, cur, from, ownerFields = {}) {
+  const gaps = { blank: [], renamed: [] };
+  for (const f of ownerFields?.[path] || []) {
+    const [head, key] = f.split('[].');
+    if (key === undefined) continue;
+    const mine = listOf(obj, head), now = listOf(cur, head);
+    sureItems(mine, now, listOf(from, head), key).forEach(({ k, renamed }, i) => {
+      if (k < 0) gaps.blank.push({ head, key, i });
+      else if (renamed && filled(now[k]?.[key])) gaps.renamed.push({ head, key, i });
+    });
+  }
+  return gaps;
+}
+// 지금 화면의 글(state)을 보관했다가 되살리면 주인 칸에서 무엇이 빠지는가. ''(없음), 'edit'(고친 주인 칸), 'blank'(고치지 않았지만 되살릴 때 채우지 못하는 주소)
+export function ownerLoss(path, state, base, ownerFields = {}) {
+  const back = fillOwner(path, state, base, ownerFields, base);
+  let blank = false;
+  for (const f of ownerFields?.[path] || []) {
+    const [head, key] = f.split('[].');
+    const at = o => head.split('.').reduce((v, k) => v?.[k], o);
+    const was = key === undefined ? [] : listOf(base, head).map(x => x?.[key]);
+    const pairs = key === undefined ? [[at(state), at(back)]] : listOf(state, head).map((x, i) => [x?.[key], back[head][i]?.[key]]);
+    for (const [a, b] of pairs) {
+      if (sameJson(a, b) || (!filled(a) && !filled(b))) continue;
+      if (filled(b) || !was.some(u => sameJson(u, a))) return 'edit';
+      blank = true;
+    }
+  }
+  return blank ? 'blank' : '';
+}
+
+// 주인이 아닌 사람의 글(obj)을 지금 판(cur)의 주인 칸에 맞춘다. 되살리기, 다시 얹기, 돌려받은 제안에서 쓴다. from: 그 글이 고치기 시작한 판.
+// 주소가 있는 항목은 이름과 주소를 함께 견주므로(rules.js ownerFieldChanges) 그사이 주인이 이름을 바꾸거나 항목을 더하고 빼면
+// 옛 이름이 남은 글은 저장이 막히고, 그 칸은 잠겨 있어 고칠 수도 없다
+export function followOwner(path, obj, cur, from, ownerFields = {}) {
+  const out = fillOwner(path, obj, cur, ownerFields);
+  for (const f of ownerFields?.[path] || []) {
+    const [head, rest] = f.split('[].');
+    if (rest === undefined || !Array.isArray(obj?.[head])) continue;
+    out[head] = Array.isArray(cur?.[head]) ? followItems(obj[head], cur[head], listOf(from, head), rest) : obj[head].map(x => clone(omit(x, rest)));
+  }
+  return out;
+}
+// a의 항목마다 b의 짝(자리 번호, 없으면 -1). 앞의 기준으로 모두 짝지은 뒤에 다음 기준을 본다
+function pairItems(a, b, tests) {
+  const at = a.map(() => -1), used = new Set();
+  for (const t of tests) a.forEach((x, i) => {
+    if (at[i] >= 0) return;
+    const j = b.findIndex((y, k) => !used.has(k) && t(x, y, i, k));
+    if (j >= 0) { at[i] = j; used.add(j); }
+  });
+  return at;
+}
+// 항목마다 지금 판의 짝을 찾아 내가 바꾼 칸만 얹고, 주소와 주소가 있는 항목의 이름은 지금 값으로 둔다. 순서는 내 것을 따른다.
+// 주인이 뺀 항목은 함께 빼되 내가 고친 글이 있으면 주소 없이 남기고, 주인이 더한 항목은 넣는다. 보관본에는 주소가 없어 이름과 나머지 칸으로 짝짓는다
+function followItems(mine, now, start, key) {
+  const bare = x => omit(x, key), more = x => omit(x, key, 'name');
+  const name = (x, y) => !!x?.name && sameJson(x.name, y?.name);
+  const url = (x, y) => !!x?.[key] && sameJson(x[key], y?.[key]);
+  const text = (x, y) => Object.keys(more(x) || {}).length > 0 && sameJson(more(x), more(y));
+  const same = (x, y) => sameJson(bare(x), bare(y));
+  const sets = [(x, y) => same(x, y) && url(x, y), same, (x, y) => name(x, y) && url(x, y), name, url, text];
+  const from = pairItems(mine, start, [...sets, (x, y, i, k) => mine.length === start.length && i === k]).map(j => start[j]);
+  const at = pairItems(mine.map((x, i) => from[i] ?? x), now, sets);
+  const rows = [];
+  mine.forEach((x, i) => {
+    const y = now[at[i]];
+    if (y === undefined) {
+      if (from[i] === undefined || !same(x, from[i])) rows.push({ k: -1, x: clone(bare(x)) });
+      return;
+    }
+    if (!y || typeof y !== 'object' || !x || typeof x !== 'object') { rows.push({ k: at[i], x: clone(x) }); return; }
+    const out = carryDiff(y, from[i] ?? {}, x);
+    for (const c of y[key] ? [key, 'name'] : [key]) if (c in y) out[c] = clone(y[c]); else delete out[c];
+    rows.push({ k: at[i], x: out });
+  });
+  now.forEach((y, k) => { if (!at.includes(k)) rows.splice(rows.findIndex(r => r.k === k - 1 && k > 0) + 1, 0, { k, x: clone(y) }); });
+  return rows.map(r => r.x);
 }
 
 export function textsFromRecord(r, oldBody = null) {
@@ -849,6 +962,12 @@ export function createDraftSession(store, {
     return dirty;
   };
 
+  // 보관하지 못하는 주인 칸을 알리는 글. edit: 고친 주인 칸이 있을 때의 글. 주소만 다시 적으면 되는 때는 그 말을 한다
+  const ownerMsg = edit => {
+    const loss = getOwnerLost();
+    return loss !== 'blank' ? (loss ? edit : '') : textChanged() ? OWNER_BLANK_MSG : '';
+  };
+
   const notKeptText = () => {
     if (failReason === 'logout' || store.isLoggedOut()) return '로그아웃해서 자동 보관하지 않습니다. 저장하기 전에 이 화면을 떠나지 마세요.';
     if (failReason === 'cleared') return '다른 창에서 자동 보관을 지웠습니다. 지금 화면의 글은 아직 이 브라우저에 보관되지 않았습니다.';
@@ -860,7 +979,7 @@ export function createDraftSession(store, {
   const stateMessage = ({ busy = false } = {}) => {
     if (!dirty || busy) return null;
     const photoChg = !!getPhotosChanged();
-    const ownLost = !!getOwnerLost();
+    const ownLost = ownerMsg(OWNER_LOST_MSG);
     if (!textChanged()) {
       if (photoChg && ownLost) return '고른 사진과 캡션, 계좌 같은 주인 칸은 남지 않습니다. 저장하기 전에 이 화면을 떠나지 마세요.';
       if (photoChg) return '고친 사진·캡션이 있습니다. 저장하기 전에 이 화면을 떠나면 고른 사진과 캡션은 남지 않습니다.';
@@ -868,7 +987,7 @@ export function createDraftSession(store, {
       return '';
     }
     if (failReason) return `고친 내용이 있습니다. ${notKeptText()}`;
-    const loss = [photoChg ? '고른 사진과 캡션은 남지 않습니다.' : '', ownLost ? OWNER_LOST_MSG : ''].filter(Boolean).join(' ');
+    const loss = [photoChg ? '고른 사진과 캡션은 남지 않습니다.' : '', ownLost].filter(Boolean).join(' ');
     return loss ? `${loss} 다른 칸의 고친 내용은 이 브라우저에 자동 보관합니다.` : '고친 내용이 있습니다(이 브라우저에 자동 보관)';
   };
 
@@ -909,7 +1028,7 @@ export function createDraftSession(store, {
     const txtChg = textChanged();
     const lost = [
       uploading ? '올리던 사진은 남지 않습니다.' : '',
-      getOwnerLost() ? `${OWNER_LOST_MSG} 떠나면 그 칸에 고친 것은 사라집니다.` : '',
+      ownerMsg(`${OWNER_LOST_MSG} 떠나면 그 칸에 고친 것은 사라집니다.`),
       !uploading && getPhotosChanged() ? '고른 사진과 캡션은 남지 않습니다.' : ''
     ].filter(Boolean).join(' ');
     const keep = !dirty || !txtChg ? ''
@@ -933,7 +1052,7 @@ export function createDraftSession(store, {
           : failReason === 'unkept' ? '이 화면의 글은 자동 보관하지 않습니다.'
             : `이 브라우저 저장 공간이 차서 고친 글을 남기지 못했습니다. ${QUOTA_TIP}`) : '',
       getPhotosChanged() ? '고른 사진과 캡션은 이 브라우저에 보관되지 않습니다.' : '',
-      getOwnerLost() ? '계좌 같은 주인 칸은 이 브라우저에 보관되지 않습니다.' : ''
+      ownerMsg('계좌 같은 주인 칸은 이 브라우저에 보관되지 않습니다.')
     ].filter(Boolean);
     return [
       '로그인이 끝났습니다.',
@@ -959,7 +1078,8 @@ export function createDraftSession(store, {
     if (getPhotosChanged() && !confirmFn('지금 고른 사진과 캡션을 버리고 보관된 내용을 되살릴까요?')) return false;
     flush();
     if (dirty && textChanged() && !isPersisted() && !confirmFn('지금 고친 내용을 이 브라우저에 보관하지 못했습니다. 버리고 선택한 보관본을 되살릴까요?')) return false;
-    if (dirty && getOwnerLost() && !confirmFn('계좌 같은 주인 칸에 고친 내용은 남지 않습니다. 버리고 선택한 보관본을 되살릴까요?')) return false;
+    const loss = getOwnerLost();
+    if (dirty && loss && loss !== 'blank' && !confirmFn('계좌 같은 주인 칸에 고친 내용은 남지 않습니다. 버리고 선택한 보관본을 되살릴까요?')) return false;
     return true;
   };
 

@@ -2,13 +2,13 @@
 // 실제 사이트(data-mode="live"): /admin/api/*에 묻고 저장한다. 로그인과 권한은 서버(functions/admin)가 본다.
 // 시안 데모(data-mode="demo"): data/demo.json(공개된 내용만)을 읽고, 고친 것과 올린 사진은 이 브라우저(localStorage)에만 둔다.
 import {
-  AREAS, KINDS, WORK_SUBS, ROLES, PAGE_FILES, CAPTION_MAX, OWNER_FIELDS, UPLOAD, SITE_KEY,
+  AREAS, KINDS, WORK_SUBS, ROLES, PAGE_FILES, CAPTION_MAX, OWNER_FIELDS, isOwnerField, UPLOAD, SITE_KEY,
   pathKind, recordPath, recordId, recordProblems, recordPathProblems, pageProblems, siteProblems, uploadProblems, personProblems, normEmail,
   safeUrl, listRow, recordSiteKey, stripBadLine, stripBadText, stripBadCaption, rawBodyBadPos, rawLinesBadPos
 } from './rules.js';
 import {
   DRAFT_PREFIX, LOGOUT_KEY, CLEARED_GEN_KEY, LEGACY_CLEARED_KEY, DISCARDED_KEY,
-  stripOwner as stripOwnerOf, fillOwner as fillOwnerOf, recordToSaveData, textsFromRecord, orphanPost,
+  stripOwner as stripOwnerOf, fillOwner as fillOwnerOf, followOwner, ownerGaps, ownerLoss, recordToSaveData, textsFromRecord, orphanPost,
   carryDiff, carryState, nameDrafts, createDraftStore, createDraftSession
 } from './drafts.js';
 import { openPhoto, makeSet, sameFile } from './photo.js';
@@ -236,9 +236,12 @@ async function initDrafts() {
 // 주인 칸 다루기. 칸 이름은 rules.js OWNER_FIELDS 꼴(account, orgs[].url, postcard.form)
 const ownerFieldsOf = path => OWNER_FIELDS[path] || [];
 const fieldPath = p => String(p).replace(/\[\d+\]/g, '[]');
-const isOwnerField = (path, p) => ownerFieldsOf(path).includes(fieldPath(p));
 const stripOwner = (path, obj) => stripOwnerOf(path, obj, OWNER_FIELDS);
-const fillOwner = (path, obj, cur) => fillOwnerOf(path, obj, cur, OWNER_FIELDS);
+const fillOwner = (path, obj, cur, from) => fillOwnerOf(path, obj, cur, OWNER_FIELDS, from);
+// 다른 판(cur)으로 글을 옮길 때 주인 칸을 맞춘다. 주인이 아니면 잠긴 칸 때문에 저장이 막히지 않게 이름과 항목까지 맞춘다. from: 고치기 시작한 판
+const fitOwner = (path, obj, cur, from) => (S.me.owner ? fillOwner(path, obj, cur, from) : followOwner(path, obj, cur, from, OWNER_FIELDS));
+// from에서 바꾼 칸을 cur 위에 얹을 때 쓸 두 글. 주인은 전과 같이 그대로 쓴다
+const fitBoth = (path, from, state, cur) => (S.me.owner || !ownerFieldsOf(path).length ? [from, state] : [fitOwner(path, from, cur, from), fitOwner(path, state, cur, from)]);
 // 앞 체험판(8·9차)에서 넘어온 보관본(oldDemo)을 지금 화면에 맞춘다. 판 번호가 늘 'demo'였고 옛 본문 파일의 글을 적어 두지 않았다.
 // 고치기 시작한 글이 지금 글과 같으면 지금 판으로 보고, 다르면 그대로 두어 저장할 때 바뀐 곳을 나란히 보인다
 const fitOldDemo = (it, { sha, data, oldBody }) => !it.oldDemo ? it : {
@@ -247,7 +250,7 @@ const fitOldDemo = (it, { sha, data, oldBody }) => !it.oldDemo ? it : {
   ...(!it.oldBody && oldBody && !it.base?.post?.body?.length ? { oldBody } : {})
 };
 // 앞 체험판은 주인 칸도 보관했다. 그 칸을 고친 글이면 고친 값 그대로 되살린다
-const ownerEdited = (path, it) => !!it.oldDemo && ownerFieldsOf(path).length > 0 && !draftStore.sameJson(it.state, fillOwner(path, it.state, it.base));
+const ownerEdited = (path, it) => !!it.oldDemo && ownerFieldsOf(path).length > 0 && !draftStore.sameJson(it.state, fillOwner(path, it.state, it.base, it.base));
 let draftTimer;
 const stateText = () => {
   const st = $('.savebar .state');
@@ -321,7 +324,7 @@ function restoreBanner(screen, sha, onRestore, {
       return;
     }
     const head = h('p', { class: 'draft-head', text: `이 브라우저에 보관한 내용 ${currentEntries.length}건` });
-    const ownerHint = owner && !currentEntries.every(e => ownerEdited(path, e.item)) ? h('p', { class: 'draft-meta', text: '계좌·이메일 같은 주인 칸은 지금 값으로 되살립니다.' }) : null;
+    const ownerHint = owner && !currentEntries.every(e => ownerEdited(path, e.item)) ? h('p', { class: 'draft-meta', text: `계좌·이메일 같은 주인 칸은 지금 값으로 되살립니다.${S.me.owner && ownerFieldsOf(path).some(f => f.includes('[].')) ? ' 어느 항목의 주소인지 알 수 없으면 비워 두고 알려 드립니다.' : ''}` }) : null;
     const photoHint = currentEntries.some(e => e.item.photos) ? h('p', { class: 'draft-meta', text: '고르던 사진은 되살리지 못합니다. 다시 골라 주세요.' }) : null;
     const rows = currentEntries.map((entry, idx) => {
       const it = entry.item;
@@ -1068,7 +1071,7 @@ async function readFix(branch, path) {
   const no = fixBlocked(f);
   if (no) return { file: null, no };
   const m = f.main || !f.main_sha ? f.main : await api('GET', q).catch(() => null);
-  return { file: { ...fixStart(f), path, main: f.main_sha ? { sha: f.main_sha, data: m?.sha === f.main_sha ? m.data : null } : null }, no: null };
+  return { file: { ...fixStart(f, path), path, main: f.main_sha ? { sha: f.main_sha, data: m?.sha === f.main_sha ? m.data : null } : null }, no: null };
 }
 // 보관본 여럿을 복사할 글로
 const keptText = (items, isPage) => items.map(it => isPage ? JSON.stringify(it.state, null, 2) : recordCopyText(recordToSaveData(it.state, { base: it.base, oldBody: it.oldBody, keepOrphan: true }))).join('\n\n');
@@ -1117,9 +1120,9 @@ function fixBlocked(f) {
   if (f.stale?.length) return problemsBox('이 제안을 보낸 뒤 사이트(main)에서 제안의 다른 파일도 바뀌었습니다. 이어서 고칠 수 없으니 제안을 거둔 뒤 새로 보내 주세요.', f.stale);
   return null;
 }
-function fixStart(f) {
+function fixStart(f, path) {
   if (!f.main_changed) return f;
-  return { ...f, data: f.main ? carryDiff(f.main.data, f.base_data || {}, f.data) : f.data, rebased: f.main ? 'merged' : 'deleted' };
+  return { ...f, data: f.main ? carryDiff(f.main.data, ...fitBoth(path, f.base_data || {}, f.data, f.main.data)) : f.data, rebased: f.main ? 'merged' : 'deleted' };
 }
 const fixNote = rec => rec?.rebased === 'merged' ? h('p', { class: 'note', role: 'status', text: '제안을 보낸 뒤 사이트에서 이 파일이 바뀌었습니다. 바뀐 내용 위에 내가 고친 칸을 얹어 보여 드립니다. 확인한 뒤 다시 보내 주세요.' })
   : rec?.rebased === 'deleted' ? h('p', { class: 'note', role: 'status', text: '제안을 보낸 뒤 사이트에서 이 파일이 지워졌습니다. 다시 보내면 이 파일이 제안에 다시 들어갑니다.' }) : null;
@@ -1306,7 +1309,8 @@ function formSaver({ kind, file, from, live, branch, session, alive, errBox, for
   const reapply = (latest, more = {}) => {
     if (S.busy) return;
     if (photos?.busy()) { toast('사진 올리기가 끝난 뒤 다시 얹어 저장해 주세요.'); return; }
-    open(latest, { state: carryState(kind, latest.data, oldBodyOf(latest), from, live()), ownId: session.id, saveNow: true, photoCarry: photos?.exportState(), ...more });
+    const [was, mine] = kind === 'page' ? fitBoth(file.path, from, live(), latest.data) : [from, live()];
+    open(latest, { state: carryState(kind, latest.data, oldBodyOf(latest), was, mine), ownId: session.id, saveNow: true, photoCarry: photos?.exportState(), ...more });
   };
   // 내 수정을 버리고 최신 판으로 연다. 최신 판을 받기 전에는 보관본을 지우지 않는다
   const reload = async () => {
@@ -2021,6 +2025,24 @@ function pageForm(name, f, opts = {}) {
   const errBox = h('div');
   ctx.render = () => { const y = window.scrollY; form.replaceChildren(...pageFields(draft, ctx)); window.scrollTo(0, y); };
   ctx.render();
+  // 되살릴 때 주소를 채우지 못한 항목(opts.gaps). 다시 적으면 알림에서 빠지고, 비운 채 저장하면 한 번 더 묻는다
+  const gapItems = list => (list || []).map(g => ({ ...g, x: draft[g.head][g.i] }));
+  const blanks = gapItems(opts.gaps?.blank), renamed = gapItems(opts.gaps?.renamed);
+  const gapNames = list => list.filter(g => draft[g.head].includes(g.x)).map(g => (g.x.name ? String(g.x.name) : `이름 없는 ${labelOf(g.head)} ${draft[g.head].indexOf(g.x) + 1}번`)).join(', ');
+  const blankNames = () => gapNames(blanks.filter(g => !g.x[g.key]));
+  const gapBox = h('div', { class: 'note bad-note', role: 'alert' });
+  const drawGaps = () => {
+    const b = blankNames(), r = gapNames(renamed);
+    gapBox.replaceChildren(...[
+      b ? h('p', {}, h('b', { text: `주소를 다시 적어 주세요: ${b}` }), ' 주소는 자동 보관하지 않습니다. 지금 저장된 목록에서 같은 항목을 찾지 못해 비워 두었습니다. 비운 채 저장하면 사이트에서 그 이름에 링크가 걸리지 않습니다.') : null,
+      r ? h('p', {}, h('b', { text: `주소가 맞는지 봐 주세요: ${r}` }), ' 이름을 고친 항목이라 지금 저장된 주소로 채웠습니다.') : null].filter(Boolean));
+    gapBox.hidden = !b && !r;
+  };
+  drawGaps();
+  if (blanks.length || renamed.length) {
+    form.addEventListener('change', drawGaps);
+    ctx.dirty = () => { markDirty(); drawGaps(); };
+  }
   const proposal = !!f.proposal;
   const saveBtn = h('button', { class: 'btn main', type: 'button', text: branch ? '제안 다시 보내기' : proposal ? '제안 보내기' : '저장' });
   const branchNote = branch ? h('p', { class: 'note', text: '보낸 제안의 내용입니다. 고쳐서 다시 보내면 같은 제안에 들어가고 관리자 화면에 "고쳐 보냄"으로 보입니다.' }) : null;
@@ -2039,11 +2061,17 @@ function pageForm(name, f, opts = {}) {
     rebased: !!f.rebased,
     ownerFields: OWNER_FIELDS,
     getState: () => draft,
-    getOwnerLost: () => ownerFs.length > 0 && !draftStore.sameJson(draft, fillOwner(f.path, draft, f.data))
+    getOwnerLost: () => (owner ? ownerLoss(f.path, draft, f.data, OWNER_FIELDS) : '')
   });
   S.session = session;
   S.banner = readOnly ? null : restoreBanner(screen, repo.sha,
-    dft => { const x = restoredFile(f, dft); pageForm(name, { ...x, data: fillOwner(f.path, x.data, repo.data) }, { state: ownerEdited(f.path, dft) ? dft.state : fillOwner(f.path, dft.state, repo.data), restored: true, branch }); },
+    dft => {
+      const x = restoredFile(f, dft), asIs = ownerEdited(f.path, dft), state = asIs ? dft.state : fitOwner(f.path, dft.state, repo.data, x.data);
+      const gaps = owner && !asIs ? ownerGaps(f.path, dft.state, repo.data, x.data, OWNER_FIELDS) : null;
+      // 지금 주인 칸에 맞추느라 보관본과 달라졌으면 맞춘 글도 보관한다
+      const fitted = !owner && !draftStore.sameJson(stripOwner(f.path, state), dft.state);
+      pageForm(name, { ...x, data: fitOwner(f.path, x.data, repo.data, x.data) }, { state, restored: true, fitted, gaps, branch });
+    },
     {
       kind: 'page',
       path: f.path,
@@ -2061,7 +2089,7 @@ function pageForm(name, f, opts = {}) {
       for (const k of Object.keys(v)) {
         if (k.startsWith('_')) continue;
         const p = path ? `${path}.${k}` : k;
-        if (!owner && isOwnerField(f.path, p)) continue;
+        if (!owner && isOwnerField(f.path, fieldPath(p), v)) continue;
         if (isNotShown(f.path, p)) continue;
         v[k] = stripObjBad(v[k], p);
       }
@@ -2091,6 +2119,8 @@ function pageForm(name, f, opts = {}) {
       const mine = clone(draft);
       const local = pageProblems(f.data, mine).problems;
       if (local.length) { errBox.replaceChildren(problemsBox('고칠 곳이 있어 저장하지 않았습니다.', local, stripBadBtn(local))); showProblems(local)?.focus(); return null; }
+      const left = blankNames();
+      if (left && !confirm(`주소를 비워 둔 항목이 있습니다: ${left}. 이대로 저장하면 사이트에서 그 이름에 링크가 걸리지 않습니다. 저장할까요?`)) { gapBox.scrollIntoView({ block: 'center' }); return null; }
       return { path: f.path, title, mine, body: { path: f.path, sha: f.sha, content: mine, ...(branch ? { branch, main_sha: f.main_sha ?? null } : {}) } };
     },
     readLatest: async () => (branch ? readFix(branch, f.path) : { file: await api('GET', 'file?path=' + encodeURIComponent(f.path)) }),
@@ -2111,13 +2141,14 @@ function pageForm(name, f, opts = {}) {
     readOnly ? strandedBox(screen) : null,
     opts.keep ? keepNote(opts.keep) : null,
     proposal && isAdmin() && !branch ? h('p', { class: 'note', text: `${OWNER_NOTE[name] || '후원 계좌나 연락처가'} 든 쪽이라 사이트 주인(차종관 님)만 바로 저장합니다. 저장하면 편집 제안이 되고 주인이 승인합니다.` }) : null,
-    !owner && ownerFs.length && !readOnly ? h('p', { class: 'note', text: `${ownerFs.map(niceField).join(', ')} 칸은 차종관 님만 고칠 수 있어 보기만 됩니다. 다른 칸은 고쳐도 됩니다.` }) : null,
+    !owner && ownerFs.length && !readOnly ? h('p', { class: 'note', text: `${ownerFs.map(niceField).join(', ')} 칸${ownerFs.some(x => x.includes('[].')) ? '과 주소가 있는 항목의 이름' : ''}은 차종관 님만 고칠 수 있어 보기만 됩니다. 다른 칸은 고쳐도 됩니다.` }) : null,
     owner && ownerFs.length && !readOnly ? h('p', { class: 'note', text: `${ownerFs.map(niceField).join(', ')} 칸은 이 브라우저 자동 보관에 넣지 않습니다. 고쳤으면 저장한 뒤에 이 화면을 떠나세요.` }) : null,
     readOnly ? null : h('p', { class: 'note', text: '칸을 지우거나 새로 만들지는 못합니다. 목록 항목은 더하거나 빼고 순서도 바꿉니다. 작업 메모 칸은 화면에 없고 그대로 남습니다.' }),
+    gapBox.hidden ? null : gapBox,
     errBox, form,
     branch || readOnly ? null : historyBox(f.path, { current: () => repo.data, sha: () => repo.sha, ...saver.revertHooks }),
     saveBar);
-  if (opts.saveNow || opts.keep || (f.rebased && !opts.state)) markDirty();
+  if (opts.saveNow || opts.keep || opts.fitted || (f.rebased && !opts.state)) markDirty();
   if (opts.saveNow) saver.save();
 }
 // 쪽 글의 맨 위 칸들. 사이트에 나오지 않는 맨 위 칸(profile.intro, story.long_read)은 따로 묶어 보기만 하게 둔다(A6).
@@ -2136,15 +2167,15 @@ function fieldsOf(obj, path, ctx) {
   return Object.entries(obj).filter(([k]) => !hiddenField(k)).map(([k, v]) => valueField(obj, k, v, path ? path + '.' + k : k, ctx, labelOf(k)));
 }
 // 이 칸을 읽기만 하는가와 그 까닭. 주인 칸(A5), 사이트에 나오지 않는 칸·파일(A6)
-function lockOf(ctx, path) {
+function lockOf(ctx, path, item) {
   if (!ctx?.file) return null;
-  if (!ctx.owner && isOwnerField(ctx.file, path)) return '차종관 님만 고칠 수 있습니다';
+  if (!ctx.owner && isOwnerField(ctx.file, fieldPath(path), item)) return isOwnerField(ctx.file, fieldPath(path)) ? '차종관 님만 고칠 수 있습니다' : '주소가 있는 항목의 이름은 차종관 님만 고칠 수 있습니다';
   if (ctx.readOnly) return '';
   if (isNotShown(ctx.file, path)) return '사이트에 나오지 않는 칸이라 보기만 됩니다';
   return null;
 }
 function primInput(parent, key, v, label, path, ctx) {
-  const lock = lockOf(ctx, path);
+  const lock = lockOf(ctx, path, parent);
   const ro = lock !== null;
   if (typeof v === 'boolean') return h('label', { class: 'check', 'data-key': path }, h('input', { type: 'checkbox', checked: v, disabled: ro, onchange: e => { parent[key] = e.target.checked; markDirty(); } }), label, lock ? h('span', { class: 'hint', text: lock }) : null);
   if (typeof v === 'number') return field(label, h('input', { type: 'number', value: String(v), readonly: ro, oninput: e => { parent[key] = Number(e.target.value) || 0; markDirty(); } }), lock || null, path);
