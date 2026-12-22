@@ -103,8 +103,7 @@ a.golink { display: inline-flex; align-items: center; gap: 2px; min-height: 44px
 .memo, .ph .memo { font-size: 13.5px; line-height: 1.55; color: #5b4a00; background: #fff8dc; border: 1px dashed #c9a400; border-radius: var(--r); padding: 8px 12px; margin: 12px 0; max-width: 52em; }
 .ph .memo { margin: 16px 0 0; }
 .memo a { color: inherit; text-decoration-color: currentColor; }
-/* 글 사이 링크는 줄 간격을 바꾸지 않고 누를 자리만 위아래로 넓힌다(9차 화면 점검 5·7·9) */
-.memo a, .pcd p a, .src a, .meta a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+.memo .memo-link { display: flex; width: fit-content; align-items: center; min-height: 44px; margin: 8px 0 0; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .memo, .ph .memo { color: #f1dc8a; background: #2a2614; border-color: #7a6a24; } }
 
 /* ---------- 머리 ---------- */
@@ -296,7 +295,8 @@ html:has(dialog.lbx[open]) { overflow: hidden; }
 .find input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 
 /* ---------- 게시글 ---------- */
-.ph .meta { font-size: 15px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ph .meta { font-size: 15px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-top: 8px; }
+.ph .meta a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 2px 0; }
 .post { max-width: var(--read); }
 .pf img { width: 100%; border-radius: var(--r); outline: 1px solid var(--line); outline-offset: -1px; }
 .pf figcaption { font-size: 14px; color: var(--ink-3); margin-top: 8px; }
@@ -324,6 +324,7 @@ html:has(dialog.lbx[open]) { overflow: hidden; }
 .nt-t .nt-cr { margin-top: 14px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }
 .nt-t .nt-cr a { color: var(--ink); text-decoration-color: var(--ink-2); }
 .lp .nt-cr { margin-top: 4px; overflow-wrap: anywhere; }
+.src.nt-cr a { display: flex; width: fit-content; max-width: 100%; min-height: 44px; align-items: center; overflow-wrap: anywhere; padding: 4px 0; margin: 8px 0 0; }
 .nt.open .nt-t { display: block; }
 .nt.open .nt-s { visibility: hidden; }
 .nt.open .nt-a, .nt.open .nt-n2 { display: none; }
@@ -370,6 +371,7 @@ html:not(.js) .nt-b, html:not(.js) .nt-a { display: none; }
 .gv h2 { margin: 40px 0 12px; }
 .gv > div > h2:first-child { margin-top: 0; }
 .gv p { max-width: var(--read); }
+.gv .gv-note { margin-bottom: 6px; }
 .acct { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
 .acct .lbl { font-size: 14px; color: var(--ink-3); margin: 0 0 4px; }
 .acct .num { font-size: clamp(19px, 5vw, 28px); font-weight: 700; margin: 0 0 16px; font-variant-numeric: tabular-nums; }
@@ -465,6 +467,11 @@ footer.ft :focus-visible { outline-color: var(--lamp); }
 .dock a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 .dock a:focus-visible { outline-offset: -3px; }
 .dock .give:focus-visible { outline-color: #1f2023; }
+@media (min-width: 701px) and (max-width: 1279px) {
+  html { scroll-padding-bottom: 96px; }
+  .shot-b { width: fit-content; max-width: 100%; }
+  .shot img { width: auto; max-width: 100%; max-height: clamp(320px, calc(100dvh - 200px), 680px); }
+}
 @media (min-width: 1280px) and (max-width: 1559px) {
   .dock { flex-direction: column; right: 10px; bottom: 16px; }
   .dock a { min-height: 44px; padding: 0 12px; gap: 6px; font-size: 14.5px; justify-content: center; }
@@ -592,6 +599,7 @@ footer.ft :focus-visible { outline-color: var(--lamp); }
 /* 게시글 본문, 같은 소식을 실은 매체 */
 .pb { margin: 32px 0; }
 .pb p { font-size: 18px; line-height: 1.8; }
+.pb .src a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 2px 0; }
 .pb .res { font-size: 16px; padding: 12px 16px; background: var(--surface); border-radius: var(--r); }
 .pb .res b { margin-right: 8px; }
 .mates { margin-top: 48px; }
@@ -622,6 +630,9 @@ footer.ft :focus-visible { outline-color: var(--lamp); }
 /* 여럿이 찍은 단체 셀카는 양 끝 얼굴이 잘리지 않게 틀 안에 통째로 넣는다(9차 화면 점검 2) */
 .wk-fit img { object-fit: contain; background: var(--surface); }
 .pcd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 40px; align-items: start; }
+.pcd .pcd-acct { margin-bottom: 8px; }
+.pcd .pcd-link { margin: 0; }
+.pcd .pcd-link a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 900px) {
   .cal, .pcd { grid-template-columns: minmax(0, 1fr); }

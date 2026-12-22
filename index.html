@@ -7,7 +7,7 @@
 <title>차종관 사이트 9차 시안</title>
 <link rel="icon" href="v9/favicon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.624dc66826.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.0fb19eeb5c.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
 :root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
 @media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
 * { box-sizing: border-box; }
@@ -22,14 +22,18 @@ a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; 
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 .pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
-.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 8px 0 14px; border-top: 1px solid var(--line); }
 .pages li:last-child { border-bottom: 1px solid var(--line); }
-.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
-.pages a { font-weight: 600; font-size: 18px; }
-.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+.pages li::before { content: counter(n); display: flex; align-items: center; height: 44px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.pages a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; line-height: 1.35; font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); margin-top: 4px; }
 ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
 ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
 ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ul.dots li:has(a) { margin: 4px 0; }
+ul.dots li:has(a)::before { top: 21px; }
+ul.dots a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin: 2px 0; }
+ul.dots a:focus-visible { outline-offset: 1px; }
 ol.qs { counter-reset: q; }
 ol.qs li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
 ol.qs li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
@@ -81,11 +85,11 @@ ol.qs ul.dots li { font-size: 16px; }
 <table class="cost">
 <thead><tr><th scope="col">도구</th><th scope="col">토큰</th><th scope="col">금액</th></tr></thead>
 <tbody>
-<tr><th scope="row">Claude Code</th><td>17억 8,696만</td><td>888달러</td></tr>
-<tr><th scope="row">Codex</th><td>2억 9,081만</td><td>207달러</td></tr>
-<tr><th scope="row">agy</th><td>6억 9,828만</td><td>300달러</td></tr>
+<tr><th scope="row">Claude Code</th><td>20억 7,019만</td><td>1,017달러</td></tr>
+<tr><th scope="row">Codex</th><td>3억 9,218만</td><td>266달러</td></tr>
+<tr><th scope="row">agy</th><td>9억 1,973만</td><td>376달러</td></tr>
 </tbody>
-<tfoot><tr><th scope="row">합계</th><td>27억 7,605만</td><td>1,395달러<small>약 186만 원</small></td></tr></tfoot>
+<tfoot><tr><th scope="row">합계</th><td>33억 8,210만</td><td>1,658달러<small>약 221만 원</small></td></tr></tfoot>
 </table>
 <!--COST:END-->
 
