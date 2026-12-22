@@ -7,7 +7,7 @@
 <title>차종관 사이트 9차 시안 · 이번에 바뀐 것</title>
 <link rel="icon" href="v9/favicon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.0fb19eeb5c.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.d3abe18d90.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
 :root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
 @media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
 * { box-sizing: border-box; }
@@ -139,7 +139,11 @@ nav.toc a { min-width: 44px; }
 <h2 id="admin">관리자 페이지</h2>
 <ul class="dots">
 <li>8차 때 찾은 고칠 점을 고친 뒤 다른 AI 작업자 둘이 화면과 코드를 다시 점검했습니다. 그 뒤로도 점검과 수정을 여러 차례 되풀이했습니다. 최근 문제는 대부분 고치던 글을 브라우저에 보관하는 기능에서 나와 그 구조를 새로 짰습니다.</li>
-<li>마지막 점검을 앞두고 있습니다. 끝나면 체험판을 새로 올립니다. 지금 체험판은 8차 때 것 그대로입니다. 사소한 문제가 남으면 목록으로 적어 두고 실제 운영을 시작하기 전에 고칩니다.</li>
+<li>마지막 점검에서 찾은 문제 14건을 고쳐 체험판에 반영했습니다. 따로 기록한 일곱 가지는 실제 운영을 시작하기 전에 고칩니다.</li>
+<li>체험판에서 글을 고치고 곧바로 다른 화면으로 옮겨도 마지막에 쓴 글까지 이 브라우저에 남습니다. 글을 다시 열어 '되살리기'를 누르면 이어서 쓸 수 있습니다. 고른 사진과 캡션, 후원 계좌나 SNS 주소처럼 차종관 님만 고칠 수 있는 칸은 자동으로 보관하지 않습니다. 이때는 떠나기 전에 알려 드립니다.</li>
+<li>체험판을 두 창에서 열고 같은 글을 고치면 나중에 저장하는 창에 두 원고의 차이가 나란히 보입니다. 어느 쪽을 남길지 확인하고 저장하세요. 이전 체험판에서는 먼저 저장한 글을 묻지 않고 덮어썼습니다.</li>
+<li>'데모 처음으로'를 누르면 저장한 글과 자동 보관한 글을 모두 지울지 묻습니다. 취소하면 모두 그대로 남습니다.</li>
+<li>지금까지는 로그인과 GitHub, Claude의 응답을 흉내 낸 시험 서버를 썼습니다. 실제 계정으로는 아직 시험하지 않았습니다.</li>
 </ul>
 
 <h2 id="check">화면과 검사</h2>
@@ -153,7 +157,7 @@ nav.toc a { min-width: 44px; }
 <ul class="dots">
 <li><b>소식 전체 검토</b>구글 드라이브 자료를 받으면 빠진 이야기와 잘못 분류된 게시글을 바로잡겠습니다. 그다음 직접 확인하실 수 있게 올리겠습니다.</li>
 <li><b>단체 링크</b>주소를 받으면 단체 쪽에 달고 그 계정의 글에서 빠진 게시글을 더 찾겠습니다.</li>
-<li><b>관리자 페이지</b>마지막 점검이 끝나면 체험판을 새로 올립니다. 계정이 생기면 기록 저장, 사진 올리기, 편집 제안, 설정 점검을 직접 시험해 보겠습니다.</li>
+<li><b>관리자 페이지</b>실제 계정을 만들면 기록 저장과 사진 올리기, 편집 제안, 설정 점검을 직접 해 보겠습니다.</li>
 <li><b>네트워킹 파티 후기</b>12월 20일 네트워킹 파티 후기는 아직 웹에 올라오지 않았습니다. 올라오면 게시글로 넣겠습니다.</li>
 <li><b>링크 미리보기 그림 3건</b>토끼풀, 대학알리, 연세춘추 기사 3건은 그 누리집에서 미리보기 그림을 받지 못했습니다. 다음에 다시 받겠습니다.</li>
 <li><b>이미 실린 글의 수정 감지</b>매주 새 글 모으기는 새로 올라온 글만 찾습니다. 이미 넣은 기사가 나중에 고쳐졌는지는 아직 알아내지 못합니다. 네이버 뉴스는 자동 접속을 막아 읽지 못합니다.</li>

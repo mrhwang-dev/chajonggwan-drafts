@@ -1,5 +1,5 @@
 // 기록과 쪽 파일을 검사하는 규칙. 관리자 페이지 서버(functions/)와 도구(tools/)가 함께 쓰도록 바깥 모듈 없이 쓴다.
-// 기록 규칙은 tools/lib.mjs의 validateRecord, tools/check.mjs의 기록 검사와 같다. 한쪽을 바꾸면 다른 쪽도 맞춘다.
+// 도구(tools/lib.mjs validateRecord, tools/check.mjs, tools/photos.mjs)도 이 파일의 recordProblems·recordPathProblems·siteProblems를 그대로 불러 쓴다. 규칙은 여기에만 적는다.
 
 export const AREAS = ['노동', '외주용역', '공익활동', '문화생활', '학업 및 연구', '수상 및 수주', '기타'];
 export const KINDS = ['기사', '활동 소식', '출강·외주', '발제·저술', '사진', '언론보도'];
@@ -42,7 +42,161 @@ export async function recordId(date, title) {
   return date + '-' + [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 6);
 }
 
-export const safeUrl = u => (/^https?:\/\//i.test(u || '') ? u : '');
+export const safeUrl = u => (typeof u === 'string' && /^https?:\/\//i.test(u) ? u : '');
+export const ROLE_NAMES = { admin: '관리자', editor: '편집자' };
+export const normEmail = e => String(e || '').trim().toLowerCase();
+export const validEmail = e => typeof e === 'string' && /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(e) && e.length <= 200;
+export function personProblems({ email, name = '', role } = {}) {
+  const e = normEmail(email);
+  if (!validEmail(e)) return { error: '이메일 주소가 맞지 않습니다.', problems: ['email: 이메일 형식(name@example.com)으로 적어 주세요'] };
+  const n = name == null ? '' : typeof name === 'string' ? name.trim() : null;
+  if (n === null) return { error: '이름은 한 줄, 40자까지입니다.', problems: ['name: 글자가 아님'] };
+  const np = n ? lineProblems(n, 40) : [];
+  if (np.length) return { error: '이름은 한 줄, 40자까지입니다.', problems: np.map(p => 'name: ' + p) };
+  if (!Object.hasOwn(ROLE_NAMES, role)) return { error: '역할은 관리자 또는 편집자입니다.', problems: ['role: 관리자 또는 편집자를 고르세요'] };
+  return null;
+}
+
+// ---------- 글자 규칙 ----------
+// 제목·사람 이름처럼 한 줄로 쓰는 글: 줄바꿈·탭 같은 제어 문자(\p{Cc})와 글 방향을 바꾸는 문자(U+202A~202E, U+2066~2069)를 받지 않는다.
+// 커밋 메시지·이력 화면에 그대로 들어가므로 줄을 늘려 다른 사람 이름을 꾸며 넣는 일을 막는다(M1). 다른 글 칸은 줄바꿈만 받는다
+export const BIDI = /[\u202A-\u202E\u2066-\u2069]/;
+const BIDI_G = /[\u202A-\u202E\u2066-\u2069]/g;
+// Unicode General_Category=Cc(제어 문자)와 동일한 범위(U+0000~001F, U+007F~009F). \p{Cc} 유니코드 표 초기화 비용을 아낀다
+const CTRL_ANY = /[\u0000-\u001F\u007F-\u009F]/;
+const CTRL_ANY_G = /[\u0000-\u001F\u007F-\u009F]+/g;
+// CTRL_TEXT(줄바꿈·탭·CR 제외 제어 문자) + BIDI(U+202A~202E, U+2066~2069). 일반 방향 표지(LRM U+200E·RLM U+200F)는 제목(BIDI)과 같이 허용한다
+const BAD_TEXT_CHAR = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/;
+let graphemeSeg;
+const countChars = s => {
+  if (!s) return 0;
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+    graphemeSeg ??= new Intl.Segmenter('ko', { granularity: 'grapheme' });
+    let n = 0;
+    for (const _ of graphemeSeg.segment(s)) n++;
+    return n;
+  }
+  return [...s].length;
+};
+const badCharIndex = (s, re) => {
+  const m = re.exec(s);
+  return m ? countChars(s.slice(0, m.index)) + 1 : 0;
+};
+const badCharPos = (s, re) => {
+  const n = badCharIndex(s, re);
+  return n ? `(${n}번째 글자 근처)` : '';
+};
+export const stripBadLine = s => typeof s === 'string' ? s.replace(CTRL_ANY_G, ' ').replace(BIDI_G, '') : s;
+export const stripBadText = s => typeof s === 'string' ? s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]+/g, '') : s;
+const CAPTION_HIDDEN = /[\u200B\u202A-\u202E\u2066-\u2069]/;
+export const stripBadCaption = s => typeof s === 'string' ? s.replace(CTRL_ANY_G, ' ').replace(/[\u200B\u202A-\u202E\u2066-\u2069]+/g, '') : s;
+export const TITLE_MAX = 200;
+export function lineProblems(s, max) {
+  if (typeof s !== 'string') return ['글자가 아님'];
+  const bad = [];
+  if (CTRL_ANY.test(s)) bad.push(`줄바꿈·탭 같은 제어 문자는 넣을 수 없음${badCharPos(s, CTRL_ANY)}`);
+  if (BIDI.test(s)) bad.push(`글 방향을 바꾸는 숨은 문자가 있습니다${badCharPos(s, BIDI)}. 해당 문장을 지우고 직접 입력하거나 "숨은 문자 지우기"를 눌러 주세요`);
+  if (s.length > max && [...s].length > max) bad.push(`${max}자까지`);
+  return bad;
+}
+// 커밋 메시지에 넣을 한 줄(제어 문자·방향 바꿈 문자를 빼고 길이를 줄인다)
+export const oneLine = (s, max = 120) => {
+  const t = String(s ?? '').replace(CTRL_ANY_G, ' ').replace(BIDI_G, '');
+  return (t.length > max ? [...t].slice(0, max).join('') : t).trim();
+};
+const DATE_RE = /^\d{4}-\d{2}(-\d{2})?$/;
+const GROUP_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const VIDEO_RE = /^https:\/\/(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{11}/;
+// 글 칸 어디에든: NUL 같은 제어 문자(줄바꿈·탭·CR은 됨)와 방향 바꿈 문자를 받지 않는다. 문제가 난 칸 경로와 첫 위치를 돌려준다
+function badArrayPos(arr, i, s, sepLen, unit) {
+  const p = badCharIndex(s, BAD_TEXT_CHAR);
+  if (!p) return '';
+  if (i === 0) return `(${p}번째 글자 근처)`;
+  if (sepLen > 0) {
+    let off = 0;
+    for (let j = 0; j < i; j++) off += countChars(typeof arr[j] === 'string' ? arr[j] : '') + sepLen;
+    return `(${i + 1}번째 ${unit}의 ${p}번째 글자, 전체 ${off + p}번째 글자 근처)`;
+  }
+  return `(${i + 1}번째 ${unit}의 ${p}번째 글자 근처)`;
+}
+function recordBadHit(out, where, arr, i, s) {
+  out ??= new Map();
+  if (out.has(where)) return out;
+  if (arr) {
+    const pos = where === 'post.body' ? badArrayPos(arr, i, s, 2, '문단')
+      : where === 'post.sources' ? badArrayPos(arr, i, s, 1, '줄')
+        : badArrayPos(arr, i, s, 0, '항목');
+    out.set(where, pos);
+  } else out.set(where, badCharPos(s, BAD_TEXT_CHAR));
+  return out;
+}
+function badLinkHit(x, i, where, out) {
+  for (const k in x) {
+    if (!Object.hasOwn(x, k)) continue;
+    const v = x[k];
+    if (typeof v === 'string') {
+      if (BAD_TEXT_CHAR.test(v)) {
+        out ??= new Map();
+        if (!out.has(where)) {
+          const off = k === 'url' && typeof x.label === 'string' && x.label ? countChars(x.label) + 3 : 0;
+          out.set(where, `(${i + 1}번째 줄의 ${off + badCharIndex(v, BAD_TEXT_CHAR)}번째 글자 근처)`);
+        }
+      }
+    } else if (v && typeof v === 'object') {
+      out = badStrings(v, where, out);
+    }
+  }
+  return out;
+}
+function badStrings(v, where, out) {
+  if (typeof v === 'string') { if (BAD_TEXT_CHAR.test(v)) out = recordBadHit(out, where, null, 0, v); }
+  else if (Array.isArray(v)) {
+    for (let i = 0; i < v.length; i++) {
+      const x = v[i];
+      if (typeof x === 'string') { if (BAD_TEXT_CHAR.test(x)) out = recordBadHit(out, where, v, i, x); }
+      else if (x && typeof x === 'object') out = where === 'links' && !Array.isArray(x) ? badLinkHit(x, i, where, out) : badStrings(x, where, out);
+    }
+  } else if (v && typeof v === 'object') {
+    for (const k in v) if (Object.hasOwn(v, k)) out = badStrings(v[k], where ? `${where}.${k}` : k, out);
+  }
+  return out;
+}
+// 후속 14 참고 3: 입력 칸 원문(빈 줄이 여러 개이거나 앞 공백이 있어도)에서 첫 숨은 문자의 실제 위치를 계산한다
+export function rawBodyBadPos(raw) {
+  if (typeof raw !== 'string') return '';
+  const m = BAD_TEXT_CHAR.exec(raw);
+  if (!m) return '';
+  const overall = countChars(raw.slice(0, m.index)) + 1;
+  const parts = raw.split(/\n\s*\n/);
+  let pos = 0, para = 0;
+  for (let i = 0; i < parts.length; i++) {
+    const seg = parts[i];
+    const start = raw.indexOf(seg, pos);
+    const end = start + seg.length;
+    const trimmed = seg.trim();
+    if (trimmed) para++;
+    if (m.index >= start && m.index < end) {
+      if (para <= 1) return `(${overall}번째 글자 근처)`;
+      const leadWs = seg.length - seg.trimStart().length;
+      const inPara = countChars(seg.slice(leadWs, Math.max(leadWs, m.index - start))) + 1;
+      return `(${para}번째 문단의 ${inPara}번째 글자, 전체 ${overall}번째 글자 근처)`;
+    }
+    pos = end;
+  }
+  return `(${overall}번째 글자 근처)`;
+}
+export function rawLinesBadPos(raw) {
+  if (typeof raw !== 'string') return '';
+  const lines = raw.split('\n');
+  let nonEmpty = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.trim()) nonEmpty++;
+    const idx = badCharIndex(line, BAD_TEXT_CHAR);
+    if (idx) return `(${Math.max(1, nonEmpty)}번째 줄의 ${idx}번째 글자 근처)`;
+  }
+  return '';
+}
 const canParse = u => { try { new URL(u); return true; } catch { return false; } };
 
 // 기록 검사에 필요한 바깥 파일(저장소 안 경로). 부르는 쪽이 있는지 알아 와서 has()로 넘긴다
@@ -63,27 +217,30 @@ export function recordProblems(r, { press = [], has = () => true } = {}) {
   if ('outlet' in r && (typeof r.outlet !== 'string' || !r.outlet.trim())) bad.push('outlet은 원문이 실린 매체 이름 문자열');
   if ('merged_into' in r && (typeof r.merged_into !== 'string' || r.hidden !== true)) bad.push('merged_into는 합쳐진 기록 id이고 hidden: true와 함께 쓴다');
   if ('orgs' in r && (!Array.isArray(r.orgs) || !r.orgs.every(x => typeof x === 'string' && x.trim()))) bad.push('orgs는 단체명 문자열 배열');
-  if ('group' in r && (typeof r.group !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.group))) bad.push('group은 영문 소문자와 숫자를 하이픈으로 연결한 문자열');
+  if ('group' in r && (typeof r.group !== 'string' || !GROUP_RE.test(r.group))) bad.push('group은 영문 소문자와 숫자를 하이픈으로 연결한 문자열');
   if ('group_main' in r && (r.group_main !== true || !r.group)) bad.push('group_main은 group이 있는 대표 기록에만 true');
-  if (!r.id) bad.push('id 없음');
-  if (!/^\d{4}-\d{2}(-\d{2})?$/.test(r.date || '')) bad.push('date는 2026-11-16 또는 2026-11 형식');
+  if (typeof r.id !== 'string' || !r.id) bad.push('id 없음');
+  if (typeof r.date !== 'string' || !DATE_RE.test(r.date)) bad.push('date는 2026-11-16 또는 2026-11 형식');
   if (!KINDS.includes(r.kind)) bad.push('kind는 ' + KINDS.join(', ') + ' 중 하나');
   if (!r.title) bad.push('title 없음');
-  if (r.url && !safeUrl(r.url)) bad.push('url은 http(s)로 시작');
-  if (r.press && !press.includes(r.press)) bad.push('press 분류가 press.json에 없음: ' + r.press);
-  if (r.photos && !has(`content/photos/${r.photos}.json`)) bad.push('photos 현장이 없음: ' + r.photos);
+  else for (const p of lineProblems(r.title, TITLE_MAX)) bad.push('title: ' + p);
+  const badKeys = badStrings(r, '', null);
+  if (badKeys) for (const [k, pos] of badKeys) if (k !== 'title') bad.push(`${k}: NUL 같은 제어 문자나 글 방향을 바꾸는 숨은 문자가 있습니다${pos}. 해당 문장을 지우고 직접 입력하거나 "숨은 문자 지우기"를 눌러 주세요`);
+  if ('url' in r && (typeof r.url !== 'string' || (r.url && !safeUrl(r.url)))) bad.push('url은 http(s)로 시작');
+  if ('press' in r && (typeof r.press !== 'string' || (r.press && !press.includes(r.press)))) bad.push('press 분류가 press.json에 없음: ' + r.press);
+  if ('photos' in r && (typeof r.photos !== 'string' || (r.photos && !has(`content/photos/${r.photos}.json`)))) bad.push('photos 현장이 없음: ' + r.photos);
   if ('hidden' in r && typeof r.hidden !== 'boolean') bad.push('hidden은 true 또는 false');
-  if ('lead' in r && (typeof r.lead !== 'string' || [...r.lead].length > 300)) bad.push('lead는 300자 이하 문자열');
+  if ('lead' in r && (typeof r.lead !== 'string' || (r.lead.length > 300 && [...r.lead].length > 300))) bad.push('lead는 300자 이하 문자열');
   if ('image' in r && (typeof r.image !== 'string' || !safeUrl(r.image) || !canParse(r.image))) bad.push('image는 http(s) 주소');
   if ('role' in r && !ROLES.includes(r.role)) bad.push('role은 ' + ROLES.join(', ') + ' 중 하나');
   if ('also_on' in r && typeof r.also_on !== 'string') bad.push('also_on은 문자열');
   if ('sub' in r && !WORK_SUBS.includes(r.sub)) bad.push('sub(외주용역 갈래)는 ' + WORK_SUBS.join(', ') + ' 중 하나');
-  if ('post' in r && (!r.post || typeof r.post !== 'object' || !Array.isArray(r.post.body) || !r.post.body.every(x => typeof x === 'string'))) bad.push('post는 { body: [문단…], result?, sources? } 꼴');
-  if ('links' in r && (!Array.isArray(r.links) || !r.links.every(l => l && typeof l.label === 'string' && safeUrl(l.url)))) bad.push('links는 [{ label, url(http·https) }] 배열');
-  if ('video' in r && !/^https:\/\/(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{11}/.test(r.video || '')) bad.push('video는 유튜브 영상 주소(https://www.youtube.com/watch?v=… 또는 https://youtu.be/…)');
+  if ('post' in r && (!r.post || typeof r.post !== 'object' || Array.isArray(r.post) || !Array.isArray(r.post.body) || !r.post.body.every(x => typeof x === 'string') || ('result' in r.post && typeof r.post.result !== 'string') || ('sources' in r.post && (!Array.isArray(r.post.sources) || !r.post.sources.every(x => typeof x === 'string'))))) bad.push('post는 { body: [문단…], result?, sources? } 꼴');
+  if ('links' in r && (!Array.isArray(r.links) || !r.links.every(l => l && typeof l === 'object' && !Array.isArray(l) && typeof l.label === 'string' && typeof l.url === 'string' && safeUrl(l.url)))) bad.push('links는 [{ label, url(http·https) }] 배열');
+  if ('video' in r && (typeof r.video !== 'string' || !VIDEO_RE.test(r.video))) bad.push('video는 유튜브 영상 주소(https://www.youtube.com/watch?v=… 또는 https://youtu.be/…)');
   if ('cover' in r && (typeof r.cover !== 'string' || !has(`public/${r.cover}-480.webp`))) bad.push('cover는 public 안 사진 이름(뒤에 -480.webp·-960.webp가 있어야 함)');
   // tools/check.mjs가 더 보는 것
-  if (!r.org) bad.push('org(단체) 없음');
+  if (typeof r.org !== 'string' || !r.org.trim()) bad.push('org(단체) 없음');
   return bad;
 }
 
@@ -101,43 +258,65 @@ export function recordPathProblems(path, r) {
 // _로 시작하는 칸(작업 메모)은 바꾸지 못한다. 새로 들어간 그림 경로는 imagePaths로 돌려줘 부르는 쪽이 있는지 확인한다.
 const IMG = /^(img|photos|og|assets)\/\S+\.(webp|jpe?g|png|svg|gif)$/i;
 const kind = v => v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v;
+function collectPageStrings(v, set) {
+  if (typeof v === 'string') set.add(v);
+  else if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) collectPageStrings(v[i], set); }
+  else if (v && typeof v === 'object') { for (const k in v) if (Object.hasOwn(v, k)) collectPageStrings(v[k], set); }
+}
+function collectPageNotes(v, set) {
+  if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) collectPageNotes(v[i], set); }
+  else if (v && typeof v === 'object') {
+    for (const k in v) if (Object.hasOwn(v, k)) {
+      if (k.charCodeAt(0) === 95) set.add(k + '\u0000' + JSON.stringify(v[k]));
+      collectPageNotes(v[k], set);
+    }
+  }
+}
+const pageAt = (where, k) => (where ? where + '.' : '') + k;
 export function pageProblems(before, after) {
   if (kind(after) !== 'object') return { problems: ['쪽 파일은 JSON 객체여야 함'], imagePaths: [] };
-  const bad = [], oldStrings = new Set(), oldNotes = new Set(), newImages = new Set();
-  const collect = v => {
-    if (typeof v === 'string') oldStrings.add(v);
-    else if (Array.isArray(v)) v.forEach(collect);
-    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (k.startsWith('_')) oldNotes.add(k + '\u0000' + JSON.stringify(x)); collect(x); }
-  };
-  collect(before);
-  const at = (where, k) => (where ? where + '.' : '') + k;
+  const bad = [], newImages = new Set();
+  // 바뀐 글자·작업 메모가 나올 때만 before 전체를 훑는다(큰 쪽 파일 저장 CPU 절감, N3)
+  let oldStrings = null, oldNotes = null;
+  const hasOldStr = s => (oldStrings ??= (collectPageStrings(before, oldStrings = new Set()), oldStrings)).has(s);
+  const hasOldNote = (k, v) => (oldNotes ??= (collectPageNotes(before, oldNotes = new Set()), oldNotes)).has(k + '\u0000' + JSON.stringify(v));
   const walk = (b, a, where) => {
     const kb = kind(b), ka = kind(a);
     if (b !== undefined && kb !== 'null' && kb !== ka) { bad.push(`${where || '맨 위'}: ${kb}였던 칸이 ${ka}로 바뀜`); return; }
-    if (ka === 'string') { if (IMG.test(a) && !oldStrings.has(a)) newImages.add(a); return; }
+    if (ka === 'string') {
+      if (a === b) return;
+      if (IMG.test(a) && !hasOldStr(a)) newImages.add(a);
+      if (BAD_TEXT_CHAR.test(a) && !hasOldStr(a)) bad.push(`${where || '맨 위'}: NUL 같은 제어 문자나 글 방향을 바꾸는 숨은 문자가 있습니다${badCharPos(a, BAD_TEXT_CHAR)}. 해당 문장을 지우고 직접 입력하거나 "숨은 문자 지우기"를 눌러 주세요`);
+      return;
+    }
     if (ka === 'array') {
-      const sample = Array.isArray(b) ? b.find(x => x !== null) : undefined;
-      a.forEach((x, i) => {
+      const isArrB = Array.isArray(b);
+      let sample;
+      if (isArrB) for (let i = 0; i < b.length; i++) if (b[i] !== null) { sample = b[i]; break; }
+      for (let i = 0; i < a.length; i++) {
+        const x = a[i];
         // 항목을 더하거나 순서를 바꿔도 되므로 같은 자리의 옛 항목이 꼴이 다르면 첫 항목과 견준다
-        const ref = Array.isArray(b) && b[i] != null && kind(b[i]) === kind(x) ? b[i] : sample;
+        const ref = isArrB && b[i] != null && kind(b[i]) === kind(x) ? b[i] : sample;
         walk(ref, x, `${where}[${i + 1}]`);
-      });
+      }
       return;
     }
     if (ka === 'object') {
       const bo = kb === 'object' ? b : {};
-      for (const [k, v] of Object.entries(a)) {
-        if (k.startsWith('_')) {
+      for (const k in a) {
+        if (!Object.hasOwn(a, k)) continue;
+        const v = a[k];
+        if (k.charCodeAt(0) === 95) {
           // 작업 메모 칸(_source 등)은 고치거나 새로 만들 수 없다. 항목을 옮기거나 지우는 것은 된다
-          if (!oldNotes.has(k + '\u0000' + JSON.stringify(v))) bad.push(`${at(where, k)}: 작업 메모 칸은 바꿀 수 없음`);
+          if ((!Object.hasOwn(bo, k) || v !== bo[k]) && !hasOldNote(k, v)) bad.push(`${pageAt(where, k)}: 작업 메모 칸은 바꿀 수 없음`);
           continue;
         }
-        if (k === 'hidden' && typeof v !== 'boolean') bad.push(`${at(where, k)}: hidden은 true 또는 false`);
-        walk(bo[k], v, at(where, k));
+        if (k === 'hidden' && typeof v !== 'boolean') bad.push(`${pageAt(where, k)}: hidden은 true 또는 false`);
+        walk(bo[k], v, pageAt(where, k));
       }
     }
   };
-  for (const k of Object.keys(before || {})) if (!(k in after)) bad.push(`${k}: 칸을 지울 수 없음`);
+  if (before && typeof before === 'object') for (const k in before) if (Object.hasOwn(before, k) && !(k in after)) bad.push(`${k}: 칸을 지울 수 없음`);
   walk(before, after, '');
   return { problems: bad, imagePaths: [...newImages].map(v => 'public/' + v) };
 }
@@ -147,7 +326,7 @@ export const toFileText = o => JSON.stringify(o, null, 2) + '\n';
 
 // ---------- 관리자 첫 화면 목록 ----------
 // 기록 목록에는 찾기와 거르기에 쓰는 칸만 싣는다. 본문과 내부 칸은 기록을 열 때 따로 받는다
-export const LIST_KEYS = ['id', 'date', 'title', 'kind', 'area', 'org', 'orgs', 'outlet', 'hidden'];
+export const LIST_KEYS = ['id', 'date', 'title', 'kind', 'area', 'org', 'orgs', 'outlet', 'hidden', 'cover'];
 export function listRow(r) {
   const o = {};
   for (const k of LIST_KEYS) if (r && k in r) o[k] = r[k];
@@ -157,6 +336,24 @@ export function listRow(r) {
 // ---------- 사이트 주인만 바로 고치는 파일 ----------
 // 후원 계좌(support.json)와 연락처(profile.json)는 OWNER_EMAIL만 바로 저장한다. 다른 관리자가 고치면 편집 제안이 되고, 승인도 주인만 한다
 export const OWNER_ONLY = new Set(['content/support.json', 'content/profile.json']);
+// 그중에서도 차종관 님만 바꾸는 칸(A5). 다른 관리자·편집자가 이 칸을 바꿔 저장하거나 제안하면 서버가 403으로 막는다(같은 파일의 다른 칸은 제안할 수 있다).
+// 목록 칸(orgs[].url)은 값 묶음으로 견준다(순서만 바꾸면 바뀐 것으로 보지 않는다)
+export const OWNER_FIELDS = {
+  'content/support.json': ['account_label', 'account', 'parti', 'orgs[].url'],
+  'content/profile.json': ['email', 'sns[].url'],
+  'content/work.json': ['postcard.form']
+};
+function fieldValues(o, field) {
+  const [head, rest] = field.split('[].');
+  let v = o;
+  if (rest === undefined) { for (const k of head.split('.')) v = v && typeof v === 'object' ? v[k] : undefined; return [v]; }
+  for (const k of head.split('.')) v = v && typeof v === 'object' ? v[k] : undefined;
+  return Array.isArray(v) ? v.map(x => (x && typeof x === 'object' ? x[rest] : undefined)) : [];
+}
+const valueSet = vals => vals.filter(x => x !== undefined && x !== null && x !== '').map(x => JSON.stringify(x)).sort().join('\n');
+export function ownerFieldChanges(path, before, after) {
+  return (OWNER_FIELDS[path] || []).filter(f => valueSet(fieldValues(before, f)) !== valueSet(fieldValues(after, f)));
+}
 
 // ---------- 편집자에게 보이지 않는 칸 ----------
 // 작업 메모(_…), 옛 칸(…_old), 확인 메모, 출처 메모, 민감 표시. 근거 목록(sources)에서는 웹 주소가 아닌 내부 출처(research/…, instagram:…, facebook:… 등)를 뺀다.
@@ -209,20 +406,21 @@ export function restoreHidden(cur, next, key) {
 
 // ---------- 사진 올리기 ----------
 // 관리자 화면이 고른 사진을 브라우저에서 줄여 보낸다(서버에서는 줄이지 않는다). 지금 사이트 형식을 그대로 따른다.
-//  cover(표지 한 장): webp 긴 변 1600px(보관용), 가로 960px, 가로 480px → public/img/rec/<기록 id>-<번호>(.webp|-960.webp|-480.webp),
+//  cover(표지 한 장): webp 긴 변 1600px·1MB 이하(보관용), 가로 960px, 가로 480px → public/img/rec/<기록 id>-<번호>(.webp|-960.webp|-480.webp),
 //                     기록의 cover = img/rec/<기록 id>-<번호>
-//  photo(사진 현장의 한 장): JPEG 긴 변 2048px·2MB 이하(내려받기용 원본), webp 가로 480·960·1440px
+//  photo(사진 현장의 한 장): JPEG 긴 변 2048px·1MB 이하(가장 큰 jpg 사본, 새 isolate CPU 10ms 한도에 맞춤), webp 가로 480·960·1440px
 //                     → public/photos/<현장 키>/<사진 id>(.jpg|-480.webp|-960.webp|-1440.webp), content/photos/<현장 키>.json의 images
-//  (tools/photos.mjs와 tools/check.mjs의 사진 현장 규칙: 원본 JPEG 2MB·긴 변 2048px, 화면용 webp 480·960·1440)
-export const UPLOAD_MAX_SOURCE = 5 * 1024 * 1024; // 고른 사진 한 장(줄이기 전)
+//  (tools/photos.mjs와 tools/check.mjs는 기존 파일 호환으로 2MB까지 허용, 관리자 올리기는 1MB 이하로 줄여 보낸다)
+export const UPLOAD_MAX_SOURCE = 25 * 1024 * 1024; // 고른 사진 한 장(줄이기 전, 25MB까지)
+export const UPLOAD_MAX_PIXELS = 50_000_000;       // 고른 사진 화소 수 한도(5,000만 화소 = 50MP 이하)
 export const UPLOAD = {
   cover: {
-    full: { suffix: '.webp', type: 'webp', max: 1600, side: 'long', bytes: 1_200_000 },
+    full: { suffix: '.webp', type: 'webp', max: 1600, side: 'long', bytes: 1_000_000 },
     w960: { suffix: '-960.webp', type: 'webp', max: 960, side: 'width', bytes: 600_000 },
     w480: { suffix: '-480.webp', type: 'webp', max: 480, side: 'width', bytes: 250_000 }
   },
   photo: {
-    jpg: { suffix: '.jpg', type: 'jpeg', max: 2048, side: 'long', bytes: 2 * 1024 * 1024 },
+    jpg: { suffix: '.jpg', type: 'jpeg', max: 2048, side: 'long', bytes: 1_000_000 },
     w480: { suffix: '-480.webp', type: 'webp', max: 480, side: 'width', bytes: 250_000 },
     w960: { suffix: '-960.webp', type: 'webp', max: 960, side: 'width', bytes: 600_000 },
     w1440: { suffix: '-1440.webp', type: 'webp', max: 1440, side: 'width', bytes: 1_000_000 }
@@ -232,6 +430,8 @@ export const CAPTION_MAX = 300;
 export const SITE_KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const recordSiteKey = id => `rec-${id}`;
 const COVER_PATH = /^public\/img\/rec\/(\d{4}-\d{2}(?:-\d{2})?-[0-9a-f]{6})-([1-9]\d?)(\.webp|-480\.webp|-960\.webp)$/;
+const COVER_BASE = /^img\/(?:rec|ig|web|fb)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const COVER_ASSET = /^public\/(img\/(?:rec|ig|web|fb)\/[a-z0-9]+(?:-[a-z0-9]+)*?)(-480\.webp|-960\.webp|-1440\.webp|\.webp)$/;
 const PHOTO_PATH = /^public\/photos\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(\d{2,3})(\.jpg|-480\.webp|-960\.webp|-1440\.webp)$/;
 const SITE_PATH = /^content\/photos\/([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/;
 // 올린 그림이 들어갈 수 있는 경로인지. 정해진 꼴만 받으므로 ../ 같은 경로 조작은 여기서 걸린다
@@ -243,6 +443,14 @@ export function uploadPathKind(p) {
   if (m) return { type: 'photo', key: m[1], id: m[2], suffix: m[3] };
   return null;
 }
+// 번호 없는 옛 표지(img/rec/<id>, img/ig/…, img/web/…, img/fb/…)까지 포함한 표지 그림 경로(지울 때만 쓴다, Codex 중간 1)
+export const isCoverBase = v => typeof v === 'string' && v.length <= 100 && COVER_BASE.test(v);
+export function coverAssetKind(p) {
+  if (typeof p !== 'string' || p.length > 120) return null;
+  const m = p.match(COVER_ASSET);
+  return m ? { type: 'cover-asset', base: m[1], suffix: m[2] } : null;
+}
+export const coverAllPaths = name => ['.webp', '-480.webp', '-960.webp', '-1440.webp'].map(s => `public/${name}${s}`);
 export function sitePathKind(p) {
   if (typeof p !== 'string' || p.length > 120) return null;
   const m = p.match(SITE_PATH);
@@ -310,15 +518,31 @@ export function siteProblems(s, key) {
   const bad = [];
   if (s.key !== key) bad.push(`key(${s.key})가 파일 이름(${key})과 다름`);
   if (typeof s.title !== 'string' || !s.title.trim()) bad.push('title 없음');
+  else for (const p of lineProblems(s.title, TITLE_MAX)) bad.push('title: ' + p);
+  for (const k of ['category', 'date', 'meta', 'caption']) {
+    if (typeof s[k] === 'string' && BAD_TEXT_CHAR.test(s[k])) {
+      bad.push(`${k}: NUL 같은 제어 문자나 글 방향을 바꾸는 숨은 문자가 있습니다${badCharPos(s[k], BAD_TEXT_CHAR)}. 해당 문장을 지우고 직접 입력하거나 "숨은 문자 지우기"를 눌러 주세요`);
+    }
+  }
   if (!Array.isArray(s.images)) return [...bad, 'images 목록 없음'];
   const ids = new Set();
-  for (const im of s.images) {
-    if (!isObj(im) || !/^\d{2,3}$/.test(String(im.id))) { bad.push('사진 id는 두세 자리 숫자'); continue; }
+  for (let idx = 0; idx < s.images.length; idx++) {
+    const im = s.images[idx];
+    if (!isObj(im) || typeof im.id !== 'string' || !/^\d{2,3}$/.test(im.id)) { bad.push('사진 id는 두세 자리 숫자'); continue; }
     if (ids.has(im.id)) bad.push('사진 id가 겹침: ' + im.id);
     ids.add(im.id);
-    if ('caption' in im && (typeof im.caption !== 'string' || [...im.caption].length > CAPTION_MAX)) bad.push(`사진 ${im.id}: caption은 ${CAPTION_MAX}자 이하 글`);
+    if ('caption' in im) {
+      if (typeof im.caption !== 'string' || [...im.caption].length > CAPTION_MAX) {
+        bad.push(`사진 ${im.id}: caption은 ${CAPTION_MAX}자 이하 글`);
+      } else {
+        if (CTRL_ANY.test(im.caption)) bad.push(`${idx + 1}번째 사진 캡션: 줄바꿈·탭 같은 제어 문자는 넣을 수 없습니다${badCharPos(im.caption, CTRL_ANY)}. "숨은 문자 지우기"를 눌러 주세요`);
+        if (CAPTION_HIDDEN.test(im.caption)) bad.push(`${idx + 1}번째 사진 캡션: 글 방향을 바꾸거나 보이지 않는 숨은 문자가 있습니다${badCharPos(im.caption, CAPTION_HIDDEN)}. 해당 문장을 지우고 직접 입력하거나 "숨은 문자 지우기"를 눌러 주세요`);
+      }
+    }
   }
   if ('portfolio' in s && typeof s.portfolio !== 'boolean') bad.push('portfolio는 true 또는 false');
+  // 다음에 줄 사진 번호(M5). 뺀 사진의 번호를 다시 쓰지 않으려고 둔다(같은 주소의 옛 그림이 캐시에 남아 있을 수 있다)
+  if ('next_id' in s && (!Number.isInteger(s.next_id) || s.next_id <= Math.max(0, ...[...ids].map(Number)) || s.next_id > 999)) bad.push('next_id는 지금 사진 번호보다 큰 정수(999까지)');
   if ('hidden' in s && typeof s.hidden !== 'boolean') bad.push('hidden은 true 또는 false');
   return bad;
 }
