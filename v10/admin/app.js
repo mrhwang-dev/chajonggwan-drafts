@@ -1031,6 +1031,47 @@ function historyBox(path, { current, sha, onReverted, hasDraft = null, onStart =
 
 // ---------- 기록 쓰기·고치기 ----------
 const FORM_KEYS = new Set(['id', 'date', 'title', 'kind', 'area', 'areas', 'sub', 'org', 'orgs', 'url', 'outlet', 'role', 'press', 'lead', 'post', 'links', 'video', 'photos', 'cover', 'hidden']);
+// 화면에서 바로 고친 글(public/assets/edit.js)을 받아 폼에 얹는다. 고치기 시작할 때의 글과 지금 저장된 글이 같은 칸만 얹고, 저장 전 확인을 바로 편다
+const INLINE_KEY = 'chajonggwan-inline-v10';
+let inlineMissed = [];
+function takeInline(target) {
+  let x = null;
+  try { x = JSON.parse(sessionStorage.getItem(INLINE_KEY)); if (x) sessionStorage.removeItem(INLINE_KEY); } catch { return null; }
+  if (x?.target !== target || !Array.isArray(x.edits)) return null;
+  inlineMissed = [];
+  return x.edits.filter(e => Array.isArray(e?.path) && e.path.length && typeof e.before === 'string' && typeof e.after === 'string');
+}
+function putInline(obj, path, e) {
+  let at = obj;
+  for (const k of path.slice(0, -1)) at = at && typeof at === 'object' && Object.hasOwn(at, k) ? at[k] : null;
+  const k = path.at(-1);
+  if (at && typeof at === 'object' && Object.hasOwn(at, k) && at[k] === e.before) at[k] = e.after; else inlineMissed.push(e.after);
+}
+function inlinePage(edits, f) {
+  if (!edits) return {};
+  const state = clone(f.data);
+  for (const e of edits) putInline(state, e.path, e);
+  return { state };
+}
+function inlineRecord(edits, f) {
+  if (!edits) return {};
+  const r = clone(f.data), t = textsFromRecord(f.data, f.old_body || null);
+  const body = [...((f.data.post?.body?.length ? f.data.post : f.old_body)?.body || [])];
+  for (const e of edits) {
+    if (e.path[0] === 'body') putInline(body, [e.path[1]], e);
+    else if (['title', 'lead'].includes(e.path[0])) putInline(r, [e.path[0]], e);
+  }
+  t.body = body.join('\n\n');
+  return { state: { r, t } };
+}
+function askInline(here) {
+  if (S.view !== here) return;
+  const missed = inlineMissed; inlineMissed = [];
+  markDirty();
+  if (missed.length) main.querySelector('.form')?.before(h('div', { class: 'note bad-note', role: 'alert' }, h('p', { text: '그사이 저장된 글이 바뀌어 넣지 못한 곳이 있습니다. 필요하면 아래 글을 옮겨 적어 주세요.' }), h('ul', {}, missed.map(s => h('li', { text: s })))));
+  // 화면을 다 그린 뒤 바뀌는 곳을 편다. 저장은 사람이 '이대로 반영'을 눌러야 된다
+  if (S.dirty) setTimeout(() => { if (S.view === here) main.querySelector('.savebar .btn.main')?.click(); });
+}
 async function viewRecord(id) {
   const here = S.view;
   const d = await load();
@@ -1041,7 +1082,9 @@ async function viewRecord(id) {
   if (!row0) { show(back('records', '기록'), problemsBox('기록을 찾지 못했습니다: ' + id), strandedBox('record/' + id)); return; }
   const f = await api('GET', 'file?path=' + encodeURIComponent(row0.path));
   if (S.view !== here) return;
-  recordForm(f, { d, fresh: true });
+  const inline = takeInline('record/' + id);
+  recordForm(f, { d, fresh: true, ...inlineRecord(inline, f) });
+  if (inline) askInline(here);
 }
 async function viewNew() {
   const here = S.view;
@@ -2200,7 +2243,9 @@ async function viewPage(name) {
   if (!meta) { show(back('pages', '쪽 글'), problemsBox('없는 쪽입니다: ' + name), strandedBox('page/' + name)); return; }
   const f = await api('GET', 'file?path=' + encodeURIComponent(meta.path));
   if (S.view !== here) return;
-  pageForm(name, { ...f, label: meta.label }, { fresh: true });
+  const inline = takeInline('page/' + name);
+  pageForm(name, { ...f, label: meta.label }, { fresh: true, ...inlinePage(inline, f) });
+  if (inline) askInline(here);
 }
 const niceField = f => f.split(/\[\]\.|\./).map(labelOf).join(' › ');
 function pageForm(name, f, opts = {}) {

@@ -325,7 +325,18 @@
     bar.className = 'edit-here';
     a.href = new URL('../admin/', adminScript).pathname + '#' + target;
     a.textContent = '이 쪽 고치기';
-    bar.append(a);
+    // 화면에서 바로 고치기(assets/edit.js). 누를 때만 불러오므로 방문자는 받지 않는다
+    const now = document.createElement('button');
+    now.type = 'button'; now.textContent = '화면에서 바로 고치기';
+    now.addEventListener('click', async () => {
+      now.disabled = true;
+      try {
+        const { start } = await import(new URL('edit.js', adminScript));
+        await start({ main: $('main'), adminUrl: new URL('../admin/', adminScript), bar, onStop: () => { bar.hidden = false; now.disabled = false; now.focus(); } });
+        bar.hidden = true;
+      } catch { now.disabled = false; toast('글을 불러오지 못했습니다. 관리자 페이지에 다시 로그인해 주세요.'); }
+    });
+    bar.append(now, a);
     $('main').prepend(bar);
   };
   initEdit();
