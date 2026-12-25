@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 10차 시안 · 이번에 바뀐 것</title>
+<link rel="icon" href="v10/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.fd44ce2d25.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 8px 0 14px; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); display: flex; align-items: center; height: 44px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.pages a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; line-height: 1.35; font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); margin-top: 4px; }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+summary::after { content: "+"; margin-left: auto; color: var(--ink-3); }
+details[open] > summary::after { content: "−"; }
+ul.news { list-style: none; margin: 0 0 12px; padding: 0; }
+ul.news li { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 0 12px; align-items: baseline; font-size: 16px; }
+ul.news time { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+ul.news a, ul.news span { display: block; padding: 9px 0; min-height: 44px; }
+ul.dots a { padding: 6px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="4" fill="#faf9f6"/><g fill="none" stroke="#1f2023" stroke-width="6"><path d="M12 11H26 M6 23H32 M20 23Q20 41 7 52 M17 36L30 52 M36 11H58 M47 11Q47 21 37 28 M46 18L57 28 M36 39H55V56"/></g></svg>
+<p class="back"><a href="./">← 10차 시안 첫 쪽</a></p>
+<h1>이번에 바뀐 것</h1>
+<p class="lead">주신 답과 드라이브 자료, 새로 받은 파일을 10차 시안에 반영했습니다. 못 한 것은 <a href="#not">반영하지 못한 것</a>에 모았습니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#answers">주신 답대로 고친 것</a></li>
+<li><a href="#news">더한 소식</a></li>
+<li><a href="#fixed">고친 소식과 날짜</a></li>
+<li><a href="#photos">새로 붙인 사진</a></li>
+<li><a href="#admin">관리자 페이지</a></li>
+<li><a href="#not">반영하지 못한 것</a></li>
+<li><a href="#pages">쪽 목록</a></li>
+</ol></nav>
+
+<h2 id="answers">주신 답대로 고친 것</h2>
+<h3>바닥글, 스토리, 단체</h3>
+<ul class="dots">
+<li>바닥글에서 직함을 뺐습니다. 크몽 단추도 뺐습니다.</li>
+<li>스토리는 맞춤법을 고치고 자료에서 확인한 내용을 더했습니다. 8장에서 겹치던 표현 하나를 줄였습니다. 미션과 비전 문장은 손대지 않았습니다.</li>
+<li>더플릭 누리집 theflick.io를 달았습니다. 검색으로 찾은 누리집이나 페이스북 주소를 단체 7곳(더플릭 포함)에 넣었습니다.</li>
+<li>대학언론인 콘퍼런스는 대학언론인 네트워크에 합쳤습니다. 콘퍼런스 사무국장은 2023년 9월부터입니다.</li>
+<li>십시일밥 기부금 500여만 원은 2015~2016년에 모아 모두 사무국에 전달한 것으로 고쳤습니다.</li>
+<li>(주)아이진로(잡플랫)를 단체에 새로 넣었습니다.</li>
+</ul>
+<h3>소속 날짜</h3>
+<ul class="dots">
+<li>투더문은 2024년 12월까지입니다.</li>
+<li>대학알리 대표로 돌아오신 때는 2022년 8월 총회 회의록에서 찾았습니다. 자문위원은 2026년 9월에 마친 것으로 적었습니다.</li>
+<li>한양대 제96대 홍보차장은 2026년 7월, 〈참여사회〉 편집회의 참관은 2024년 5월부터입니다.</li>
+<li>학생자치 전환을 위한 모임은 2020년 12월 시작으로 적었습니다. 디-톡스는 2024년 9월 그대로입니다.</li>
+</ul>
+<h3>커리어 플랜</h3>
+<ul class="dots">
+<li>2020~2022년의 사회변화 비전 6건을 되살렸습니다. 세계 정부 구상과 '강성 운동가들로 인해 무고하게 피해받는 시민이 없어야 합니다'를 더했습니다.</li>
+<li>언론자유 침해 대응 가이드는 '대학언론 허브+'로, 청청의 공론장 구상은 다른 프로젝트로 이어 간다고 고쳤습니다.</li>
+<li>정치·사회 주제의 강한 표현을 덜고 지향점 위주로 고쳤습니다. 나중에 보시고 알려 주세요.</li>
+<li>보내 주신 '평소의 생각'에서 신념과 비전 문장, 사랑과 평화 쪽지 2개를 더했습니다.</li>
+<li>기억이 안 난다고 하신 10묶음은 <a href="answer-v10.html#career">답해 주실 것</a>에 정리했습니다.</li>
+</ul>
+<h3>옛 홈페이지 기록</h3>
+<ul class="dots">
+<li>DANFESTA 부스는 2016년 손편지 부스와 2017년 부스 운영 도움으로 적고, 네이버 BAND 동아리 서포터즈 경쟁률은 3600대 1쯤으로 고쳤습니다.</li>
+<li>단국 리터러시 페스티벌 장려상은 '2015년'으로만 적었습니다. CTL 스터디그룹은 새 소식으로 넣었습니다.</li>
+<li>청년정의당 정책협약 날짜는 대언넷 누리집을 따라 2022년 2월 8일로 고쳤습니다.</li>
+<li>'20대 대선 청년최고위원 토론회'는 쿠키뉴스 보도에 따라 '개최'로 고쳐 <a href="v10/news/2022-02-14-ef14b0/">다시 실었습니다</a>.</li>
+</ul>
+<h3>다시 확인한 것, 검토 목록, 후원</h3>
+<ul class="dots">
+<li>거제 농성 현장 촬영과 2026년 12월 3일 복지건설위원회 행정사무감사 기사를 다시 실었습니다. 의정최우수상 기사는 계속 숨겨 둡니다.</li>
+<li>검토 목록의 감사패와 '다정한기금'은 틈새꽃 활동으로 정리했고 충북대 중재와 국정감사는 대언넷 게시글에 합쳤습니다. 〈초인은 없다 양심뿐이다〉는 넣지 않았습니다.</li>
+<li>후원하기에는 개인 후원을 한 해에 모두 합쳐 1,000만 원까지만 받는다고 적었고 맨 위 문장을 다듬었습니다.</li>
+<li>사랑과 평화에 우도, 라오스, 편지와 이벤트 사진을 더했습니다. 반지하 사진은 스토리에 넣었습니다.</li>
+<li>API 키 설명은 <a href="prepare-v10.html#keys">준비해 주실 것</a>에 적었습니다.</li>
+</ul>
+
+<h2 id="news">더한 소식</h2>
+<p>드라이브, 새로 받은 파일, 온라인에 새로 올라온 글에서 찾았습니다. 말씀하신 광남신문 기사와 틈새꽃 인터뷰, 네트워킹 파티 후기도 반영했습니다.</p>
+<!--NEW:START-->
+<p>새로 만든 소식은 41건입니다. 해를 누르면 펼쳐집니다.</p>
+<details><summary>2026년 21건</summary>
+<ul class="news">
+<li><time>2026.12.24</time> <a href="v10/news/2026-12-24-d0d0fd/">&quot;답 정해둔 대화는 거부... 학생 목소리 직접 내겠다&quot;</a></li>
+<li><time>2026.12.23</time> <a href="v10/news/2026-12-23-4b0b99/">대표취재 및 공유자료 배포 - &quot;조희대 옹호 아닌 삼권분립 수호&quot; 신촌서 국회로 향한 대학생들</a></li>
+<li><time>2026.12.22</time> <a href="v10/news/2026-12-22-9baf93/">퇴근 후 사회를 바꾸는 ‘사각지대 공익활동가’들, 고민 나누고 협업 모색</a></li>
+<li><time>2026.12.10</time> <a href="v10/news/2026-12-10-87d10e/">마포다정한재단 ‘다정한기금’ 성과공유회 참석</a></li>
+<li><time>2026.10.17</time> <a href="v10/news/2026-10-17-91c819/">공익활동가주간 사진전 출품작 ‘오키나와 클럽’에 전달</a></li>
+<li><time>2026.09.07</time> <a href="v10/news/2026-09-07-66d726/">2026년 후기 공공정책인의 밤 촬영</a></li>
+<li><time>2026.09</time> <a href="v10/news/2026-09-61bd0e/">대학알리 자문위원 활동 마침</a></li>
+<li><time>2026.08</time> <a href="v10/news/2026-08-ba95a1/">광주 ‘국민과 함께 그리는 미래 대입제도’ 토론회 촬영</a></li>
+<li><time>2026.07.29</time> <a href="v10/news/2026-07-29-a17369/">한산해진 올림픽공원… 음모론과 노년층만 남았다</a></li>
+<li><time>2026.07.21</time> <a href="v10/news/2026-07-21-9b59a0/">&quot;10배 급증한 10대 범죄… 1950년대 낡은 법안, 이제는 소년범에게도 개별적 책임 물어야&quot;</a></li>
+<li><time>2026.07.10</time> <a href="v10/news/2026-07-10-34fd68/">틈새꽃 2026년 임시총회</a></li>
+<li><time>2026.07.04</time> <a href="v10/news/2026-07-04-9531d7/">더불어민주당 전국대학생위원회 비전풀팩&amp;당원총회 촬영</a></li>
+<li><time>2026.07</time> <a href="v10/news/2026-07-4d40ce/">한양대학교 공공정책대학원 제96대 시민사회학과 홍보차장</a></li>
+<li><time>2026.06.29</time> <a href="v10/news/2026-06-29-ef22e4/">2026 공익활동가주간 사진전 출품</a></li>
+<li><time>2026.06</time> <a href="v10/news/2026-06-299982/">국방부 유해발굴감식단 최태성 홍보대사 강연 촬영</a></li>
+<li><time>2026.05.19</time> <a href="v10/news/2026-05-19-db1902/">다문화 장벽 허무는 농구공… &quot;6000억보다 값진 코트 위 일상의 기적&quot;</a></li>
+<li><time>2026.05.01</time> <a href="v10/news/2026-05-01-2cd503/">&quot;계란으로 바위 쳐서 민트색으로 물들인다&quot;… 어느 30대 소수정당 대변인의 분투기</a></li>
+<li><time>2026.04.17</time> <a href="v10/news/2026-04-17-6d8aef/">생명을 붙드는 &#x27;마법전사&#x27;들... &quot;응급실 진료는 선착순이 아닌 중증도 순서&quot;</a></li>
+<li><time>2026.04.15</time> <a href="v10/news/2026-04-15-83a223/">&quot;F학점과 억대 빚? 후회 없습니다. 스펙 대신 제 삶의 서사를 썼으니까요&quot;</a></li>
+<li><time>2026.04.10</time> <a href="v10/news/2026-04-10-3484fe/">&quot;탈북민이 가장 힘들어하는 건 역설적이게도 &#x27;자유&#x27;… 100% 통일 원하지 않아&quot;</a></li>
+<li><time>2026.04.08</time> <a href="v10/news/2026-04-08-30ebe2/">&quot;돈 안 되는 공익사건 변호, 왜 하냐고요?&quot;</a></li>
+</ul>
+</details>
+<details><summary>2025년 4건</summary>
+<ul class="news">
+<li><time>2025.12.29</time> <a href="v10/news/2025-12-29-484fc3/">&quot;경쟁 대신 연대&quot;…제1회 대학언론인 어워드 성료</a></li>
+<li><time>2025.12.07</time> <a href="v10/news/2025-12-07-13fa6c/">레코더스 5차 모임</a></li>
+<li><time>2025.09.28</time> <a href="v10/news/2025-09-28-37a3c8/">레코더스 3차 모임</a></li>
+<li><time>2025.06.15</time> <a href="v10/news/2025-06-15-dfdd1c/">빠띠 &quot;방통위, 제재부가금 부당 처분... 법적 대응 착수&quot;</a></li>
+</ul>
+</details>
+<details><summary>2024년 3건</summary>
+<ul class="news">
+<li><time>2024.06.18</time> <a href="v10/news/2024-06-18-ec4560/">음식점 매장·메뉴 촬영</a></li>
+<li><time>2024.06.10</time> <a href="v10/news/2024-06-10-059c20/">닭강정 기부 촬영</a></li>
+<li><time>2024.05.05</time> <a href="v10/news/2024-05-05-2f6175/">어린이날 행사 촬영</a></li>
+</ul>
+</details>
+<details><summary>2022년 2건</summary>
+<ul class="news">
+<li><time>2022.06.07</time> <a href="v10/news/2022-04-29-138482/">대학 내 언론자유 실현을 위한 국회 토론회</a></li>
+<li><time>2022.03.02</time> <a href="v10/news/2022-03-02-e284ae/">대학언론 위기, 불안과 희망 사이</a></li>
+</ul>
+</details>
+<details><summary>2021년 2건</summary>
+<ul class="news">
+<li><time>2021.09.29</time> <a href="v10/news/2021-09-29-e3995f/">대학언론인 네트워크 집행위원장 호선</a></li>
+<li><time>2021.08.20</time> <a href="v10/news/2021-08-20-1e0f4c/">부산지역 학보사 포럼 &#x27;부산권 학보의 위기와 미래&#x27;에서 대학언론인 네트워크 소개</a></li>
+</ul>
+</details>
+<details><summary>2019년 2건</summary>
+<ul class="news">
+<li><time>2019.09.17</time> <a href="v10/news/2019-09-17-64f249/">대학알리 창립총회</a></li>
+<li><time>2019.08.10</time> <a href="v10/news/2019-08-10-7d49dd/">버스정보시스템(BIS) 자료 공동 정리</a></li>
+</ul>
+</details>
+<details><summary>2018년 4건</summary>
+<ul class="news">
+<li><time>2018.11.15</time> <a href="v10/news/2018-11-15-6ae39f/">단국인재아카데미 9기 활동</a></li>
+<li><time>2018.07</time> <a href="v10/news/2018-07-275296/">잡플랫 소셜미디어 운영과 콘텐츠 제작</a></li>
+<li><time>2018.06</time> <a href="v10/news/2018-06-19be8d/">세븐일레븐 편의점 주말 주간 아르바이트</a></li>
+<li><time>2018.02</time> <a href="v10/news/2018-02-dd8bb2/">해피덮 식당 홀서빙·주방 아르바이트</a></li>
+</ul>
+</details>
+<details><summary>2016년 2건</summary>
+<ul class="news">
+<li><time>2016.12</time> <a href="v10/news/2016-12-d37443/">ARCON 경영·홍보지원</a></li>
+<li><time>2016.06</time> <a href="v10/news/2016-06-040896/">군포문화재단 전시안내원</a></li>
+</ul>
+</details>
+<details><summary>2015년 1건</summary>
+<ul class="news">
+<li><time>2015.03.23</time> <a href="v10/news/2015-03-23-154031/">CTL 스터디그룹 ‘Toeic Of Economist’ 팀장</a></li>
+</ul>
+</details>
+<!--NEW:END-->
+
+<h2 id="fixed">고친 소식과 날짜</h2>
+<ul class="dots">
+<li>기존 소식 59건의 날짜를 더 정확히 고쳤습니다. 주소는 그대로입니다.</li>
+<li>숨겨 두었던 소식 7건을 다시 실었습니다. <a href="v10/news/2022-07-02-2f66e6/">거제 농성 현장 촬영</a>, <a href="v10/news/2026-12-03-cf3194/">행정사무감사 기사</a>, <a href="v10/news/2022-02-14-ef14b0/">청년최고위원 토론회</a>, <a href="v10/news/2021-10-fa73e2/">라이브 중계 촬영 감독</a>, <a href="v10/news/2022-11-701798/">한국보건사회연구원 용역</a>, <a href="v10/news/2026-08-aebd34/">웨딩체크인 촬영</a>, <a href="v10/news/2026-09-19-e98ae8/">Facing the Ocean 2026 Seoul 촬영</a>입니다.</li>
+<li>'글로벌 개발자 모임 사진 촬영'은 Facing the Ocean 2026 Seoul로 이름을 확인해 고쳤습니다.</li>
+</ul>
+
+<h2 id="photos">새로 붙인 사진</h2>
+<ul class="dots">
+<li>소식 33건에 드라이브 사진이나 포스터를 표지로 붙였습니다. 그 가운데 사람이 함께 나온 것은 <a href="answer-v10.html#photo">답해 주실 것</a>에 있으니 빼실 것을 골라 주세요.</li>
+<li>사랑과 평화에 사진 3장, 스토리의 반지하 장에 사진 1장을 더했습니다.</li>
+</ul>
+
+<h2 id="admin">관리자 페이지</h2>
+<ul class="dots">
+<li>저장을 누르면 바뀌는 곳을 먼저 보여 드립니다. '이대로 반영'을 눌러야 저장됩니다.</li>
+<li>관리자 페이지에 로그인한 브라우저에서는 고칠 수 있는 쪽마다 '이 쪽 고치기' 링크가 보입니다. 누르면 그 글의 편집 화면이 열립니다. 체험판을 한 번 연 뒤에 사이트를 보시면 링크가 나옵니다.</li>
+<li>새 기록을 쓸 때 기사 주소나 글을 넣으면 AI가 초안을 만들고 칸마다 원문의 근거 문장을 보여 줍니다. 초안은 저장하지 않으니 읽고 고친 뒤 저장하시면 됩니다. 체험판에서는 미리 만든 예시가 나옵니다.</li>
+<li>세 기능 모두 시험용 서버에서만 확인했습니다. 실제 계정으로는 아직 써 보지 않았습니다.</li>
+</ul>
+
+<h2 id="not">반영하지 못한 것과 까닭</h2>
+<ul class="dots">
+<li><b>campaigns.do 5032 글</b>누리집이 자동 수집을 막아 읽지 못했습니다. <a href="prepare-v10.html#materials">준비해 주실 것</a>에 부탁을 넣었습니다.</li>
+<li><b>데스크는 나가있어 기간</b>기억이 안 난다고 하셔서 비워 두었습니다. 캘린더 검색 화면을 <a href="prepare-v10.html#materials">준비해 주실 것</a>에 부탁드렸습니다.</li>
+<li><b>푸른나눔을 그만둔 달</b>드라이브에서 근거를 찾지 못해 2017년 7~9월 그대로입니다.</li>
+<li><b>아웃캠퍼스 명품동아리, 단국 페스티벌의 달</b>자료가 달라 <a href="answer-v10.html#differ">답해 주실 것</a>에 질문으로 넣었습니다.</li>
+<li><b>확인하지 못한 옛 기록</b>'당신을 비추다' 세 번째 인터뷰, 청대신문과 서강학보 기사, 〈빅이슈〉 호수, 2017년 6월 22일 기사, 2017년 8월 29일 봉사 모집 포스터는 자료로 확인하지 못해 고치지 않았습니다.</li>
+<li><b>MIRROR 지면의 아티클</b>어느 호에 어떤 글을 쓰셨는지 알 수 있는 지면 파일을 찾지 못했습니다.</li>
+<li><b>뉴스토마토 상장, 서울시장 인터뷰 공식 사진</b>찾지 못했습니다.</li>
+<li><b>2023년 9월 23일 사진 실습 강의</b>주최와 장소를 찾지 못해 숨겨 두었습니다.</li>
+<li><b>사진 포트폴리오</b>드라이브 사진은 소식 표지에만 붙였습니다. 사진 포트폴리오는 옛 노션의 대표 사진 그대로입니다. 넣고 싶은 현장을 알려 주시면 더하겠습니다.</li>
+<li><b>HOS와 〈참여사회〉 사진</b>인스타그램이나 HOS에서 새로 가져온 사진은 없습니다.</li>
+<li><b>첫 화면 사진</b>최신 후보 가운데 정면 사진은 정사각이라 넓은 화면에서 머리와 손이 잘려 그대로 두었습니다. 가로 사진을 <a href="prepare-v10.html#materials">준비해 주실 것</a>으로 부탁드립니다.</li>
+<li><b>봉사내역</b>파일을 드라이브에서 찾지 못했습니다. <a href="prepare-v10.html#materials">준비해 주실 것</a>에 부탁을 넣었습니다.</li>
+<li><b>맡은 일을 모르는 활동</b>날짜와 행사 이름만 있는 것은 올리지 않고 <a href="answer-v10.html#activity">답해 주실 것</a>에 모았습니다.</li>
+<li><b>나머지 단체 링크</b>찾지 못한 곳은 <a href="prepare-v10.html#links">단체 링크</a>에 있습니다.</li>
+<li><b>소식 전체 검토</b>받은 자료를 반영했으니 이제 <a href="answer-v10.html#news">소식 둘러보기</a>를 부탁드립니다.</li>
+<li><b>계정과 키, 실제 운영 시험</b>나중에 하기로 하셨습니다. 관리자 페이지는 실제 계정으로 아직 시험하지 않았습니다. <a href="prepare-v10.html#later">나중에 할 것</a></li>
+<li><b>링크 미리보기 그림 3건</b>9차 때 남은 토끼풀, 대학알리, 연세춘추 기사의 그림은 아직 없습니다.</li>
+<li><b>이미 실린 글의 수정 감지, 매주 자동 모으기</b>9차 때 그대로 남았습니다. 자동 실행은 차종관 님 GitHub 저장소와 SNS 앱 권한이 생기면 시작합니다.</li>
+</ul>
+
+<h2 id="pages">쪽 목록</h2>
+<ol class="pages">
+<li><div><a href="v10/">스토리(첫 쪽)</a><span>고친 스토리와 반지하 사진, 직함을 뺀 바닥글</span></div></li>
+<li><div><a href="v10/news/">소식</a><span>새 소식과 고친 날짜</span></div></li>
+<li><div><a href="v10/news/org/aijinro/">단체 쪽 · (주)아이진로</a><span>새로 넣은 단체</span></div></li>
+<li><div><a href="v10/news/org/dankook/">단체 쪽 · 단국대학교</a><span>누리집 주소를 단 단체</span></div></li>
+<li><div><a href="v10/career/">커리어 플랜</a><span>되살린 비전과 새 문장</span></div></li>
+<li><div><a href="v10/love/">사랑과 평화</a><span>새 쪽지와 사진</span></div></li>
+<li><div><a href="v10/support/">후원하기</a><span>후원 한도와 다듬은 첫 문장</span></div></li>
+<li><div><a href="v10/admin/">관리자 페이지 체험판</a><span>고친 내용은 이 브라우저에만 남습니다</span></div></li>
+<li><div><a href="review/">검토 목록</a><span>매주 모은 새 글 가운데 관련 있는 글</span></div></li>
+<li><div><a href="todo/">사진과 캡션 요청</a><span>캡션과 대신 쓸 사진을 받을 곳</span></div></li>
+</ol>
+
+<p class="foot"><a href="./">← 10차 시안 첫 쪽</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 10차 시안 · 답해 주실 것</title>
+<link rel="icon" href="v10/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.fd44ce2d25.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="review/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 3px 4px 0; }
+a[href="review/"]:focus-visible { outline-offset: 1px; }
+ol.todo b a { display: block; padding: 10px 0; margin: -10px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="4" fill="#faf9f6"/><g fill="none" stroke="#1f2023" stroke-width="6"><path d="M12 11H26 M6 23H32 M20 23Q20 41 7 52 M17 36L30 52 M36 11H58 M47 11Q47 21 37 28 M46 18L57 28 M36 39H55V56"/></g></svg>
+<p class="back"><a href="./">← 10차 시안 첫 쪽</a></p>
+<h1>답해 주실 것</h1>
+<p class="lead">아는 것만 묶음 이름과 번호를 적어 짧게 답해 주세요. 주신 답으로 풀린 질문은 뺐습니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#differ">자료끼리 달라 확인할 것</a></li>
+<li><a href="#activity">맡은 일을 알려 주시면 올릴 활동</a></li>
+<li><a href="#photo">새로 붙인 사진</a></li>
+<li><a href="#career">커리어 플랜에서 뺀 글</a></li>
+<li><a href="#decide">정해 주실 것</a></li>
+<li><a href="#news">소식 둘러보기</a></li>
+</ol></nav>
+
+<h2 id="differ">자료끼리 달라 확인할 것</h2>
+<ol class="todo">
+<li><div><b>대언넷 집행위원장은 언제부터 하셨나요?</b><span>사이트는 2020년 3월부터 2023년 4월까지입니다. 당시 문서에는 2021년 상반기에 중앙위원장, 2021년 8월부터 2023년 4월까지 집행위원장으로 나옵니다.</span></div></li>
+<li><div><b>틈새꽃의 지금 직함은 무엇인가요?</b><span>사이트는 ‘부대표 겸 공익저널 편집위원장’입니다. 2026년 7월 10일 임시총회에서 위원회 체제로 바뀌었고, 총회 보고 글에는 부대표가 두 위원회의 위원장을 겸한다고 되어 있습니다.</span></div></li>
+<li><div><b>투더문은 몇 월에 시작하셨나요?</b><span>사이트는 2024년 6월인데 OT 자료 날짜는 7월 14일입니다.</span></div></li>
+<li><div><b>한양대 제96대 홍보차장은 2026년 7월부터가 맞나요?</b><span>95대가 1학기인 것을 보고 7월로 적었습니다.</span></div></li>
+<li><div><b>FIXER에서 2024년 하반기 직함은 무엇이었나요?</b><span>사이트는 12월까지 대표인데, 2024년 7월 총회 문서에는 부대표로 나옵니다.</span></div></li>
+<li><div><b>이로운넷에서 직함은 무엇이었나요?</b><span>소식 제목은 ‘경영팀 디렉터’인데 경력증명서의 부서와 직위는 다릅니다.</span></div></li>
+<li><div><b>스타트업캠퍼스의 두 프로젝트는 어떤 사이인가요?</b><span>‘소방관·사회복지사 처우’ 프로젝트와 ‘공유의 힘을 믿습니다’ 팀의 푸드뱅크 프로젝트입니다.</span></div></li>
+<li><div><b>2021년 9월 23일 충청 지역 학보사 포럼에서는 발제를 하셨나요, 단체 소개를 하셨나요?</b><span>소식 제목은 ‘발제’, 포럼 자료의 담당은 ‘포럼 소개’입니다.</span></div></li>
+<li><div><b>2021년 7월 학생회캠프에서 하신 발표의 제목은 무엇인가요?</b><span>소식 제목은 ‘우리들의 자세’, 발표자료는 ‘대학언론의 자세’입니다.</span></div></li>
+<li><div><b>〈참여사회〉 온라인 전환안은 몇 월에 내셨나요?</b><span>사이트는 2025년 9월, 제안서 파일은 2025년 4월 2일입니다.</span></div></li>
+<li><div><b>단국 리터러시 페스티벌 장려상은 몇 월이었나요?</b><span>1학기로 기억하셨는데 2015년 공고의 본선은 11월 20일입니다. 지금은 ‘2015년’으로만 적었습니다.</span></div></li>
+<li><div><b>아웃캠퍼스 ‘제4회 명품동아리’는 TOP 10이 맞나요?</b><span>드라이브에서는 2017년 3월 TOP 100 지원서만 찾았습니다.</span></div></li>
+</ol>
+
+<h2 id="activity">맡은 일을 알려 주시면 올릴 활동</h2>
+<p>번호와 함께 ‘촬영’, ‘참석’, ‘발표’처럼 한마디만 주세요. 올리지 않을 것은 비워 두시면 됩니다. 아래는 날짜와 행사 이름만 있고 맡으신 일을 몰라 아직 올리지 않은 활동입니다.</p>
+<ol class="todo">
+<li><div><b>2016~2017년</b><span>2016.06.24 십시일밥 정기총회 · 2016.11.21 스타트업캠퍼스 1차 PT DAY · 2016.11.25 사심있는방 · 2016.12.14 RAW YOUR LIFE · 2016.12 2차 PT DAY · 2017.03.25 파나소닉 홍보대사 발대식</span></div></li>
+<li><div><b>2019년</b><span>05.31 비영리스타트업 3기 협약식 · 11월 총학생회 전시(SeMA창고)</span></div></li>
+<li><div><b>2022년</b><span>07.13 촛불집회 · 07.16 퀴어퍼레이드 · 08.23 운영위원회. 의원실 때 직접 찍으신 것인지 알려 주세요.</span></div></li>
+<li><div><b>2023~2024년</b><span>2023.01 겨울 대학언론강좌 · 2024.01.26 대학언론인 콘텐츠 기획 협약식</span></div></li>
+<li><div><b>2025년</b><span>06.21 디-톡스 후속 데스토크 · 09.17 디-톡스 발표 · 12.13 무연고 추모제 · 시사IN 대학기자상 시상식</span></div></li>
+<li><div><b>2026년 공연 촬영</b><span>02.01 · 02.07 · 02.13 · 08.29 · 11.21. 맡아서 찍으신 것인지 관람 중에 찍으신 것인지 알려 주세요.</span></div></li>
+<li><div><b>2026년 대학원</b><span>03.25 개강총회 · 04.01 공공정책인의 밤 · 06.27 원우회 밥퍼 봉사 · 08.31 개강총회 · 12.22 송년회</span></div></li>
+<li><div><b>2026년 그 밖</b><span>04.30 촬영한 행사의 이름 · 08.05 AI 민주주의 촬영 행사의 정식 이름 · 11.01 〈수능창시자〉 후원·관계자 시사회 · 11.08 레코더스 8차 모임 참석 여부</span></div></li>
+</ol>
+
+<h2 id="photo">새로 붙인 사진</h2>
+<p>사람이 함께 나온 사진과 반지하 방 사진입니다. 빼야 할 사진이 있으면 번호를 알려 주세요. 말씀이 없으면 그대로 둡니다.</p>
+<ol class="todo">
+<li><div><b><a href="v10/news/2016-11-26-d24a11/">2016.11.26 ‘교육판’ 출범식</a></b></div></li>
+<li><div><b><a href="v10/news/2017-02-972144/">2017.02 스타트업캠퍼스 해단식</a></b></div></li>
+<li><div><b><a href="v10/news/2019-03-07ea04/">2019.03 비영리스타트업 3기 예비과정</a></b></div></li>
+<li><div><b><a href="v10/news/2022-07-02-2f66e6/">2022.07.02 거제 하청 노동자 농성 현장</a></b></div></li>
+<li><div><b><a href="v10/news/2022-12-16-e8bbb4/">2022.12.16 ‘전 이제 니트가 아닙니다’ 발표</a></b></div></li>
+<li><div><b><a href="v10/news/2025-12-bb4132/">2025.12.29 대학교지좌담회</a></b></div></li>
+<li><div><b><a href="v10/news/2026-02-21-218165/">2026.02.21 대학알리 정기총회</a></b></div></li>
+<li><div><b><a href="v10/news/2026-03-21-4ef9b8/">2026.03.21 함께주택협동조합 정기총회</a></b></div></li>
+<li><div><b><a href="v10/news/2026-04-9a7b1e/">2026.04 정근식 캠프</a></b></div></li>
+<li><div><b><a href="v10/news/2026-05-10-878a44/">2026.05.10 대학언론인 콘퍼런스</a></b></div></li>
+<li><div><b><a href="v10/news/2026-06-299982/">2026.06 최태성 홍보대사 강연</a></b></div></li>
+<li><div><b><a href="v10/news/2026-07-04-9531d7/">2026.07.04 전국대학생위원회</a></b></div></li>
+<li><div><b><a href="v10/news/2026-08-11-51988a/">2026.08.11 대입제도 토론회</a></b></div></li>
+<li><div><b><a href="v10/news/2026-09-07-66d726/">2026.09.07 공공정책인의 밤</a></b></div></li>
+<li><div><b><a href="v10/news/2026-09-19-e98ae8/">2026.09.18 Facing the Ocean 2026 Seoul</a></b></div></li>
+<li><div><b><a href="v10/news/2026-09-328c32/">2026.09.26 〈사라지지 않아〉</a></b></div></li>
+<li><div><b><a href="v10/news/2026-12-10-87d10e/">2026.12.10 ‘다정한기금’ 성과공유회</a></b></div></li>
+<li><div><b><a href="v10/news/2026-12-20-8bc2d2/">2026.12.20 네트워킹 파티</a></b></div></li>
+<li><div><b><a href="v10/news/2026-12-23-4b0b99/">2026.12.23 대학생 총궐기</a></b></div></li>
+<li><div><b><a href="v10/">첫 쪽 스토리의 반지하 방</a></b><span>‘반지하 침수에서 지상층 이주까지’ 장에 있습니다.</span></div></li>
+</ol>
+<p>진로실험클럽 성과공유회처럼 함께 찍힌 분의 동의가 필요한 사진은 붙이지 않았습니다. 첫 화면 사진은 바꾸지 않았습니다. 후보였던 카메라 든 사진은 정사각이라 넓은 화면에서 머리와 손이 잘립니다. 가로 사진이 있으면 <a href="prepare-v10.html#materials">준비해 주실 것</a>으로 보내 주세요.</p>
+
+<h2 id="career">커리어 플랜에서 뺀 글</h2>
+<p>다시 넣을 것만 번호로 알려 주세요. 기억이 안 난다고 하신 10묶음이고 원문은 카톡으로 드립니다.</p>
+<ol class="todo">
+<li><div><b>대학언론의 회계 (2021)</b><span>자치언론과 학보사도 재정을 공개하고 회계감사를 받아야 한다</span></div></li>
+<li><div><b>노동조합 (2020)</b><span>노동조합을 만드는 것은 헌법이 보장한 기본권이다</span></div></li>
+<li><div><b>조직 운영 (2019~2023)</b><span>대표의 자리, 팀의 핵심가치, 책임과 권리, 피드백, 후원금을 쓰는 책임, 행사 패널의 다양성</span></div></li>
+<li><div><b>새벽배송 (2025)</b><span>새벽 배송으로 생활하고 물건을 받는 사람들이 있으니 금지는 따져 봐야 한다</span></div></li>
+<li><div><b>탈원전 (2022, 2025)</b><span>원전과 재생에너지 문제를 알아야 하고, 탈원전으로 나아가야 한다</span></div></li>
+<li><div><b>전동차와 역사 (2025)</b><span>전동차와 역사는 안전이 가장 중요하다</span></div></li>
+<li><div><b>대화 자리 (2026)</b><span>부정선거라고 생각하는 분들도 모시고 사실관계를 정리하는 자리가 있으면 좋겠다</span></div></li>
+<li><div><b>미국과의 연대 (2025)</b><span>대학언론 자유를 위한 법과 운동을 서로 지지하고 비영리 전환 경험을 배운다</span></div></li>
+<li><div><b>공부 계획 (2024~2025)</b><span>측광과 스트로보를 더 배워 강의하기, 데이터 분석 공부</span></div></li>
+<li><div><b>이후의 활동 (2019, 2022)</b><span>기후위기와 주거 환경 개선 활동, 중·고등학교 멘토링</span></div></li>
+</ol>
+
+<h2 id="decide">정해 주실 것</h2>
+<ol class="todo">
+<li><div><b>바닥글의 생년월일과 학력을 그대로 둘까요?</b><span>직함은 뺐고 생년월일과 대학원 재학은 남겼습니다.</span></div></li>
+<li><div><b>FIXER의 국회 토론회 무산 문장을 뺄까요?</b><span>스토리에 “처음 준비하던 국회 토론회가 무산되자 방향을 바꿨습니다.”가 있습니다. 실패 사례는 단체 누리집에 있는 것만 싣기로 하셨는데 FIXER 누리집 기록은 확인하지 못했습니다.</span></div></li>
+<li><div><b>‘직접 수정’은 화면의 글자를 그 자리에서 고치는 것을 말씀하신 건가요?</b><span>지금 방향은 ‘이 쪽 고치기’를 눌러 편집 화면에서 고치는 방식입니다. 이 방식이면 되는지 알려 주세요.</span></div></li>
+</ol>
+
+<h2 id="news">소식 둘러보기</h2>
+<p><a href="v10/news/">소식</a>을 해마다 둘러보시고 틀린 것만 제목과 함께 알려 주세요. 맞는 것은 답하지 않으셔도 됩니다.</p>
+
+<p class="foot"><a href="./">← 10차 시안 첫 쪽</a></p>
+</main>
+</body>
+</html>

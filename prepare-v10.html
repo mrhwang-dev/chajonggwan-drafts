@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 10차 시안 · 준비해 주실 것</title>
+<link rel="icon" href="v10/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.fd44ce2d25.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="todo/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 0; }
+a[href="todo/"]:focus-visible { outline-offset: 1px; }
+</style>
+</head>
+<body>
+<main class="w">
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="4" fill="#faf9f6"/><g fill="none" stroke="#1f2023" stroke-width="6"><path d="M12 11H26 M6 23H32 M20 23Q20 41 7 52 M17 36L30 52 M36 11H58 M47 11Q47 21 37 28 M46 18L57 28 M36 39H55V56"/></g></svg>
+<p class="back"><a href="./">← 10차 시안 첫 쪽</a></p>
+<h1>준비해 주실 것</h1>
+<p class="lead">받은 것은 뺐습니다. 지금 보내 주실 것과 나중에 할 일을 나눴습니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#materials">보내 주실 것</a></li>
+<li><a href="#links">단체 링크</a></li>
+<li><a href="#later">나중에 할 것</a></li>
+<li><a href="#keys">API 키가 무엇인가요</a></li>
+<li><a href="#support">후원금</a></li>
+</ol></nav>
+
+<h2 id="materials">보내 주실 것</h2>
+<ol class="todo">
+<li><div><b>캘린더에서 ‘데스크는 나가있어’를 검색한 화면</b><span>밴드를 하신 기간만 보려는 것이라 캘린더 전체는 필요 없습니다.</span></div></li>
+<li><div><b>봉사내역 파일의 자리</b><span>드라이브에서 찾지 못했습니다. 파일을 보내 주시거나 있는 곳을 알려 주세요.</span></div></li>
+<li><div><b><a href="https://campaigns.do/discussions/5032">campaigns.do 5032 글</a>의 제목, 날짜, 본문</b><span>누리집이 자동 수집을 막아 읽지 못했습니다. 복사해 붙여 주세요.</span></div></li>
+<li><div><b>가로로 쓸 첫 화면 사진</b><span>최근에 찍은 정면 사진이면 좋습니다.</span></div></li>
+<li><div><b><a href="todo/">사진과 캡션 요청</a></b><span>사진이 있는 것만 보내 주세요. 드라이브를 다 본 뒤에 다시 확인하기로 하셨던 쪽입니다.</span></div></li>
+</ol>
+
+<h2 id="links">단체 링크</h2>
+<p>아래는 주소를 찾지 못한 곳입니다. 누리집이나 SNS가 있는 곳만 주세요.</p>
+<ol class="todo">
+<li><div><b>단체</b><span>레코더스, 데스크는 나가있어, 투더문, 국회의원 이은주 의원실, 얼룩소, 국무조정실 청년정책조정위원회, 프로젝트퀘스천, 용인시 행정체험연수, 아이진로, 사단법인 푸른나눔, 서울시협동조합지원센터, 스타트업캠퍼스, FIXER, NHN 캠프모바일, 단캡</span></div></li>
+<li><div><b>기자 페이지</b><span>뉴스토마토, 쿠키뉴스, 뉴시스에서 차종관 님 기사가 모인 주소</span></div></li>
+</ol>
+
+<h2 id="later">나중에 할 것</h2>
+<ol class="todo">
+<li><div><b>GitHub</b><span>사이트 파일을 보관할 계정을 만듭니다.</span></div></li>
+<li><div><b>Cloudflare</b><span>사이트를 띄우고 관리자 로그인을 맡길 계정을 만듭니다.</span></div></li>
+<li><div><b>관리자 메일</b><span>관리자 페이지에 들어올 분의 메일 주소를 정합니다.</span></div></li>
+<li><div><b>드라이브 백업</b><span>구글 계정에서 백업 허용을 누릅니다.</span></div></li>
+<li><div><b>가비아</b><span>chajonggwan.me를 새 사이트로 옮길 때 계정이 필요합니다.</span></div></li>
+</ol>
+
+<h2 id="keys">API 키가 무엇인가요</h2>
+<p>지금은 하실 일이 없습니다.</p>
+<h3>Claude API 키</h3>
+<p>프로그램이 AI인 Claude에게 일을 시킬 때 내미는 비밀번호 같은 것입니다. 이 사이트에서는 관리자 페이지의 AI 기능에 씁니다. Claude 채팅 구독과는 따로이고 쓴 만큼 요금이 나갑니다.</p>
+<h3>Google API 키</h3>
+<p>프로그램이 구글 서비스를 쓸 때 내미는 비밀번호 같은 것입니다. 이 사이트에서는 드라이브 폴더의 사진을 가져오는 도구에 씁니다. 남에게 보이면 안 되는 값입니다.</p>
+
+<h2 id="support">후원금</h2>
+<p><a href="v10/support/">후원하기</a>에는 개인 후원을 한 해에 모두 합쳐 1,000만 원까지만 받는다고 적었습니다.</p>
+
+<p class="foot"><a href="./">← 10차 시안 첫 쪽</a></p>
+</main>
+</body>
+</html>
