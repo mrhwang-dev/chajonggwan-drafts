@@ -2,7 +2,7 @@
 // 저장된 글과 화면의 글이 똑같은 곳만 연다. 저장은 하지 않고 고친 것을 관리자 편집 화면에 넘긴다(admin/app.js takeInline).
 // 누가 고칠 수 있는지, 값이 맞는지, 바뀌는 곳 확인은 모두 그 화면과 서버가 그대로 맡는다.
 export const INLINE_KEY = 'chajonggwan-inline-v10';
-const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+const flat = s => String(s ?? '').replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
 // 글이 아닌 칸과 주인만 고치는 칸(functions/_lib/rules.js OWNER_FIELDS)은 열지 않는다
 const SKIP = new Set(['url', 'img', 'img_m', 'more_imgs', 'key', 'id', 'archive', 'from', 'source', 'sources', 'records', 'email', 'account', 'account_label', 'parti', 'form', 'notion_title', 'new_v7', 'hero_old', 'press_mentions_old', 'note', 'needs_check', 'orig', 'aliases', 'long_read', 'intro']);
 // 쪽 글은 짧은 말이 화면의 고정된 말('소식', '성과')과 우연히 같을 수 있어 여덟 글자부터 연다
@@ -95,5 +95,9 @@ export async function start({ main, adminUrl, bar, onStop }) {
   document.documentElement.classList.add('editing');
   document.body.append(panel);
   draw();
-  spots[0]?.el.focus({ preventScroll: true });
+  // 첫 칸이 화면 밖이거나 아래 띠에 가리면 보이는 곳으로 옮겨, 켜졌는지 바로 알게 한다
+  const first = spots[0]?.el;
+  first?.focus({ preventScroll: true });
+  const box = first?.getBoundingClientRect();
+  if (box && (box.top < 0 || box.bottom > innerHeight - panel.offsetHeight)) first.scrollIntoView({ block: 'center' });
 }

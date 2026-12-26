@@ -167,7 +167,7 @@ details.it[open] > summary::after { content: "닫기"; }
 /* 최신 판을 불러오는 동안 잠근 폼. 까닭은 상태 줄에 적는다 */
 .form[inert] { opacity: .55; }
 .savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; background: var(--paper); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
-.savebar-in { max-width: 880px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.savebar-in { max-width: 848px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .savebar .state { font-size: 14px; color: var(--ink-3); }
 
 /* 알림: 저장됨, 되살리기, 실패 */
@@ -286,3 +286,6 @@ details.it[open] > summary::after { content: "닫기"; }
 .draft-evidence .cmp-a, .draft-evidence .cmp-b { overflow-wrap: anywhere; }
 .evidence-image { margin-top: 8px; }
 .toast { width: max-content; position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; max-width: min(92vw, 520px); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: var(--r); font-size: 15px; }
+/* 휴대폰: 긴 글 칸은 순서·빼기 단추를 글 위로 올려 칸을 넓게 쓰고, 메뉴 여섯 개를 한 줄에 담는다 */
+@media (max-width: 640px) { .str:has(textarea) { flex-direction: column-reverse; align-items: stretch; } .str:has(textarea) .it-tools { justify-content: flex-end; } }
+@media (max-width: 420px) { .tabs { padding: 0 8px; gap: 0; } .tabs a { padding: 0 4px; font-size: 14px; } }

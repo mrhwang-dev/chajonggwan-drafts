@@ -866,7 +866,7 @@ async function viewRecords() {
       (!f.year || String(r.date).startsWith(f.year)) && (!f.kind || r.kind === f.kind) &&
       (!f.show || (f.show === 'hidden') === !!r.hidden) &&
       (!q || [r.title, r.org, ...(r.orgs || []), r.id, r.outlet].some(x => String(x || '').toLowerCase().includes(q))));
-    count.textContent = `${hits.length}건`;
+    count.textContent = hits.length ? `${hits.length}건` : '0건. 맞는 기록이 없습니다. 찾는 말이나 조건을 바꿔 보세요.';
     list.replaceChildren(...hits.slice(0, f.n).map(({ data: r }) => h('li', {}, h('a', { class: 'item', href: '#record/' + r.id },
       h('span', { class: 'm', text: `${dot(r.date)} · ${r.kind || ''} · ${r.org || ''}` }),
       h('span', { class: 't' }, r.title || '(제목 없음)', r.hidden ? h('span', { class: 'tag hid', text: '숨김' }) : null)))));
