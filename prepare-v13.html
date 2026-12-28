@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 13차 시안 · 준비해 주실 것</title>
+<link rel="icon" href="v13/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.5c2c753854.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo + p { margin-top: 16px; }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="review/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 3px 4px 0; }
+a[href="review/"]:focus-visible { outline-offset: 1px; }
+ol.todo b a { display: block; padding: 10px 0; margin: -10px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+
+<p class="back"><a href="./">← 13차 시안 안내 첫 쪽</a></p>
+<h1>준비해 주실 것</h1>
+<p class="lead">직접 고치실 수 있게 사이트를 여는 순서를 맨 앞에 두었습니다. 나머지는 여유가 생기실 때 하나씩 하시면 됩니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#open">직접 고치는 사이트 열기</a></li>
+<li><a href="#later">나중에 하기로 하신 일</a></li>
+<li><a href="#materials">보내 주실 것</a></li>
+<li><a href="#calendar">캘린더에서 찾은 일</a></li>
+<li><a href="#auto">그다음에 할 것</a></li>
+</ol></nav>
+
+<h2 id="open">직접 고치는 사이트 열기</h2>
+<p>1번과 2번은 지금 하셔도 되고, 3번부터는 개발이 끝난 뒤에 합니다. 5번까지는 지금 홈페이지가 그대로 열리니 마음 놓고 써 보셔도 됩니다.</p>
+<ol class="todo">
+<li><div><b>GitHub 계정 만들기</b><span><a href="https://github.com/signup">github.com</a>에서 무료로 가입하고 아이디를 황치웅에게 알려 주세요. 사이트의 글과 사진을 보관하는 곳입니다.</span></div></li>
+<li><div><b>Cloudflare 로그인</b><span>chajonggwan.me 주소는 가비아에서 사셨지만 연결은 이미 Cloudflare가 맡고 있습니다. 예전에 쓰시던 계정으로 <a href="https://dash.cloudflare.com">dash.cloudflare.com</a>에 들어가 chajonggwan.me가 보이는지 확인해 주세요. 보이지 않으면 황치웅에게 말씀해 주세요.</span></div></li>
+<li><div><b>사이트 넘겨받기</b><span>개발이 끝나면 황치웅 계정에 있는 사이트 저장소를 차종관 님 계정으로 이전합니다. GitHub에서 메일이 오면 하루 안에 수락을 눌러 주세요. 다른 사람에게 보이지 않는 비공개 저장소입니다.</span></div></li>
+<li><div><b>임시 주소에 먼저 열기</b><span>new.chajonggwan.me에 새 사이트와 관리자 화면을 켭니다. 차종관 님 메일로 온 번호를 넣으면 들어가실 수 있습니다.</span></div></li>
+<li><div><b>써 보기</b><span>소식을 새로 쓰고, 고치고, 지워 보세요. 저장하면 몇 분 안에 new.chajonggwan.me에 반영됩니다.</span></div></li>
+<li><div><b>주소 옮기기</b><span>괜찮다고 하시면 그때 www.chajonggwan.me를 지금의 우피(oopy)에서 새 사이트로 옮깁니다. 예전 쪽 주소로 들어와도 새 쪽으로 이어집니다.</span></div></li>
+<li><div><b>우피 해지</b><span>새 사이트가 잘 열리는지 며칠 보신 뒤 우피 요금제를 해지하세요. 먼저 해지하면 옮기는 동안 홈페이지가 닫힙니다. 가비아의 도메인은 해지하지 마세요. 2027년 8월 1일까지이고 그 전에 연장하시면 됩니다.</span></div></li>
+</ol>
+<p>비밀번호나 키는 카톡으로 보내지 마세요. 필요한 곳에 직접 넣으시도록 그때 화면을 보며 알려 드립니다.</p>
+
+<h2 id="later">나중에 하기로 하신 일</h2>
+<ol class="todo">
+<li><div><b>외주용역과 아르바이트 목록</b><span>드라이브를 살펴보신 뒤 정확한 목록을 주시면 더하고 빼겠습니다. 지금 실린 목록은 <a href="prepare-v12.html#work">12차 때 정리한 것</a>에 있습니다.</span></div></li>
+<li><div><b>봉사활동 목록</b><span>외주용역도 봉사활동도 아닌 문화생활 글은 이 목록에 맞춰 모두 내리겠습니다.</span></div></li>
+<li><div><b>촬영 결과물 고르기</b><span>관리자 화면의 ‘사진 포트폴리오 고르기’에서 직접 고르셔도 되고, 드라이브에 현장별 폴더로 정리해 링크를 주셔도 됩니다.</span></div></li>
+<li><div><b>공연 두 건</b><span>2024년 8월 18일 001 클럽과 9월 28일 클럽FF의 밴드나 공연 이름을 찾아보시기로 했습니다.</span></div></li>
+<li><div><b>소식 전체 점검</b><span>드라이브와 SNS 자료를 모두 옮겼다고 보실 때 한꺼번에 점검하기로 했습니다.</span></div></li>
+</ol>
+
+<h2 id="materials">보내 주실 것</h2>
+<p>여유 시간이 생기면 주신다고 하신 것입니다.</p>
+<ol class="todo">
+<li><div><b>사진 포트폴리오에 넣을 대표 사진</b><span>위의 ‘촬영 결과물 고르기’와 함께 하시면 됩니다.</span></div></li>
+<li><div><b>1365 봉사 실적 목록 전체</b><span>1365 누리집에서 날짜, 기관, 시간이 나온 목록을 받아 주세요.</span></div></li>
+<li><div><b>외주 결과물 사진</b><span>2023년 2월 9일 생협 대의원총회, 2026년 2월 20일 동덕여대 졸업 스냅, 6월 14일과 10월 24일 친구 결혼식, 10월 4일 노들섬 가족사진입니다. 5~10장씩 부탁드립니다.</span></div></li>
+<li><div><b>서울시장과 찍은 단체사진</b><span>2017년 5월 13일 사진입니다. 나란히 서서 찍은 것이 있으면 보내 주세요.</span></div></li>
+<li><div><b>MIRROR 지면 PDF</b><span>파일이 없으면 직접 쓰신 글의 제목만 알려 주셔도 됩니다.</span></div></li>
+<li><div><b>인스타그램과 페이스북 자료</b><span>한 달에 한 번 JSON 형식으로 내려받아 주세요. 관리자 첫 화면에 알림이 뜹니다.</span></div></li>
+</ol>
+
+<h2 id="calendar">캘린더에서 찾은 일</h2>
+<p>보내 주신 캘린더에는 있는데 다른 근거가 모자라 올리지 않은 일입니다. 외주와 봉사 목록을 정리하실 때 함께 봐 주세요. 기억나지 않는 것은 넘어가셔도 됩니다.</p>
+<ol class="todo">
+<li><div><b>2016.04.16</b><span>한 사람을 찍어 보정한 사진 72장. 부탁받은 촬영인가요?</span></div></li>
+<li><div><b>2020.08.21</b><span>‘기아대책 발표’. 무엇에 뽑히신 건가요?</span></div></li>
+<li><div><b>2020.12.04</b><span>제로웨이스트 가게 촬영. 어떤 촬영이었나요?</span></div></li>
+<li><div><b>2021.06.16</b><span>서울시NPO지원센터 블로그 대행 회의. 실제로 맡으셨나요?</span></div></li>
+<li><div><b>2022.02.20</b><span>스튜디오 프로필 촬영. 찍어 주신 건가요, 찍히신 건가요?</span></div></li>
+<li><div><b>2022.04.28</b><span>청대신문 사진 강의. 하셨다면 온라인이었나요?</span></div></li>
+<li><div><b>2022.10.14</b><span>서울전입청년 웰컴박스 서류검증단. 보수를 받으셨나요?</span></div></li>
+<li><div><b>2022.12.30</b><span>이태원 봉사. 추모제 취재와 따로 하셨나요?</span></div></li>
+<li><div><b>2024.04.26</b><span>저녁 연등 촬영. 누가 맡긴 일인가요?</span></div></li>
+<li><div><b>2024.04.29, 05.05</b><span>개인 사진 강의. 실제로 하셨나요?</span></div></li>
+<li><div><b>2024.09.01, 09.03</b><span>모임 회원 사진 교육. 어느 모임인가요?</span></div></li>
+<li><div><b>2025.07.13</b><span>개인 사진 강의. 같은 날 옥상 스냅과 이어진 일인가요?</span></div></li>
+<li><div><b>2026.04.24</b><span>저녁 베이스 연주 촬영. 의뢰받으신 건가요?</span></div></li>
+<li><div><b>2026.09.07</b><span>현장지식 좋은연구 공모 발표. 직접 발표하신 날인가요?</span></div></li>
+<li><div><b>2026.11.24, 12.03</b><span>대학원 연구계획 발표와 자료집 발제. 두 번 다 하셨나요?</span></div></li>
+<li><div><b>2026.12.23~25</b><span>승화원 봉사. 실제로 가신 날은 언제인가요?</span></div></li>
+</ol>
+
+<h2 id="auto">그다음에 할 것</h2>
+<ol class="todo">
+<li><div><b>자동으로 만들고 승인한 것만 올리기</b><span>사이트를 여신 뒤에 시작할 수 있습니다. 정해진 날마다 새 자료를 모아 초안으로 쌓고, 승인하신 것만 올립니다.</span></div></li>
+<li><div><b>개인 에이전트와 연동하기</b><span>어떤 도구로 만드실지 정해지면 거기에 맞춰 연결하겠습니다.</span></div></li>
+<li><div><b>드라이브 백업</b><span>사이트 자료를 드라이브에 백업하도록 구글 계정에서 허용을 누릅니다.</span></div></li>
+</ol>
+
+<p class="foot"><a href="./">← 13차 시안 안내 첫 쪽</a></p>
+</main>
+</body>
+</html>

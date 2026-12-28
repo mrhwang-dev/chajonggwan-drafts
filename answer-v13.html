@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 13차 시안 · 답해 주실 것</title>
+<link rel="icon" href="v13/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.5c2c753854.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo + p { margin-top: 16px; }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="review/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 3px 4px 0; }
+a[href="review/"]:focus-visible { outline-offset: 1px; }
+ol.todo b a { display: block; padding: 10px 0; margin: -10px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+
+<p class="back"><a href="./">← 13차 시안 안내 첫 쪽</a></p>
+<h1>답해 주실 것</h1>
+<p class="lead">답에 따라 글이나 사진이 바뀌는 것만 여쭙니다. 번호와 함께 한두 마디로 답해 주세요. 답하지 않으신 것은 지금 그대로 둡니다. 캘린더에서 찾은 일은 <a href="prepare-v13.html#calendar">준비해 주실 것</a>에 따로 모았습니다.</p>
+<ol class="qs">
+<li><div><p><b>유기견 보호소 봉사를 소식에 따로 올릴까요?</b></p><p>물어보신 ‘숨겨 둔 활동’ 가운데 하나입니다. 2024년 4월 6일 유튜버 빠니보틀과 봉사단체 연봉인상이 함께 연 유기견 보호소 봉사입니다. 이 봉사를 취재하신 기사는 이미 올라가 있습니다. 나머지 하나는 2026년 1월의 일인데, 공개된 쪽에 적기 조심스러워 황치웅이 따로 여쭙겠습니다.</p></div></li>
+<li><div><p><b>지우 님 사진을 그대로 써도 되나요?</b></p><p>글자가 나오지 않게 잘라 넣었습니다. 그런데 원본 구석에 다른 사람의 것으로 보이는 표시가 있어 다른 분이 찍은 사진이 바탕일 수 있습니다. 허락받은 사진이 아니면 빼는 편이 안전합니다.</p></div></li>
+<li><div><p><b>대학원 시민사회학과는 1기인가요, 2기인가요?</b></p><p>스토리에는 1기, 발제문에는 2기로 적혀 있습니다. 지금은 1기로 두었습니다.</p></div></li>
+<li><div><p><b>후원금 합계에 정당에 내신 37만 원을 넣어도 되나요?</b></p><p>지금은 합계 약 2,190만 원에 들어 있습니다. 후원금 사용처 글에는 정당이라는 말이 없습니다.</p></div></li>
+<li><div><p><b>포트폴리오 기사 가운데 뺄 것이 있나요?</b></p><p>기존 홈페이지에 없던 기사 8건이 있습니다. 뺄 번호만 알려 주세요.</p><ul class="dots"><li>① 자립준비청년 곁 지킬 ‘어른’을 지원해 주세요</li><li>② 빠띠 “방통위, 제재부가금 부당 처분... 법적 대응 착수”</li><li>③ 학생증 대신 쥔 ‘질문지’… 진로 찾아 향한 싱가포르</li><li>④ 150㎡에 갇힌 한국의 아이들...</li><li>⑤ 똑같이 세금 내는데 91배 벌어진 예산…</li><li>⑥ “답 정해둔 대화는 거부... 학생 목소리 직접 내겠다”</li><li>⑦ T1 ‘오너’ 문현준 쿠키인터뷰</li><li>⑧ KT ‘표식’ 홍창현 쿠키인터뷰</li></ul></div></li>
+<li><div><p><b>숨겨 둔 옛 영상 4건을 포트폴리오에 다시 넣을까요?</b></p><p>기존 홈페이지에 있던 오너, 불, 표식 선수 인터뷰와 김동연 출정식 영상입니다.</p></div></li>
+<li><div><p><b>이슈밋업 8강 표지가 ‘2부 대담’ 장면이 맞나요?</b></p><p>다르면 빠띠 게시글의 그림을 보내 주세요.</p></div></li>
+<li><div><p><b>네모난 안경 사진은 이것으로 괜찮나요?</b></p><p>2014년 11월에 올리신 페이스북 프로필 사진입니다. 2015년 1~3월 사진 가운데 본인이라고 확인되는 것은 찾지 못했습니다.</p></div></li>
+<li><div><p><b>아르바이트 두 곳은 언제 끝났나요?</b></p><p>디어는 2023년 2월 21일에 시작하신 것을 캘린더와 사진으로 확인했습니다. 마지막 날이 2월 28일인지 3월 1일인지 모릅니다. 프레비스냅은 글에 2024년 8월까지로 되어 있는데 캘린더의 마지막 촬영은 7월 13일입니다.</p></div></li>
+</ol>
+
+<p class="foot"><a href="./">← 13차 시안 안내 첫 쪽</a></p>
+</main>
+</body>
+</html>

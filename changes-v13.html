@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 13차 시안 · 이번에 바뀐 것</title>
+<link rel="icon" href="v13/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.5c2c753854.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo + p { margin-top: 16px; }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="review/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 3px 4px 0; }
+a[href="review/"]:focus-visible { outline-offset: 1px; }
+ol.todo b a { display: block; padding: 10px 0; margin: -10px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+
+<p class="back"><a href="./">← 13차 시안 안내 첫 쪽</a></p>
+<h1>이번에 바뀐 것</h1>
+<p class="lead">보내 주신 피드백과 개발자 친구분의 제안을 반영했습니다. 못 한 것은 <a href="#not">반영하지 못한 것</a>에 모았습니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#edit">직접 고치기</a></li>
+<li><a href="#motion">움직임</a></li>
+<li><a href="#story">스토리</a></li>
+<li><a href="#plan">비전과 계획</a></li>
+<li><a href="#port">포트폴리오와 후원</a></li>
+<li><a href="#newsfix">소식</a></li>
+<li><a href="#love">사랑과 평화</a></li>
+<li><a href="#not">반영하지 못한 것</a></li>
+</ol></nav>
+
+<h2 id="edit">직접 고치기</h2>
+<p>시안에서는 ‘새 소식 쓰기’나 ‘이 쪽 고치기’ 같은 단추가 늘 보입니다. 실제 사이트에서는 로그인한 분께만 보입니다.</p>
+<ul class="dots">
+<li><b>소식 쓰고 지우기</b><a href="v13/news/">소식 쪽</a> 위에 ‘새 소식 쓰기’를, 글마다 ‘삭제’를 넣었습니다. 지운 글은 ‘삭제한 글’에서 되살릴 수 있습니다.</li>
+<li><b>글과 사진 고치기</b>스토리, 포트폴리오, 비전과 계획, 사랑과 평화의 글과 사진을 그 자리에서 바꾸고 순서도 옮길 수 있습니다.</li>
+<li><b>촬영 결과물 고르기</b><a href="v13/admin/">관리자 화면</a>의 ‘사진’에서 포트폴리오에 띄울 현장과 순서를 고릅니다.</li>
+</ul>
+<p>지금은 고친 내용이 쓰시는 브라우저에만 저장됩니다. 다 고치신 뒤 관리자 화면의 ‘고친 내용 한 파일로 내려받기’를 눌러 그 파일을 황치웅에게 보내 주시면 사이트에 넣겠습니다. 바로 반영되게 하는 순서는 <a href="prepare-v13.html#open">준비해 주실 것</a>에 적었습니다.</p>
+
+<h2 id="motion">움직임</h2>
+<p>친구분이 적어 주신 일곱 가지를 모두 넣었습니다. 읽은 만큼 차는 노란 줄, 연도와 자기소개의 형광펜, 조금 느리게 움직이는 메인 사진, 차례로 나타나는 ‘현재 하고 있는 것’과 스토리 목차, 한 단어씩 나타나는 마지막 문구입니다. 휴대폰이나 컴퓨터에서 ‘동작 줄이기’를 켜 두신 분께는 움직임 없이 보입니다.</p>
+<p>친구분의 시안은 열리지 않아 적어 주신 설명만 보고 만들었습니다. 빼자고 하신 ‘숫자로 남은 기록’은 이 사이트에 원래 없던 부분입니다.</p>
+<p>사진은 장수와 가로세로 비율에 맞춰 줄을 나눠 놓습니다. 글 속 사진은 잘리지 않습니다.</p>
+
+<h2 id="story">스토리</h2>
+<ul class="dots">
+<li><b>분량</b>전체를 67%로 줄였습니다. 핵심 맥락만 남겼습니다.</li>
+<li><b>뺀 이야기</b>복수학위제 집회, 회사에서 받은 상, 부산대언론사 세미나, 대학원 면접과 학점, 30년 만에 나온 대학언론 현황 자료, 자리를 넘긴 이야기입니다. 대신 후임들이 일을 이어 가고 있고 최대한 돕겠다는 문장을 넣었습니다.</li>
+<li><b>틈새꽃</b>지금까지 만난 1호부터 5호까지 어떤 분들인지 한 문장으로 소개했습니다. 김은지 이사장 사진은 N호 틈새꽃 촬영 현장과 정책배틀 녹화 현장 사진으로 바꿨습니다. 네트워킹 파티 이야기도 이 장으로 옮겼습니다.</li>
+<li><b>판을 까는 사람으로</b>“누군가를 살리는 일이 곧 나 자신을 살리는 길”이라는 문장을 이 장으로 옮겼습니다.</li>
+<li><b>대학알리</b>두 번째 사진을 2019년 5월 대표 취임식 사진으로 바꿨습니다.</li>
+</ul>
+
+<h2 id="plan">비전과 계획</h2>
+<p>주제 17개에 어울리는 사진을 한두 장씩 넣었습니다.</p>
+
+<h2 id="port">포트폴리오와 후원</h2>
+<ul class="dots">
+<li><b>정책배틀: 청청</b>모두 여섯 차례(정규 다섯 번, 특별편 한 번) 제작한 것으로 적고 주제도 하나씩 적었습니다.</li>
+<li><b>기부와 후원</b>포트폴리오에서 뺐습니다. 후원 쪽의 ‘후원금 사용처’에 2026년 12월까지 현물을 합쳐 약 2,190만 원을 후원했다고 적고, 어느 분야에 전했는지 짧게 덧붙였습니다.</li>
+<li><b>빚 이야기</b>함께하기에서 지금까지 대출받은 돈이 5,000만 원이라는 문장을 뺐습니다.</li>
+<li><b>사진</b>기존 홈페이지의 일곱 분류와 순서 그대로 놓았습니다. 132장의 순서를 하나씩 맞춰 봤습니다.</li>
+<li><b>기사</b>올림픽공원 기사를 뺐습니다. 소식에는 남아 있습니다.</li>
+<li><b>자원봉사</b>2025년 5월 안동 산불 피해 지역 배식 봉사 하나만 남겼습니다. 소식 글은 그대로입니다.</li>
+<li><b>대학알리</b>2019년 사무국 출범과 새 로고·홈페이지 제작, 그 뒤의 상근 활동가 채용, 후원금 공시, 자문변호사 위촉을 더했습니다.</li>
+</ul>
+
+<h2 id="newsfix">소식</h2>
+<ul class="dots">
+<li><b>뺀 글</b>후원했다는 글 11건과 놀러 가서 찍은 사진, 참석만 한 행사 등 모두 23건을 내렸습니다.</li>
+<li><b>더한 글</b>캘린더와 드라이브를 맞춰 보고 18건을 올렸습니다. 아래에 모두 적었습니다.</li>
+<li><b>바로잡은 것</b><a href="v13/news/2015-08-16-921f2f/">공룡·곤충 체험전</a>은 2015년으로 옮겼습니다. <a href="v13/news/2024-05-14-b7d3f2/">락앤락 행사장 일</a>은 NC백화점 아르바이트로 고쳤습니다. <a href="v13/news/2022-03-fbf658/">단편영화</a>는 ‘시나리오 초고 집필’로만 올렸습니다.</li>
+<li><b>서울시장 인터뷰</b>집무실 사진 여섯 장을 찾아 <a href="v13/news/2017-05-13-6e9bae/">인터뷰 글</a>에 넣었습니다. 시장과 청년기자들이 둘러앉은 사진이 표지입니다.</li>
+<li><b>늘린 글</b>강의안이나 보고서 같은 재료가 많은 글 24건을 늘렸습니다. 재료가 없는 글은 그대로 두었습니다.</li>
+<li><b>그대로 둔 것</b>두라고 하신 기사 세 건은 남겼습니다. 전자제품 조립 공장 아르바이트는 2014년 12월로 확정했습니다.</li>
+<li><b>올리지 않은 것</b>쿠팡 상하차와 2024년 12월 참여연대 사진 강의입니다. 대학알리에 내신 15만 원도 글로 올리지 않고 후원 합계에만 넣었습니다.</li>
+<li><b>공익저널</b>소식을 단체별로 볼 때 틈새꽃에 함께 나오도록 합쳤습니다.</li>
+</ul>
+<details><summary>더한 글 18건</summary>
+<ul class="dots">
+<li>2026.11.05 <a href="v13/news/2026-11-05-7f9edc/">대학원 발제 - 〈공론장의 역사적 형성과정: 왜 우리는 불통사회인가?〉를 읽고</a></li>
+<li>2026.10.13 <a href="v13/news/2026-10-13-11d3ea/">대학원 발제 - 〈젠더불평등의 복합적 변화와 여성의 선택, 그 인구학적 함의〉를 읽고</a></li>
+<li>2026.03.25 <a href="v13/news/2026-03-25-cb4e2f/">시민사회학과 2026년 1학기 개강총회 사진 촬영</a></li>
+<li>2024.06.27 <a href="v13/news/2024-06-27-6e2827/">비대면 사진 교육봉사</a></li>
+<li>2024.05.31 <a href="v13/news/2024-05-31-57dd3f/">서울퀴어퍼레이드 행진 차량 설치 현장 촬영</a></li>
+<li>2023.02.28 <a href="v13/news/2023-02-28-546b88/">디어코퍼레이션 경영지원 아르바이트</a></li>
+<li>2022.10.19 <a href="v13/news/2022-10-19-79a23f/">대학알리 자문변호사 위촉</a></li>
+<li>2022.03 <a href="v13/news/2022-03-fbf658/">단편영화 시나리오 초고 집필</a></li>
+<li>2021.12.04 <a href="v13/news/2021-12-9f2187/">제1회 동북1권 청년포럼 스케치 기사 집필</a></li>
+<li>2020.07.02 <a href="v13/news/2020-07-02-34f7eb/">대학알리 후원금 사용내역 첫 공시</a></li>
+<li>2020.06.29 <a href="v13/news/2020-06-29-6f891f/">대학알리 매체소개서와 소개 페이지 제작</a></li>
+<li>2020.01.02 <a href="v13/news/2020-01-02-71d448/">대학알리 상근 활동가 4명 채용</a></li>
+<li>2019.10.21 <a href="v13/news/2019-10-21-f0b4aa/">대학알리 안내 책자와 스티커, 후드티 제작</a></li>
+<li>2019.08.14 <a href="v13/news/2019-08-14-86111f/">대학알리 새 홈페이지 공개</a></li>
+<li>2019.07.29 <a href="v13/news/2019-07-29-ff55c0/">대학알리 새 로고 공개</a></li>
+<li>2019.07.02 <a href="v13/news/2019-07-02-72c3df/">대학알리 사무국 출범</a></li>
+<li>2019.05.10 <a href="v13/news/2019-05-10-a77863/">대학알리, NPO교육센터 모금 컨설팅 참여</a></li>
+<li>2016.04.08 <a href="v13/news/2016-04-08-58376b/">웅비홀 기숙사식당 봉사자 오리엔테이션 진행</a></li>
+</ul></details>
+<details><summary>내린 글 23건</summary>
+<p>잘못 내린 글이 있으면 제목을 알려 주세요. 바로 되살릴 수 있습니다.</p>
+<ul class="dots">
+<li>2026.11.24 새 장난감 1900개 사단법인 트루에 기부</li>
+<li>2026.11.04 대학언론 허브 개발비 등 141만 원을 대언넷에 후원</li>
+<li>2026.04.23 대언넷 운영에 쓴 사비 233만 원을 후원금으로 전환</li>
+<li>2026.01.21 본가의 옷 50여 점을 굿윌스토어에 기부</li>
+<li>2025.12.21 가수 박소은 연말 단독 공연 〈일기: 나는 변하지 않아〉 촬영</li>
+<li>2025.12.13 무연고 사망자 추모제 참석과 현장 기록</li>
+<li>2025.11.08 성미산마을축제 함께주택협동조합 부스에 현물 기부</li>
+<li>2025.09.05 노들섬 윤마치·유다빈밴드 공연 사진 촬영</li>
+<li>2025.08.30 가수 박소은 단독 공연 〈마지막 문장: 사실 나는 하나도 자라지 못했어〉 촬영</li>
+<li>2025.03.28 영남 산불 피해 지원 기부</li>
+<li>2025.02.02 제주 필름 사진</li>
+<li>2024.12.27 대학알리 2024년 송년회와 후원의 밤에서 후원</li>
+<li>2023.12.20 사랑의열매에 기부하고 SBS 〈모닝와이드〉 ‘따뜻한 나눔의 온도’에 등장</li>
+<li>2022.10.10 제1회 극한 인테리어 대회 후원</li>
+<li>2022.08.29 청년 주거 문제를 돕는 민달팽이유니온에 100만 원 후원</li>
+<li>2022.08.14 수해 이웃을 위해 사랑의열매에 100만 원 기부</li>
+<li>2022.06.05 동국대학교 극예술연구회 연극 〈죽은 시인의 사회〉 배우 사진 촬영</li>
+<li>2018.02.13 필름 다섯 롤로 엮은 ‘겨울 제주도’ 사진 앨범</li>
+<li>2016.11.25 스타트업캠퍼스 ‘사심있는방’ 에드워드 권 셰프 강연</li>
+<li>2016.09.09 두 번째 필름 한 롤에 담은 단국대의 초가을</li>
+<li>2016.07.23 첫 필름 한 롤에 담은 서울숲과 한강</li>
+<li>2016.06.11 제17회 퀴어문화축제 참여</li>
+<li>2016.04.19 사진 연작 〈봄, 단국대〉</li>
+</ul></details>
+
+<h2 id="love">사랑과 평화</h2>
+<p>빼라고 하신 이야기와 2014년까지의 이야기를 모두 내렸습니다. 큰 의미 없는 이야기는 빼 달라고 하셔서 하루짜리 일화 11개도 더 내렸습니다. 지금은 56개가 남아 있습니다. 배틀필드와 요리 이야기는 불러 주신 대로 다시 썼습니다. 지우 님, 네모난 안경, 백현진 공연, 안반데기 사진도 바꿨습니다.</p>
+<details><summary>더 내린 일화 11개</summary>
+<p>헬스장 1회 체험, 혼자 간 코인노래방, 카페바에서 신청한 〈모과〉, 비행기에서 본 불꽃놀이, 지각한 날 본 벚꽃, 비 맞는 우디와 버즈, 합정에서 관상이 좋다고 한 분, 지인이 그려 준 얼굴, 고양이 만두 생일파티, 영종도 강아지 모카, 태안에서 만난 고양이입니다. 되살릴 것이 있으면 알려 주세요.</p></details>
+
+<h2 id="not">반영하지 못한 것</h2>
+<ul class="dots">
+<li><b>서울시장과 나란히 선 단체사진</b>2017년 폴더와 협동조합지원센터 기자단 폴더까지 봤지만 찾지 못했습니다. 갖고 계시면 보내 주세요.</li>
+<li><b>외주 결과물 사진</b>졸업 스냅, 친구 결혼식, 가족사진처럼 드라이브에 결과물이 없는 것은 채우지 못했습니다. <a href="prepare-v13.html#materials">보내 주실 것</a>에 적었습니다.</li>
+<li><b>이슈밋업 8강 표지</b>빠띠 게시글의 그림을 확인하지 못해 ‘2부 대담’ 장면을 짐작으로 넣었습니다. 나머지 일곱 강의는 빠띠 게시글의 그림이 맞습니다.</li>
+<li><b>십시일밥 봉사 83회</b>회차마다 쓸 만한 내용과 사진이 없어 <a href="v13/news/2016-07-30-b3b577/">글 하나</a>로 두었습니다.</li>
+<li><b>외주가 아닌 글 정리</b>확실한 것만 내렸습니다. 외주용역과 봉사활동 목록을 주시면 거기에 맞춰 나머지를 정리하겠습니다.</li>
+</ul>
+
+<p class="foot"><a href="./">← 13차 시안 안내 첫 쪽</a></p>
+</main>
+</body>
+</html>
