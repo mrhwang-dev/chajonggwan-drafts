@@ -16,7 +16,8 @@
   --night-2: #a9a8a3;
   --lamp: #ffd84a;
   --lamp-soft: #fff0b3;
-  --pen: #ffe48a;
+  --pen: var(--lamp);
+  --ease: cubic-bezier(.22, .7, .2, 1);
   --r: 4px;
   --w: 1120px;
   --read: 680px;
@@ -33,7 +34,7 @@
     --ink-3: #9c9a95;
     --night: #111214;
     --lamp-soft: #4a4020;
-    --pen: #6a5717;
+    --pen: #8a7326;
   }
 }
 
@@ -162,7 +163,7 @@ nav.mn a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
 .tx p:last-of-type { margin-bottom: 0; }
 .ph-in { margin-top: 28px; }
 .ph-in img { width: 100%; height: auto; max-height: 560px; object-fit: contain; object-position: left; }
-.last { font-size: clamp(25px, 3.4vw, 36px); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; margin: 0; padding-top: 40px; border-top: 1px solid var(--line); }
+.last { font-size: clamp(24px, 3.4vw, 38px); font-weight: 600; line-height: 1.5; letter-spacing: -0.01em; margin: 0; padding-block: clamp(56px, 9vw, 104px) clamp(20px, 3vw, 32px); border-top: 1px solid var(--line); }
 
 .mail { font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; margin: 8px 0 20px; overflow-wrap: anywhere; }
 .mail a { text-decoration-color: var(--line-2); display: inline-flex; align-items: center; min-height: 44px; }
@@ -911,26 +912,35 @@ html:not(.js) .topics { display: none; }
 .given p:last-child { margin-bottom: 0; }
 
 /* ---------- 13차 시안: 움직임 ----------
+   값(색, 빠르기, 간격, 움직이는 폭)은 개발자 친구의 v13 시안 파일과 같다.
    글이 안 보이는 상태는 site.js가 붙이는 .wait에만 있고, 화면으로 볼 때와 움직임을 줄이지 않았을 때만 따른다 */
-.rd { position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--lamp); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
-.yr span { background: linear-gradient(transparent 55%, var(--pen) 55%) 0 0 / 0 100% no-repeat; padding: 0 .12em; margin: 0 -.12em; transition: background-size .5s ease-out; }
-.ch.here .yr span { background-size: 100% 100%; }
-@media print { .ch .yr span { background: none; } }
+.rd { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--lamp); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+/* 연도: 장에 닿으면 형광펜이 그어진다. 지금 읽는 장만 진하고, 지나온 장에는 옅은 줄이 남는다 */
+.yr span { display: inline-block; background: linear-gradient(transparent 66%, var(--pen) 66%) 0 0 / 0 100% no-repeat; padding: 0 3px; margin: 0 -3px; transition: background-size .8s var(--ease), color .3s; }
+@media screen {
+  .tl.live .yr span { color: var(--ink-3); }
+  .tl.live .past .yr span { background-size: 100% 100%; background-image: linear-gradient(transparent 66%, var(--lamp-soft) 66%); }
+  .tl.live .here .yr span { color: var(--ink); background-size: 100% 100%; }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
   .mis.wait b { background-size: 0 100%; }
-  .mis.go b { transition: background-size .8s ease-out calc(var(--i, 0) * .65s); }
-  .nowl.wait .nowg { opacity: 0; transform: translateY(16px); }
-  .nowl.go .nowg { transition: opacity .6s ease-out, transform .6s ease-out; transition-delay: calc(var(--i, 0) * .14s); }
+  .mis.go b { transition: background-size .9s var(--ease) calc(var(--i, 0) * .55s + .2s); }
+  .nowl.wait .nowg { opacity: 0; transform: translateY(14px); }
+  .nowl.go .nowg { transition: opacity .6s, transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
   .cmap:is(.wait, .go) .cm-s { border-top-color: transparent; }
   .cmap:is(.wait, .go) .cm-s::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ink); transform-origin: 0 50%; }
   .cmap.wait .cm-s::before { transform: scaleX(0); }
-  .cmap.go .cm-s::before { transition: transform .55s ease-out calc(var(--i, 0) * .1s); }
+  .cmap.go .cm-s::before { transition: transform .7s var(--ease) calc(var(--i, 0) * 90ms); }
   .wd { display: inline-block; }
-  .last.wait .wd { opacity: 0; transform: translateY(.3em); }
-  .last.go .wd { transition: opacity .8s ease-out, transform .8s ease-out; transition-delay: calc(var(--i, 0) * .22s); }
-  /* 첫 화면 사진은 1,000px 내려가는 동안 120px 덜 따라간다. 위쪽 틈은 늘 이미 지나간 자리라 보이지 않는다 */
+  .last.wait .wd { opacity: 0; }
+  .last.go .wd { transition: opacity 1.4s ease; transition-delay: calc(var(--i, 0) * .28s); }
+  /* 스토리 사진: 덮개(--r)가 위에서 아래로 걷히고, 화면 가운데로 올수록 흑백에서 제 색(--s)이 된다. .dev는 site.js가 아직 안 본 사진에만 붙이고 다 되면 뗀다 */
+  .dev { position: relative; overflow: hidden; background: var(--surface); }
+  .dev img { filter: saturate(var(--s, .1)) contrast(calc(.86 + .14 * var(--s, .1))); transform: scale(calc(1.08 - .08 * var(--r, 0))); }
+  .dev::after { content: ""; position: absolute; inset: -1px; background: var(--surface); transform: scaleY(calc(1 - var(--r, 0))); transform-origin: 50% 0; pointer-events: none; }
+  /* 첫 화면 사진은 1,000px 내려가는 동안 140px 덜 따라간다. 위쪽 틈은 늘 이미 지나간 자리라 보이지 않는다 */
   @supports (animation-timeline: scroll()) {
     .hero-img { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 1000px; }
-    @keyframes drift { to { transform: translate3d(0, 120px, 0); } }
+    @keyframes drift { to { transform: translate3d(0, 140px, 0); } }
   }
 }
