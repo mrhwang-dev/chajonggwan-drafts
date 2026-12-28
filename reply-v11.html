@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 11차 시안 · 물어보신 것의 답</title>
+<link rel="icon" href="favicon-old/v11.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.f8db9cdf16.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo + p { margin-top: 16px; }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="review/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 3px 4px 0; }
+a[href="review/"]:focus-visible { outline-offset: 1px; }
+ol.todo b a { display: block; padding: 10px 0; margin: -10px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+
+<p class="back"><a href="./">← 11차 시안 안내 첫 쪽</a></p>
+<h1>물어보신 것의 답</h1>
+<p class="lead">홈페이지 내용을 자동으로 모으는 방법, 개인 에이전트 연동, 드라이브 정리를 물어보셔서 하나씩 답을 적었습니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#auto">자동으로 만들고 승인한 것만 올리기</a></li>
+<li><a href="#agent">개인 에이전트와 연동하기</a></li>
+<li><a href="#drive">드라이브를 먼저 정리할까요</a></li>
+<li><a href="#thumb">기사 썸네일</a></li>
+</ol></nav>
+
+<h2 id="auto">자동으로 만들고 승인한 것만 올리기</h2>
+<p>됩니다. 자료를 모으고 초안을 쓰는 일은 AI가 하고, 올릴지 말지는 차종관 님이 정하시는 방식을 권합니다.</p>
+<h3>지금 되는 것</h3>
+<ul class="dots">
+<li><b>누리집과 뉴스 검색</b>대언넷, 틈새꽃, 대학알리 같은 단체 누리집과 뉴스 검색에서 새 글을 찾아 소식에 아직 없는 것만 골라 줍니다.</li>
+<li><b>초안 쓰기</b>관리자 페이지에 기사 주소나 글을 넣으면 AI가 제목, 날짜, 본문 칸을 채웁니다. 저장은 직접 확인한 뒤에 합니다.</li>
+<li><b>드라이브 사진</b>폴더 주소를 넣으면 고른 사진만 홈페이지에 맞는 크기로 줄여 가져옵니다.</li>
+<li><b>승인</b>편집자가 고친 내용은 ‘편집 제안’에 쌓이고, 관리자가 승인해야 사이트에 실립니다.</li>
+</ul>
+<h3>더 만들어야 하는 것</h3>
+<p>정해진 날마다 새 자료를 모아 초안으로 쌓아 두는 기능은 아직 없습니다. ‘준비해 주실 것’에 적은 GitHub와 Cloudflare 계정을 만드신 뒤에 더할 수 있습니다. 연결하는 방법은 자료가 있는 곳마다 다릅니다.</p>
+<ul class="dots">
+<li><b>구글 드라이브</b>전체를 열지 말고 ‘홈페이지에 올릴 것’ 폴더 하나만 연결합니다. 드라이브에 민감한 자료가 많기 때문입니다.</li>
+<li><b>구글 캘린더</b>개인 일정과 섞이지 않게 공개해도 되는 활동만 적는 캘린더를 따로 만들어 연결합니다.</li>
+<li><b>노션</b>연결을 허락한 페이지만 읽게 할 수 있습니다.</li>
+<li><b>인스타그램과 페이스북</b>이번에는 내려받아 주신 백업 파일을 읽었습니다. 앞으로도 가끔 백업을 받아 주시는 방법이 가장 간단합니다. 자동으로 연결하려면 인스타그램을 프로페셔널 계정으로 바꾸고 Meta에 앱을 등록해야 합니다.</li>
+</ul>
+<p>자료만 보고는 알 수 없는 것이 있습니다. 어떤 일을 맡으셨는지, 의뢰받은 일인지, 사진에 나온 분이 공개에 동의했는지는 승인할 때 직접 봐 주셔야 합니다.</p>
+
+<h2 id="agent">개인 에이전트와 연동하기</h2>
+<p>됩니다. 홈페이지의 글은 GitHub의 파일 보관소(저장소)에 파일로 들어 있습니다. 에이전트가 정해진 형식으로 새 소식 파일을 만들어 보내면 홈페이지에 반영할 수 있습니다.</p>
+<ul class="dots">
+<li>에이전트는 초안만 보내고, 승인은 차종관 님이 하시는 것이 좋습니다.</li>
+<li>에이전트에는 이 저장소만 열 수 있는 접속 키를 따로 만들어 줍니다. 계정 비밀번호는 주지 않습니다.</li>
+<li>파일 형식과 검사 방법을 적은 설명서가 저장소에 있습니다. 에이전트를 만드실 때 그 설명서를 읽게 하면 됩니다.</li>
+<li>어떤 도구로 만드실지 정해지면 알려 주세요. 거기에 맞춰 연결하겠습니다.</li>
+</ul>
+
+<h2 id="drive">드라이브를 먼저 정리할까요</h2>
+<p>홈페이지를 먼저 하시는 것을 권합니다. 이번에 드라이브와 SNS 백업을 날짜와 폴더별로 훑어 두어서, 정리가 안 된 채로도 홈페이지 작업을 이어 갈 수 있습니다.</p>
+<p>드라이브 전체를 AI에게 맡겨 옮기는 일은 권하지 않습니다. 신분증이나 계약서처럼 민감한 자료가 섞여 있고, 잘못 옮기면 되돌리기 어렵습니다. 대신 앞으로 생기는 자료부터 이렇게 해 주시면 찾기 쉽습니다.</p>
+<ul class="dots">
+<li>폴더 이름을 ‘날짜, 행사 이름, 맡은 일’ 순서로 짓습니다. 예: ‘20261220 네트워킹 파티 촬영’.</li>
+<li>홈페이지에 올릴 사진은 ‘홈페이지에 올릴 것’ 폴더에 따로 모읍니다.</li>
+<li>의뢰받은 촬영은 의뢰한 곳이 어디인지, 공개해도 되는지를 폴더 안에 메모로 한 줄 남깁니다.</li>
+</ul>
+
+<h2 id="thumb">기사 썸네일</h2>
+<p>말씀하신 대로 기사에 들어가 썸네일을 가져왔습니다. 다만 뉴스토마토와 쿠키뉴스, 대언넷 누리집은 자동 접속을 막아 두어 가져오지 않았습니다. 이런 글에는 드라이브에서 찾은 원본 사진이나 같은 기사를 실은 다른 매체의 그림을 넣었습니다. 그래도 그림을 구하지 못한 글은 비워 두었습니다. 기사 화면에서 그림을 저장해 보내 주시면 바로 넣겠습니다.</p>
+
+<p class="foot"><a href="./">← 11차 시안 안내 첫 쪽</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 11차 시안 · 이번에 바뀐 것</title>
+<link rel="icon" href="favicon-old/v11.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.f8db9cdf16.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo + p { margin-top: 16px; }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+p.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+summary { box-sizing: border-box; min-height: 44px; padding: 9px 0; cursor: pointer; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="review/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 3px 4px 0; }
+a[href="review/"]:focus-visible { outline-offset: 1px; }
+ol.todo b a { display: block; padding: 10px 0; margin: -10px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+
+<p class="back"><a href="./">← 11차 시안 안내 첫 쪽</a></p>
+<h1>이번에 바뀐 것</h1>
+<p class="lead">보내 주신 피드백대로 고쳤습니다. 드라이브와 인스타그램, 페이스북 백업을 날짜별로 다시 훑어 빠진 소식을 채웠습니다. 못 한 것은 <a href="#not">반영하지 못한 것</a>에 모았습니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#look">메뉴와 화면</a></li>
+<li><a href="#story">스토리</a></li>
+<li><a href="#port">포트폴리오</a></li>
+<li><a href="#career">비전과 계획</a></li>
+<li><a href="#newsfix">소식</a></li>
+<li><a href="#love">사랑과 평화</a></li>
+<li><a href="#news">더한 소식</a></li>
+<li><a href="#not">반영하지 못한 것</a></li>
+</ol></nav>
+
+<h2 id="look">메뉴와 화면</h2>
+<ul class="dots">
+<li><b>메뉴</b>화면 위에 늘 떠 있던 메뉴를 줄 3개가 그려진 단추 안에 넣었습니다. 휴대폰과 컴퓨터 모두 같습니다.</li>
+<li><b>함께하기</b>연락하기, 외주의뢰, 후원하기를 하나로 합쳤습니다. 화면 아래에 늘 떠 있는 ‘함께하기’를 누르면 협업·취재 문의, 강의·촬영 의뢰, 후원·엽서를 고르는 창이 열립니다. 스토리 아래에 있던 연락하기는 없앴습니다.</li>
+<li><b>목차와 관련 소식</b>비전과 계획에 있던 번호 목차와 관련 소식을 스토리와 포트폴리오에도 넣었습니다.</li>
+<li><b>바닥글</b>생년월일과 대학원 문구를 뺐습니다.</li>
+<li><b>캡션</b>사진 아래 설명을 모두 뺐습니다.</li>
+</ul>
+
+<h2 id="story">스토리</h2>
+<ul class="dots">
+<li>장마다 겪은 문제와 도전, 바뀐 점만 남겼습니다. 자잘한 내용은 포트폴리오와 소식으로 옮겼습니다.</li>
+<li>사진을 늘렸습니다.</li>
+<li>공익활동을 시작한 까닭과 반지하 이야기는 인터뷰 기사와 국악방송 원고, ‘N호 틈새꽃’ 자료를 보고 썼습니다. 그대로 실어도 되는지 <a href="answer-v11.html#first">답해 주실 것</a>에서 여쭙니다.</li>
+</ul>
+
+<h2 id="port">포트폴리오</h2>
+<ul class="dots">
+<li><b>공익활동</b>대언넷 직함을 집행위원장으로 통일했습니다. 틈새꽃 설명의 공익활동가는 ‘사각지대 공익활동가’로, 공익저널은 ‘산하 프로젝트’로 고쳤습니다. 대학언론인 어워드에는 서로를 응원하고 격려한다는 뜻을 더했습니다. 빼라고 하신 문장은 모두 뺐습니다.</li>
+<li><b>십시일밥</b>기부금 500여만 원은 후임 운영진이 전달한 것으로 고치고 식권 받을 학생을 찾은 일은 뺐습니다.</li>
+<li><b>자원봉사</b>1365 확인서에 적힌 봉사를 분류별로 묶었습니다.</li>
+<li><b>기사</b>머리글을 주신 문장으로 바꾸고 분류마다 있던 설명 문장을 뺐습니다.</li>
+<li><b>사진</b>전에 골라 두신 사진만 남겼습니다. 새로 골라 주시면 더하겠습니다.</li>
+</ul>
+
+<h2 id="career">비전과 계획</h2>
+<ul class="dots">
+<li>커리어 플랜의 이름을 비전과 계획으로 바꿨습니다.</li>
+<li>와이라노 구상은 소식에서 빼고 이곳에 넣었습니다.</li>
+</ul>
+
+<h2 id="newsfix">소식</h2>
+<ul class="dots">
+<li><b>그때 남긴 말</b>따로 있던 칸을 없애고 본문에 녹였습니다.</li>
+<li><b>뺀 소식</b>소감이 없는 입사와 퇴사, 활동의 시작과 끝, 모집 공고, 구상만 있는 일, 평범한 모임과 합주를 뺐습니다. 오래 이어진 일은 마친 날짜의 글 하나로 합쳤습니다.</li>
+<li><b>외주용역</b>드라이브와 SNS에서 빠진 일을 찾아 넣었습니다. 단체 이름은 ‘개인 외주용역’으로 바꾸고, 외주용역 아래에 아르바이트 분류를 만들었습니다. 아이진로(잡플랫)는 단체에서 뺐습니다.</li>
+<li><b>언론보도</b>옛 홈페이지 목록과 하나씩 대조해 빠진 기사를 넣고 원문 링크를 달았습니다. 〈오늘의 교육〉, 스토리오브서울, MAS 후기 기사는 제목과 링크를, 청대신문 기사는 제목을 바로잡았습니다. 서강학보 기사는 원문이 열리지 않아, 확인한 내용으로 제목을 풀어 썼습니다.</li>
+<li><b>제목만 다른 기사</b>신촌 대학생 총궐기 기사는 <a href="v12/news/2026-12-24-d0d0fd/">글 하나</a>로 합치고 ‘정치’ 분류로 옮겼습니다.</li>
+<li><b>Humans of Seoul과 〈참여사회〉</b>인스타그램 스토리에 공유하신 게시글을 기준으로 빠진 글을 채우고, 날짜는 인스타그램과 페이스북에 올라온 날로 고쳤습니다.</li>
+<li><b>대학알리 기자상</b><a href="v12/news/2022-02-9ce376/">제1회</a>와 <a href="v12/news/2023-02-04-28da39/">제2회</a> 수상자와 수상작을 적었습니다.</li>
+<li><b>길게 쓴 글</b><a href="v12/news/2026-09-02-3b9231/">다음세대재단 25주년 헌정사</a>는 전문을 실었습니다.</li>
+<li><b>답해 주신 활동</b>2016년 스타트업캠퍼스 행사들, <a href="v12/news/2022-07-13-24f4a6/">산업은행 앞 촛불집회</a>, <a href="v12/news/2022-07-16-9fd9cb/">서울퀴어문화축제</a>, <a href="v12/news/2022-08-23-41d35d/">국회 운영위원회</a>, <a href="v12/news/2025-12-13-ab408d/">무연고 사망자 추모제</a>, <a href="v12/news/2026-12-22-296f5c/">총동문회 송년의 밤</a>, 2026년 공연 촬영을 올렸습니다.</li>
+<li><b>단국대학교 합격</b><a href="v12/news/2014-12-05-cc99fe/">합격 소식</a>도 올렸습니다.</li>
+</ul>
+
+<h2 id="love">사랑과 평화</h2>
+<p>SNS에 적으신 일화를 더해 쪽지가 102개가 됐습니다. 음악/영화, 사진/기록, 여행/일상, 사람/생각으로 나눠 볼 수 있습니다. 쪽지마다 사진을 넣었습니다.</p>
+
+<h2 id="news">더한 소식</h2>
+<p>새로 보이는 소식은 223건입니다. 연도를 누르면 펼쳐집니다.</p>
+<details><summary>2026년 49건</summary>
+<ul class="news">
+<li><time>2026.12.26</time> <a href="v12/news/2026-12-26-bc7fbd/">밴드 블랙홀스 클럽 공연 촬영</a></li>
+<li><time>2026.12.25</time> <a href="v12/news/2026-12-25-c4b368/">중구의회·동국대 일반대학원 관·학 협력 맞손… “연구가 구민 삶 바꾸는 정책으로”</a></li>
+<li><time>2026.12.24</time> <a href="v12/news/2026-12-24-511862/">중구의회, 연말 현장·유관기관 잇달아 방문…민생·치안 현안 직접 챙겼다</a></li>
+<li><time>2026.12.24</time> <a href="v12/news/2026-12-24-2f677e/">강현미 중구의회 복지건설위원장, 첫 반년 조례 5건 통과…‘협치·투명·안전’ 의정 성과</a></li>
+<li><time>2026.12.22</time> <a href="v12/news/2026-12-22-c24cd3/">[이슈밋업 연속특강 시즌 2_8강] "AI 전환은 필연적인가"... 성차별 구조에 질문 던지는 페미니스트</a></li>
+<li><time>2026.12.22</time> <a href="v12/news/2026-12-22-296f5c/">한양대학교 행정·공공정책대학원 총동문회 송년의 밤</a></li>
+<li><time>2026.12.22</time> <a href="v12/news/2026-12-22-021744/">서울 중구의회, 구청 조직개편안 부결…“2년 만에 1국 신설 무리”</a></li>
+<li><time>2026.12.21</time> <a href="v12/news/2026-12-21-fd3219/">[인터뷰] 양은미 중구의회 부의장 “말보다 결과”…구민 곁에서 현장 민원 해결 집중</a></li>
+<li><time>2026.12.21</time> <a href="v12/news/2026-12-21-528bad/">박창배 중구의원 대표발의 ‘서울특별시 중구 전·월세 중개보수 및 이사비 지원에 관한 조례안’ 본회의 통과</a></li>
+<li><time>2026.12.21</time> <a href="v12/news/2026-12-21-2801b7/">문영희 중구의회 위원장, 구청장에 “의회 책임 전가 중단해야”</a></li>
+<li><time>2026.12.18</time> <a href="v12/news/2026-12-18-f17506/">강현미 중구의원, 국 신설 논란 정면 반박... “5년간 77억원 투입 신중해야”</a></li>
+<li><time>2026.12.10</time> <span>시민사회학과 학회장 선거 출마</span></li>
+<li><time>2026.12.03</time> <a href="v12/news/2026-12-03-3b5e62/">손주하 서울시 중구의원, 행정사무감사서 구정 전반 점검… 생활밀착형 정책대안 제시</a></li>
+<li><time>2026.12.01</time> <a href="v12/news/2026-12-01-feffc2/">(구정질문)강현미 의원, 한양도성 등재 영향평가에 중구 정비사업 지연 우려</a></li>
+<li><time>2026.12.01</time> <a href="v12/news/2026-12-01-187d4d/">서울 중구의회 양은미 부의장, “민선 9기, ‘일 많이 한 4년’ 아닌 ‘구민 삶 바꾼 4년’ 돼야”</a></li>
+<li><time>2026.12.01</time> <a href="v12/news/2026-12-01-15345c/">(구정질문)최윤성의원.중구 평생학습도시 지정 추진 계획 질의</a></li>
+<li><time>2026.11.30</time> <a href="v12/news/2026-11-30-3d302e/">중구의회, 구정 전반 첫 행정사무감사... “예산부터 주민 안전까지”</a></li>
+<li><time>2026.11.30</time> <a href="v12/news/2026-11-30-386b17/">문영희 중구의원 “행정사무감사 지적사항, 구정 변화로 이어져야”</a></li>
+<li><time>2026.11.24</time> <a href="v12/news/2026-11-24-505df5/">새 장난감 1900개 사단법인 트루에 기부</a></li>
+<li><time>2026.11.21</time> <span>백예린·윤석철 공연 관람</span></li>
+<li><time>2026.11.18</time> <a href="v12/news/2026-11-18-56a5ec/">문영희 중구의원, “인사청문 없이 공단 이사장 임명... 대대적 예산삭감” 예고</a></li>
+<li><time>2026.11.13</time> <span>노디스트의 장애인 문화접근성 발표 참석</span></li>
+<li><time>2026.11.09</time> <span>최마태 초대 사진전 〈WHILE IT LASTS〉 관람</span></li>
+<li><time>2026.10.31</time> <a href="v12/news/2026-10-31-6048ab/">대학언론 허브 공개</a></li>
+<li><time>2026.10.28</time> <a href="v12/news/2026-10-28-35cd10/">거리에서 버스킹하는 청년</a></li>
+<li><time>2026.10.25</time> <span>개인 스냅·프로필 촬영</span></li>
+<li><time>2026.10.18</time> <a href="v12/news/2026-10-18-caaeaf/">[파워인터뷰 400] 윤판오 서울 중구의회 의장 “대화·소통·현장서 답 찾겠다”</a></li>
+<li><time>2026.10.05</time> <span>백현진 ‘77쑈’ 세 번째 관람</span></li>
+<li><time>2026.09.19</time> <a href="v12/news/2026-09-19-12b620/">선생님들의 졸업여행</a></li>
+<li><time>2026.09.17</time> <a href="v12/news/2026-09-17-576b43/">‘서울시 구의회 의장들 한자리에’... 윤판오 회장 “각 구의회 공통현안 함께 고민”</a></li>
+<li><time>2026.09.15</time> <a href="v12/news/2026-09-15-d15f6a/">양은미 서울 중구의회 부의장 “결산 승인이 의회 견제·감시 완성”</a></li>
+<li><time>2026.09.14</time> <a href="v12/news/2026-09-14-7514e9/">중구의회, 2025회계년도 결산안 불승인 처리... ‘인사청문회 조례안’ 통과</a></li>
+<li><time>2026.08.31</time> <a href="v12/news/2026-08-31-50e61a/">시민사회학과 2026년 2학기 개강총회</a></li>
+<li><time>2026.08.29</time> <a href="v12/news/2026-08-29-06877d/">밴드 블랙홀스 옥타바리움 라이브홀 공연 촬영</a></li>
+<li><time>2026.08.12</time> <a href="v12/news/2026-08-12-e8c129/">할머니가 들려준 피란 이야기 3</a></li>
+<li><time>2026.08.08</time> <a href="v12/news/2026-08-08-62c33d/">할머니가 들려준 피란 이야기 2</a></li>
+<li><time>2026.08.07</time> <a href="v12/news/2026-08-07-52ccdc/">할머니가 들려준 피란 이야기 1</a></li>
+<li><time>2026.07.26</time> <a href="v12/news/2026-07-26-de2244/">‘다시 쓰는 현수막, 다시 숨쉬는 바다’ 워크숍 사진 봉사</a></li>
+<li><time>2026.06.11</time> <a href="v12/news/2026-06-11-da810c/">국방부 유해발굴감식단 전사자 유해 화장·봉안 현장 촬영</a></li>
+<li><time>2026.06.04</time> <a href="v12/news/2026-06-04-cc5622/">엄마가 안아 줄 때가 가장 좋은 아이</a></li>
+<li><time>2026.05.28</time> <a href="v12/news/2026-05-28-b9ef7f/">당사자언론과 대학언론자유지수 연구계획 발표</a></li>
+<li><time>2026.05.19</time> <a href="v12/news/2026-05-19-a9f28d/">청년진보당에 ‘대학 내 언론자유 및 민주주의 실현을 위한 정책’ 제안</a></li>
+<li><time>2026.05.03</time> <a href="v12/news/2026-05-03-3dbaaa/">논평 - 김경수 경남지사 후보 대학언론 지원 공약 환영</a></li>
+<li><time>2026.05</time> <a href="v12/news/2026-05-9fd5b9/">나우만재단 장학생 선정</a></li>
+<li><time>2026.04</time> <a href="v12/news/2026-04-0b9501/">나에서 우리로 내일을 짓다: 함께주택협동조합 13년의 기록</a></li>
+<li><time>2026.03.30</time> <span>4월1주 | 3년의 기록이 보여주는 소셜섹터의 풍경 ‘오렌지 리포트 2026’ 🍊</span></li>
+<li><time>2026.02.13</time> <span>백현진 ‘77쑈’ 첫 관람</span></li>
+<li><time>2026.02.07</time> <a href="v12/news/2026-02-07-bf0d34/">권시현 ‘Blooming sihyeon’ 공연 촬영</a></li>
+<li><time>2026.02.01</time> <a href="v12/news/2026-02-01-6ce8e9/">밴드 블랙홀스 공연 촬영</a></li>
+</ul></details>
+<details><summary>2025년 41건</summary>
+<ul class="news">
+<li><time>2025.12.26</time> <span>대학알리 송년회·후원의 밤 참석</span></li>
+<li><time>2025.12.17</time> <span>빠띠 10주년 기념 만찬 ‘대화가 있는 식탁’ 참석</span></li>
+<li><time>2025.12.14</time> <a href="v12/news/2025-12-14-b84a03/">밴드 CRFS 클럽 AOR 공연 촬영</a></li>
+<li><time>2025.12.13</time> <a href="v12/news/2025-12-13-ab408d/">무연고 사망자 추모제 참석과 현장 기록</a></li>
+<li><time>2025.12.13</time> <span>한국문화연구학회 학술대회에서 대학알리 연구 발표를 듣다</span></li>
+<li><time>2025.12.09</time> <span>청계천 징검다리의 한복 차림 두 사람</span></li>
+<li><time>2025.11.22</time> <span>활동가를 위한 입법 애드보커시 특강 수강</span></li>
+<li><time>2025.11.21</time> <span>비영리 모금 사례를 나눈 ‘2025 집중실험실 완주회’ 참석</span></li>
+<li><time>2025.11.04</time> <a href="v12/news/2025-11-04-3b6141/">통일부 ‘평화통일교육의 패러다임 전환을 위한 사회적 대화’ 참석</a></li>
+<li><time>2025.10.01</time> <a href="v12/news/2025-10-01-52f68c/">대학알리·대학언론인 네트워크 나무위키 문서 작성</a></li>
+<li><time>2025.08.24</time> <a href="v12/news/2025-08-24-50c61b/">밴드 블랙홀스 클럽 프리버드 공연 촬영</a></li>
+<li><time>2025.08.19</time> <span>비영리 분야의 AI를 다룬 2025 엔포럼 참석</span></li>
+<li><time>2025.07.01</time> <a href="v12/news/2025-07-01-abc7fc/">대학을 졸업하면 하고 싶은 일</a></li>
+<li><time>2025.06.28</time> <span>오키나와 클럽 비건 버거 팝업과 동네퀴어위크 참여</span></li>
+<li><time>2025.06.27</time> <span>아산나눔재단 ‘나의 도전, 우리의 내러티브’ 참석</span></li>
+<li><time>2025.06.24</time> <a href="v12/news/2025-06-24-e8734c/">노란 모자를 쓴 아이의 오늘의 패션</a></li>
+<li><time>2025.06.21</time> <a href="v12/news/2025-06-21-228163/">죽음이야기주간 후속모임</a></li>
+<li><time>2025.06.20</time> <a href="v12/news/2025-06-20-d08d12/">사귄 지 6일 된 연인</a></li>
+<li><time>2025.06.20</time> <span>2025 서울 공익활동 박람회 참여</span></li>
+<li><time>2025.06.17</time> <a href="v12/news/2025-06-17-bc75dc/">손을 잡고 선 연인</a></li>
+<li><time>2025.06.10</time> <a href="v12/news/2025-06-10-a8a87e/">부모님 이야기를 꺼낸 순간</a></li>
+<li><time>2025.06.06</time> <a href="v12/news/2025-06-06-e33ca6/">언어 배우기를 좋아하는 사람</a></li>
+<li><time>2025.06.04</time> <a href="v12/news/2025-06-04-e31be8/">한파에 대비하는 방법</a></li>
+<li><time>2025.06.02</time> <a href="v12/news/2025-06-02-272a92/">대학의 오늘은 대학언론으로부터 시작된다</a></li>
+<li><time>2025.05.30</time> <a href="v12/news/2025-05-30-fc891f/">영하의 날씨에 반팔을 입은 사람</a></li>
+<li><time>2025.05.27</time> <a href="v12/news/2025-05-27-eceade/">빨리 어른이 되고 싶은 예비 중학생</a></li>
+<li><time>2025.05.23</time> <a href="v12/news/2025-05-23-4f0a08/">동네에서 축구를 잘한다는 아이</a></li>
+<li><time>2025.05.23</time> <a href="v12/news/2025-05-23-28d452/">빠띠 대선 뉴스 에디터톤 참여</a></li>
+<li><time>2025.05.20</time> <a href="v12/news/2025-05-20-ef884b/">축구가 정말 좋은 아이</a></li>
+<li><time>2025.05.19</time> <a href="v12/news/2025-05-19-c6ccc6/">(인터뷰)박강수 마포구청장 "서울 내 행복도 1위…'효도밥상'이 결정적 역할"</a></li>
+<li><time>2025.05.16</time> <span>시사IN 대학기자상 시상식 참석</span></li>
+<li><time>2025.05.14</time> <a href="v12/news/2025-05-14-7090de/">(인터뷰)정문헌 종로구청장 "3월부터 북촌 '관광시간' 제한…주민들이 쾌적해져야"</a></li>
+<li><time>2025.05.07</time> <a href="v12/news/2025-05-07-b7656e/">벤치에 나란히 앉은 세 식구</a></li>
+<li><time>2025.05.05</time> <span>자원봉사 91회 303시간</span></li>
+<li><time>2025.05.01</time> <a href="v12/news/2025-05-01-3ffaa3/">아이를 안은 부부</a></li>
+<li><time>2025.04</time> <a href="v12/news/2025-04-628697/">(인터뷰)전성수 서초구청장 "AI 스타트업 1천개 목표…유니콘도 나와야"</a></li>
+<li><time>2025.03.29</time> <a href="v12/news/2025-03-29-7c312b/">대학알리 구성원 프로필 촬영</a></li>
+<li><time>2025.03.28</time> <a href="v12/news/2025-03-28-583be7/">영남 산불 피해 지원 기부</a></li>
+<li><time>2025.03.19</time> <a href="v12/news/2025-03-19-bd3ab8/">[영상] '대학언론법' 발의됐지만 실효성 두고 설왕설래</a></li>
+<li><time>2025.02.23</time> <a href="v12/news/2025-02-23-b44cce/">뮤지컬 〈Miracle Island〉 공연 촬영</a></li>
+<li><time>2025.01.23</time> <span>빠띠 이슈 타임라인에 집회 사진 기부</span></li>
+</ul></details>
+<details><summary>2024년 13건</summary>
+<ul class="news">
+<li><time>2024.12.27</time> <a href="v12/news/2024-12-27-8f9a31/">대학알리 2024년 송년회와 후원의 밤 참석</a></li>
+<li><time>2024.09.28</time> <a href="v12/news/2024-09-28-8d0bc4/">클럽FF 밴드 공연 촬영</a></li>
+<li><time>2024.09.21</time> <span>오키나와 버거 팝업 참석·촬영, 오키나와와 평화 이야기</span></li>
+<li><time>2024.09.05</time> <span>딥페이크 성폭력 긴급토론회 참석</span></li>
+<li><time>2024.09</time> <a href="v12/news/2024-06-21-b5a9ad/">FIXER ‘더 나은 공영장례’ 프로젝트: 시민대화 모임과 〈언사인드〉 매거진</a></li>
+<li><time>2024.08.10</time> <span>다큐멘터리 〈수능창시자〉 비공개 시사회 관람</span></li>
+<li><time>2024.07.12</time> <a href="v12/news/2024-07-12-d5b681/">의류 피팅 사진 촬영</a></li>
+<li><time>2024.06.22</time> <a href="v12/news/2024-06-22-fe006e/">예술대학생네트워크 해산총회 참석·촬영</a></li>
+<li><time>2024.04.19</time> <span>제17회 소셜임팩트포럼 참석</span></li>
+<li><time>2024.04.16</time> <span>세월호 참사 10주기 시민 기억식 참석</span></li>
+<li><time>2024.04.12</time> <span>oopy로 개인 홈페이지 개편</span></li>
+<li><time>2024.03</time> <span>20대에 거쳐 온 여러 아르바이트</span></li>
+<li><time>2024.02.16</time> <span>‘퓨처 보터가 간다 @마포구’ 취재·촬영</span></li>
+</ul></details>
+<details><summary>2023년 12건</summary>
+<ul class="news">
+<li><time>2023.12.20</time> <a href="v12/news/2023-12-20-1262a5/">사랑의열매에 기부하고 SBS ‘따뜻한 나눔의 온도’ 화면에 등장</a></li>
+<li><time>2023.12.03</time> <a href="v12/news/2023-12-03-cedcf0/">‘배틀그라운드’ 제일 잘 하는 대학은 ‘호남대’</a></li>
+<li><time>2023.11.20</time> <a href="v12/news/2023-11-20-c62cbc/">외대알리 창간 10주년 축하</a></li>
+<li><time>2023.11.19</time> <span>지스타 2023 현장 취재를 마치고</span></li>
+<li><time>2023.09.23</time> <a href="v12/news/2023-09-23-a74bc0/">청계천에서 사진 실습 강의</a></li>
+<li><time>2023.08.25</time> <span>쿠키뉴스 동료들에게 사진엽서 나눔</span></li>
+<li><time>2023.08.05</time> <a href="v12/news/2023-08-05-b1c24c/">강동 리본센터에서 유기견 돌봄 봉사</a></li>
+<li><time>2023.08.01</time> <span>개인 홈페이지 chajonggwan.me 개설</span></li>
+<li><time>2023.07.01</time> <a href="v12/news/2023-07-01-f3ff54/">제24회 서울퀴어문화축제 프레스 참여</a></li>
+<li><time>2023.04.12</time> <a href="v12/news/2023-04-12-db1015/">국회 토론회 ‘청년아고라’ 1회 정치혐오 편 패널 섭외</a></li>
+<li><time>2023.03.08</time> <a href="v12/news/2023-03-08-944bee/">대학알리 광고 1,424개, 서울 지하철 등 곳곳에 게시</a></li>
+<li><time>2023.01.14</time> <span>‘성평등 페스타, 우리는 멈추지 않아’ 참석</span></li>
+</ul></details>
+<details><summary>2022년 24건</summary>
+<ul class="news">
+<li><time>2022.12.20</time> <span>서울시NPO지원센터 비영리스타트업 모임 참석</span></li>
+<li><time>2022.12.15</time> <a href="v12/news/2022-12-6a5f64/">쿠키뉴스, 대학알리와 2023년 협약 갱신</a></li>
+<li><time>2022.12.02</time> <a href="v12/news/2022-12-3c889f/">서울시 공익활동공간 삼각지 재입주</a></li>
+<li><time>2022.11.27</time> <a href="v12/news/2022-11-27-14c332/">‘대학 내 성폭력 담론을 다시 묻다’ 토론회 촬영</a></li>
+<li><time>2022.11.19</time> <a href="v12/news/2022-10-4d25ab/">‘포스트 코로나 시대의 학생운동 재도약을 위한 모임’ 참여</a></li>
+<li><time>2022.11.04</time> <a href="v12/news/2022-11-04-10ab8b/">이태원 참사 현장 취재와 추모</a></li>
+<li><time>2022.11</time> <a href="v12/news/2022-11-e352ff/">뮤지컬 〈디어 에반 핸슨〉 배우 프로필 촬영</a></li>
+<li><time>2022.10.30</time> <a href="v12/news/2022-10-30-80cd4c/">‘이태원 참사를 기리며, 지금 대학언론이 해야 할 역할과 책임’ 공론장</a></li>
+<li><time>2022.09.24</time> <a href="v12/news/2022-09-24-0ba7fc/">924 기후정의행진 현장 취재</a></li>
+<li><time>2022.09.17</time> <a href="v12/news/2022-09-17-5425c7/">2022 청년의 날 청년정책 박람회 촬영</a></li>
+<li><time>2022.08.31</time> <a href="v12/news/2022-08-31-a209df/">국회의원 이은주 의정보고서 7·8월호 편집</a></li>
+<li><time>2022.08.27</time> <a href="v12/news/2022-08-27-878150/">EBS국제다큐영화제 야외행사 사진 봉사</a></li>
+<li><time>2022.08.27</time> <a href="v12/news/2022-08-27-3cf145/">2022 서울동물권행진 촬영</a></li>
+<li><time>2022.08.23</time> <a href="v12/news/2022-08-23-41d35d/">국회 운영위원회 전체회의 촬영</a></li>
+<li><time>2022.08.16</time> <a href="v12/news/2022-08-f2f520/">반지하 침수 뒤 받은 시민 모금과 수해 복구 자원봉사</a></li>
+<li><time>2022.07.16</time> <a href="v12/news/2022-07-16-9fd9cb/">2022 서울퀴어문화축제 참여와 촬영</a></li>
+<li><time>2022.07.13</time> <a href="v12/news/2022-07-13-24f4a6/">산업은행 본사 앞 조선하청지회 연대 촛불집회 촬영</a></li>
+<li><time>2022.06.05</time> <a href="v12/news/2022-06-05-fbeaff/">동국대학교 극예술연구회 연극 〈죽은 시인의 사회〉 관람·촬영</a></li>
+<li><time>2022.04.21</time> <span>직접 찍은 사진으로 만든 엽서 40종 나눔</span></li>
+<li><time>2022.03.24</time> <a href="v12/news/2022-03-24-566fe9/">부산시 대학언론 지원 조례 개정을 위한 정책 제안</a></li>
+<li><time>2022.02.26</time> <a href="v12/news/2022-02-26-f3b250/">2022 대선대응 청년행동 ‘스트릿대선파이터’ 촬영</a></li>
+<li><time>2022.02.19</time> <span>2022 딩전 〈장난 정당〉 관람</span></li>
+<li><time>2022.01.21</time> <a href="v12/news/2022-01-40dcc6/">대학언론인 네트워크·대학언론협동조합 프로필 촬영</a></li>
+<li><time>2022.01.09</time> <a href="v12/news/2022-01-09-e03e9f/">전국대학학생회네트워크 등록금 인하 기자회견 취재·촬영</a></li>
+</ul></details>
+<details><summary>2021년 13건</summary>
+<ul class="news">
+<li><time>2021.12.09</time> <span>탄소중립 청년공론장 '2050 주역세대 청년이 말한다' 참여</span></li>
+<li><time>2021.12.02</time> <span>홍익대 'A교수 파면 촉구' 피케팅 현장을 찾음</span></li>
+<li><time>2021.11.28</time> <span>대학언론인 네트워크, 창립 뒤 처음으로 한자리에 모임</span></li>
+<li><time>2021.11.26</time> <span>다음세대재단 '2021 체인지온 컨퍼런스' 참가</span></li>
+<li><time>2021.10.21</time> <a href="v12/news/2021-10-21-79a6d3/">2021 국정감사 - 교육부 종합감사 구두 질의</a></li>
+<li><time>2021.10.14</time> <a href="v12/news/2021-10-14-4aab7d/">부산지역위원회와 함께한 부산에서의 이틀</a></li>
+<li><time>2021.07.03</time> <span>루트임팩트 '2021 임팩트 커리어 위크' 온라인 포럼 '임팩트커리어.zip' 참가</span></li>
+<li><time>2021.07.01</time> <span>'니트컴퍼니' 전시 관람</span></li>
+<li><time>2021.04.26</time> <a href="v12/news/2021-04-20-84e408/">제주 해양쓰레기 다큐멘터리 〈히어로는 없다〉 촬영</a></li>
+<li><time>2021.04.04</time> <span>기본소득당 정책간담회 참석</span></li>
+<li><time>2021.04.03</time> <span>등록금 반환 요구 대학생 행진 동행 촬영</span></li>
+<li><time>2021.02.06</time> <a href="v12/news/2021-02-a915fe/">학생자치 전환을 위한 라운드테이블 개최</a></li>
+<li><time>2021.01.10</time> <a href="v12/news/2021-01-10-7cdbeb/">LG트윈타워 청소노동자 농성장에 물품 전달</a></li>
+</ul></details>
+<details><summary>2020년 9건</summary>
+<ul class="news">
+<li><time>2020.12.29</time> <a href="v12/news/2020-12-29-1cb78b/">개인 노션 페이지로 노션 어워드 최종 후보 5인 선정</a></li>
+<li><time>2020.12.26</time> <a href="v12/news/2020-12-26-34aa67/">대학알리 임시총회에서 정관 전면 개정, 1년 반의 재창간 마무리</a></li>
+<li><time>2020.12.10</time> <a href="v12/news/2020-12-10-669e49/">김용균 2주기 추모 ‘그 쇳물 쓰지 마라’ 토크콘서트 참석</a></li>
+<li><time>2020.10.22</time> <span>학생자치의 지속 모델을 찾는 학생·시민운동 당사자 모임 참여</span></li>
+<li><time>2020.06.11</time> <a href="v12/news/2020-06-11-5b87d7/">공익프로젝트 FIXER 4년 활동 기록 공개</a></li>
+<li><time>2020.04.08</time> <span>대학생과 정당의 코로나19 긴급 간담회 참석</span></li>
+<li><time>2020.04.07</time> <span>유니브페미의 에브리타임 항의서한 전달 현장 방문</span></li>
+<li><time>2020.03.14</time> <a href="v12/news/2020-03-14-e4daef/">아주대학교 독립언론 아주알리 창간</a></li>
+<li><time>2020.03.09</time> <a href="v12/news/2020-02-fce1b9/">대학알리, 4년 연속 시사IN 대학기자상 수상</a></li>
+</ul></details>
+<details><summary>2019년 14건</summary>
+<ul class="news">
+<li><time>2019.10.25</time> <span>오마이뉴스 대표에게 대학알리의 길을 묻다</span></li>
+<li><time>2019.07.03</time> <span>7·3 총파업 집회에 가다</span></li>
+<li><time>2019.06.24</time> <span>외대알리와 포항 구룡포로 떠난 휴가</span></li>
+<li><time>2019.06.07</time> <a href="v12/news/2019-06-07-f6f3ca/">프로젝트 성적이해</a></li>
+<li><time>2019.04.28</time> <a href="v12/news/2019-04-28-f9577c/">「대학언론의 길을 묻다」 제작</a></li>
+<li><time>2019.04.15</time> <a href="v12/news/2019-04-15-61383c/">단국대학교 봉사활동 배프맵 운영</a></li>
+<li><time>2019.04.10</time> <a href="v12/news/2019-04-10-da13ed/">[DKU News] 모두를 위한 지도, 배리어프리맵</a></li>
+<li><time>2019.03.29</time> <span>전대알리를 만나러 전남대학교에 가다</span></li>
+<li><time>2019.03.27</time> <a href="v12/news/2019-03-27-2de541/">단국대학교 전체학생총회 자유발언</a></li>
+<li><time>2019.03.18</time> <span>제3회 시사IN 대학언론인 포럼 참석</span></li>
+<li><time>2019.03.07</time> <span>Social Innovators Table ‘일상 속 기부 문화 확산의 새로운 가능성’ 참석</span></li>
+<li><time>2019.02.12</time> <span>KT&amp;G 상상 Summit ‘다채로운 혁신의 모양’ 참석</span></li>
+<li><time>2019.01.25</time> <a href="v12/news/2019-01-25-bffd67/">영상 〈백사이드스토리〉 출연</a></li>
+<li><time>2019.01.10</time> <a href="v12/news/2019-01-2a1e18/">용인시 청년정책 원탁토론 콘서트 자유발언</a></li>
+</ul></details>
+<details><summary>2018년 7건</summary>
+<ul class="news">
+<li><time>2018.08.22</time> <span>전시 〈열 손가락, 열 가지 기록〉 관람</span></li>
+<li><time>2018.08.05</time> <span>매거진 MIRROR 전시 관람</span></li>
+<li><time>2018.05.17</time> <a href="v12/news/2018-05-17-c7bc73/">DANFESTA에서 단대알리 부스 운영</a></li>
+<li><time>2018.04.20</time> <span>장애인차별철폐의 날 교내 부스 방문</span></li>
+<li><time>2018.03</time> <span>‘여성의 날: 젠더감수성에 관하여’ 강연 참석</span></li>
+<li><time>2018.02.13</time> <a href="v12/news/2018-02-13-551554/">필름 다섯 롤로 담은 겨울 제주 여행</a></li>
+<li><time>2018.01.30</time> <a href="v12/news/2018-01-30-e9fc0d/">단국대학교 경제학과에서 커뮤니케이션학부로 전과</a></li>
+</ul></details>
+<details><summary>2017년 12건</summary>
+<ul class="news">
+<li><time>2017.10.15</time> <a href="v12/news/2017-10-ec916d/">푸른나눔 바자회 사진·영상 촬영</a></li>
+<li><time>2017.08.29</time> <a href="v12/news/2017-08-29-5d561e/">십시일밥 단국대 5기 모집 포스터 제작</a></li>
+<li><time>2017.08.18</time> <a href="v12/news/2017-08-e1d4c4/">단대알리 창립총회</a></li>
+<li><time>2017.07.13</time> <a href="v12/news/2017-07-13-4a0562/">단국대 학사구조개편 공청회 참석</a></li>
+<li><time>2017.06.07</time> <a href="v12/news/2017-06-07-89f04a/">자드락 봄 공연 촬영</a></li>
+<li><time>2017.05.03</time> <a href="v12/news/2017-05-03-5178a0/">일렉트로마트 판교점 거리 홍보 아르바이트</a></li>
+<li><time>2017.05</time> <a href="v12/news/2017-05-92ed50/">DANFESTA 매거진 MIRROR 인생사진관과 루프탑 파티</a></li>
+<li><time>2017.04.12</time> <span>캘리그라피 전시 ‘펼치다展’ 관람</span></li>
+<li><time>2017.03.16</time> <a href="v12/news/2017-03-16-05b08d/">매거진 MIRROR, 아웃캠퍼스 명품동아리 TOP 10 선정</a></li>
+<li><time>2017.02.24</time> <a href="v12/news/2017-02-24-cd4ce6/">소셜이노베이션캠프36 해커톤 근무</a></li>
+<li><time>2017.02</time> <a href="v12/news/2017-02-a63c8c/">단캡 신입생 입학식 홍보 촬영</a></li>
+<li><time>2017.01.19</time> <a href="v12/news/2020-11-d8cc3e/">미식축구 경기 사진 대학내일 지면 게재</a></li>
+</ul></details>
+<details><summary>2016년 25건</summary>
+<ul class="news">
+<li><time>2016.12.19</time> <a href="v12/news/2016-12-19-c36f68/">스타트업캠퍼스 2차 PT DAY</a></li>
+<li><time>2016.12.14</time> <a href="v12/news/2016-12-14-e4f9eb/">스타트업캠퍼스 ‘RAW YOUR LIFE’ 참석</a></li>
+<li><time>2016.12.13</time> <a href="v12/news/2016-12-13-1149e9/">스타트업캠퍼스 성수동 현장 탐방</a></li>
+<li><time>2016.12</time> <a href="v12/news/2016-12-c220bb/">나눌 수 있다는 것은 특권이잖아요, 십시일찬 차종관</a></li>
+<li><time>2016.11.25</time> <a href="v12/news/2016-11-25-fc4cab/">스타트업캠퍼스 ‘사심있는방’ 에드워드 권 셰프 강연</a></li>
+<li><time>2016.11.21</time> <a href="v12/news/2016-11-21-abb6c2/">스타트업캠퍼스 1차 PT DAY</a></li>
+<li><time>2016.11.20</time> <a href="v12/news/2016-11-20-85de9c/">코디악베어스 미식축구 경기 촬영</a></li>
+<li><time>2016.11.12</time> <a href="v12/news/2016-11-12-f122c3/">박근혜 대통령 퇴진 촛불집회 참가</a></li>
+<li><time>2016.10.28</time> <a href="v12/news/2016-10-28-92efb5/">스타트업캠퍼스 가구 만들기 참여</a></li>
+<li><time>2016.10.04</time> <a href="v12/news/2016-10-04-4fff5f/">단캡 ‘단맛’ 밥집편 취재</a></li>
+<li><time>2016.09.01</time> <span>사회적기업가 제인 첸과의 만찬</span></li>
+<li><time>2016.08.07</time> <span>더나은네트워크 대학 토의 참여</span></li>
+<li><time>2016.07.30</time> <a href="v12/news/2016-07-30-127f8a/">십시일찬 여름 반찬 나눔 사진 봉사</a></li>
+<li><time>2016.06.24</time> <span>십시일밥 제5회 정기총회 참석</span></li>
+<li><time>2016.06.21</time> <a href="v12/news/2016-06-21-6113b4/">십시일밥 단국대 2기 갈무리</a></li>
+<li><time>2016.06.11</time> <a href="v12/news/2016-06-11-863884/">제17회 퀴어문화축제 참여</a></li>
+<li><time>2016.06.01</time> <a href="v12/news/2016-06-01-0654c3/">단캡 ‘단국대 어디까지 가봤니’ 도서관편</a></li>
+<li><time>2016.05.30</time> <a href="v12/news/2016-05-30-03b3df/">[DKU News] 공강 한 시간의 기적, 십시일밥</a></li>
+<li><time>2016.05.20</time> <a href="v12/news/2016-05-20-244e36/">DANFESTA ‘하루 끝, 손편지’ 부스 운영</a></li>
+<li><time>2016.05</time> <a href="v12/news/2016-05-f5093c/">매거진 MIRROR Vol.2 발행</a></li>
+<li><time>2016.04.27</time> <a href="v12/news/2016-04-27-6cd901/">단국대 미식축구부 코디악베어스 촬영</a></li>
+<li><time>2016.03.24</time> <a href="v12/news/2016-03-24-8f32b2/">매거진 MIRROR 동아리알림제 부스</a></li>
+<li><time>2016.03.24</time> <a href="v12/news/2016-03-24-494408/">십시일밥 봉사 현장에 온 채널A 방송 촬영</a></li>
+<li><time>2016.03.15</time> <a href="v12/news/2016-03-15-0cd59b/">단국대학교 전체학생총회 참석</a></li>
+<li><time>2016.02.18</time> <a href="v12/news/2016-02-18-c4b842/">십시일밥 신입생 입학식 홍보 부스</a></li>
+</ul></details>
+<details><summary>2015년 3건</summary>
+<ul class="news">
+<li><time>2015.12.07</time> <a href="v12/news/2015-12-07-4376b6/">단국 리터러시 페스티벌 장려상</a></li>
+<li><time>2015.10.17</time> <span>이호룡 대표 인터뷰</span></li>
+<li><time>2015.08.16</time> <a href="v12/news/2015-08-16-921f2f/">3D 공룡·곤충 체험전 안내 아르바이트</a></li>
+</ul></details>
+<details><summary>2014년 1건</summary>
+<ul class="news">
+<li><time>2014.12.05</time> <a href="v12/news/2014-12-05-cc99fe/">단국대학교 합격</a></li>
+</ul></details>
+
+
+<h2 id="not">반영하지 못한 것</h2>
+<ul class="dots">
+<li><b>차별금지법 문화제 발언</b>발언문이나 영상을 찾지 못해 <span>당시에 쓰신 소감</span>만 실었습니다.</li>
+<li><b>MIRROR 지면</b>드라이브에서 지면 PDF를 찾지 못해, 직접 쓰신 글을 확인하지 못했습니다.</li>
+<li><b>청대신문과 IT비즈뉴스 기사</b>원문 주소가 열리지 않고 보관된 사본도 없어 링크 없이 두었습니다.</li>
+<li><b>사진이 없는 소식</b>드라이브와 SNS, 웹에서 맞는 사진을 찾지 못한 소식이 63건 있습니다. 대언넷 누리집에만 그림이 있는 글과 Humans of Seoul의 어린이 글이 많습니다.</li>
+<li><b>사진 포트폴리오</b>새로 골라 주실 때까지 그대로 둡니다.</li>
+<li><b>공개 여부를 정하지 못한 사진</b>어린이, 전사자 유가족, 개인 의뢰인의 얼굴이 나온 사진은 새로 붙이지 않았습니다.</li>
+</ul>
+
+<p class="foot"><a href="./">← 11차 시안 안내 첫 쪽</a></p>
+</main>
+</body>
+</html>

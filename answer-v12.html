@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 12차 시안 · 답해 주실 것</title>
+<link rel="icon" href="v12/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.f8db9cdf16.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo + p { margin-top: 16px; }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="review/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 3px 4px 0; }
+a[href="review/"]:focus-visible { outline-offset: 1px; }
+ol.todo b a { display: block; padding: 10px 0; margin: -10px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+
+<p class="back"><a href="./">← 12차 시안 안내 첫 쪽</a></p>
+<h1>답해 주실 것</h1>
+<p class="lead">드라이브와 웹에서 찾지 못한 것과 직접 정해 주셔야 하는 것만 남겼습니다. 답하지 않으신 것은 지금 그대로 둡니다. 보내 주실 사진과 자료는 <a href="prepare-v12.html">준비해 주실 것</a>에 모았습니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#first">답해 주실 것</a></li>
+<li><a href="#look">소식 둘러보기</a></li>
+</ol></nav>
+
+<h2 id="first">답해 주실 것</h2>
+<p>답에 따라 글이 올라가거나 내려가는 것만 여쭙니다. 번호와 함께 한두 마디로 답해 주세요.</p>
+<ol class="todo">
+<li><div><b>언론보도에 이 기사 세 건을 그대로 둬도 되나요?</b><span><a href="v12/news/2026-04-15-83a223/">2026년 4월 15일</a>, <a href="v12/news/2025-10-22-4828a8/">2025년 10월 22일</a>, <a href="v12/news/2023-02-20-d94099/">2023년 2월 20일</a> 기사입니다. 첫째는 글 아래에 묶인 인터뷰입니다. 개인적인 이야기가 담겨 있어 여쭙니다.</span></div></li>
+<li><div><b>숨겨 둔 활동 두 건을 올려도 되나요?</b><span>2026년 1월에 답변서를 쓰신 일과 2024년 4월 10일에 하신 일입니다.</span></div></li>
+<li><div><b>서울시장 집무실에서 당시 시장과 함께 찍은 사진을 실어도 되나요?</b><span>2017년 5월 13일 인터뷰 때 사진입니다. 2020년 7월에 쓰신 글을 보고 지금은 함께 찍은 사진만 빼 두었습니다. 말씀하신 공식 사진은 드라이브에서 찾지 못했습니다. 갖고 계시면 보내 주세요.</span></div></li>
+<li><div><b>2022년 3월에 쓰신 단편영화를 ‘시나리오 초고 집필’로만 공개해도 될까요?</b><span>지금은 숨겨 두었습니다. 올리더라도 작품에 담긴 사연은 쓰지 않겠습니다.</span></div></li>
+<li><div><b>정기후원 가운데 대학알리 15만 원은 한 달 금액인가요, 모두 더한 금액인가요?</b><span>2020년 1월부터 2025년 2월까지입니다. 정의당 14만 원과 23만 원은 한 달 1만 원가량을 모두 더한 금액으로 보입니다. 지금은 ‘월’이라는 말 없이 적었습니다.</span></div></li>
+<li><div><b>2024년 12월 참여연대 사진 강의를 실제로 하셨나요?</b><span>강의자료는 11월 24일에 만드셨습니다. 하셨다면 소식에 올리겠습니다.</span></div></li>
+<li><div><b>공연 두 건의 밴드나 공연 이름을 아시나요?</b><span>2024년 8월 18일 001 클럽과 9월 28일 클럽FF입니다. 말씀하신 대로 그날 사진 238장을 모두 살펴봤지만 이름이 적힌 것이 없었습니다. 지금은 장소만 적었습니다.</span></div></li>
+<li><div><b>쿠팡 택배 상하차와 디어 경영지원은 언제 하셨나요?</b><span>연도와 달만 알려 주시면 글로 만들겠습니다.</span></div></li>
+<li><div><b>2024년 5월 14일 밤 락앤락 행사장에서 하신 일이 NC백화점 아르바이트가 맞나요?</b><span>그날 사진과 스토리로 <a href="v12/news/2024-05-14-b7d3f2/">글</a>을 만들었습니다. 사진에 백화점 이름이 없어 글에는 락앤락 행사장이라고만 적었습니다.</span></div></li>
+<li><div><b>전자제품 조립 공장에서 일하신 때가 2014년 12월이 맞나요?</b><span>그달에 찍으신 작업대와 무선충전 케이스 사진을 보고 <a href="v12/news/2014-12-4c1e7a/">글</a>을 만들었습니다.</span></div></li>
+</ol>
+
+<h2 id="look">소식 둘러보기</h2>
+<p><a href="v12/news/">소식</a>을 연도별로 둘러보시고 틀린 것만 제목과 함께 알려 주세요. 새로 보이는 소식은 <a href="changes-v12.html#news">이번에 바뀐 것</a>에 모아 두었습니다.</p>
+
+<p class="foot"><a href="./">← 12차 시안 안내 첫 쪽</a></p>
+</main>
+</body>
+</html>

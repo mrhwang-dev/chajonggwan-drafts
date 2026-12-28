@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 11차 시안 · 답해 주실 것</title>
+<link rel="icon" href="favicon-old/v11.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.f8db9cdf16.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo + p { margin-top: 16px; }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="review/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 3px 4px 0; }
+a[href="review/"]:focus-visible { outline-offset: 1px; }
+ol.todo b a { display: block; padding: 10px 0; margin: -10px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+
+<p class="back"><a href="./">← 11차 시안 안내 첫 쪽</a></p>
+<h1>답해 주실 것</h1>
+<p class="lead">현장마다 하나씩 여쭤 달라고 하셔서 모두 적었습니다. ‘먼저 봐 주실 것’만 답해 주셔도 됩니다. 나머지는 생각나는 것만 묶음 이름과 번호를 적어 짧게 답해 주세요. 답하지 않으신 것은 확인된 내용만 실은 지금 글 그대로 둡니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#first">먼저 봐 주실 것</a></li>
+<li><a href="#mine">직접 찍은 사진인가요</a></li>
+<li><a href="#job">외주와 아르바이트</a></li>
+<li><a href="#y16">2016년까지의 활동</a></li>
+<li><a href="#y17">2017~2019년의 활동</a></li>
+<li><a href="#y20">2020~2021년의 활동</a></li>
+<li><a href="#y22">2022~2023년의 활동</a></li>
+<li><a href="#y24">2024~2025년의 활동</a></li>
+<li><a href="#y26">2026년의 활동</a></li>
+<li><a href="#press">언론보도와 사랑과 평화</a></li>
+<li><a href="#found">취재 자료는 있는데 기사를 찾지 못한 것</a></li>
+<li><a href="#look">소식 둘러보기</a></li>
+</ol></nav>
+
+<h2 id="first">먼저 봐 주실 것</h2>
+<p>답에 따라 여러 쪽의 글이 달라지는 질문입니다.</p>
+<ol class="todo">
+<li><div><b>새로 쓴 스토리를 그대로 실어도 되나요?</b><span>공익활동을 시작한 까닭을 원고에서 찾아 새로 썼습니다. 스토리 첫 장과 틈새꽃 장을 읽어 보시고 빼고 싶은 문장을 알려 주세요.</span></div></li>
+<li><div><b>십시일밥 기부금 500여만 원은 누가 모았나요?</b><span>전달은 후임 운영진이 한 것으로 고쳤습니다. 모금도 후임이 했는지 알려 주세요.</span></div></li>
+<li><div><b>2021년 대언넷 협약서에 직함이 ‘집행위원’으로 적혀 있습니다. 집행위원장으로 통일할까요?</b></div></li>
+<li><div><b>연구 두 편의 제목은 어느 쪽이 맞나요?</b><span>알려 주신 제목과 드라이브 계획서의 제목이 다릅니다. 지금은 알려 주신 제목으로 실었습니다.</span></div></li>
+<li><div><b>공익저널의 ‘후원자 1,000명과 상근 체계’ 목표는 그대로인가요?</b></div></li>
+<li><div><b>어린이가 나온 Humans of Seoul 글 7건에 사진을 넣어도 되나요?</b><span>지금은 글만 있습니다. <a href="v12/news/2026-10-28-35cd10/">버스킹하는 청년</a>이 성인인지도 알려 주세요.</span></div></li>
+<li><div><b>사람 얼굴이 크게 나온 사진을 실어도 되나요?</b><span>2025년 3월 1일 시민대화 모임, 3월 29일 대학알리 프로필 촬영, 6월 21일 죽음이야기주간 후속모임, 2024년 서울퀴어퍼레이드입니다.</span></div></li>
+</ol>
+
+<h2 id="mine">직접 찍은 사진인가요</h2>
+<p>사진은 있는데 찍은 사람을 확인하지 못했습니다. ‘맞음’이나 ‘아님’으로만 답해 주세요.</p>
+<ol class="todo">
+<li><div><b>2022년 2월 26일 스트릿대선파이터</b></div></li>
+<li><div><b>2022년 5월 12일 성신여대 집회</b></div></li>
+<li><div><b>2025년 8월 26일 국민국감 기자회견</b></div></li>
+<li><div><b>2026년 10월 21일 의장협의회 결의대회</b></div></li>
+<li><div><b>2026년 11월 16일 중구의회 복지건설위 현장 점검</b></div></li>
+<li><div><b>2026년 12월 3일 중구의회 위원장 종합강평</b></div></li>
+<li><div><b>2026년 12월 23일 중구의회 연말 방문과 12월 24일 동국대 협약식</b></div></li>
+<li><div><b>싣지 않은 중구의회 기사 3건</b><span><a href="https://www.sijung.co.kr/news/articleView.html?idxno=444575">시정신문 1건</a>과 <a href="https://www.hg-times.com/news/articleView.html?idxno=307458">한강타임즈 첫째</a>, <a href="https://www.hg-times.com/news/articleView.html?idxno=305385">한강타임즈 둘째</a></span></div></li>
+<li><div><b>〈참여사회〉 박종화 뉴스타파 PD 인터뷰</b><span><a href="https://www.peoplepower21.org/magazine/2003202">기사 보기</a></span></div></li>
+</ol>
+
+<h2 id="job">외주와 아르바이트</h2>
+<ol class="todo">
+<li><div><b>밴드 블랙홀스, CRFS, 권시현 공연은 의뢰받아 찍으셨나요?</b><span>밴드 이름이 블랙홀스인지 블랙홀즈인지도 알려 주세요.</span></div></li>
+<li><div><b>2024년 7월 12일 의류 피팅 촬영은 어디에서 의뢰했나요?</b></div></li>
+<li><div><b>3D 공룡·곤충 체험전 안내 아르바이트는 2015년인가요, 2016년인가요?</b><span>사진과 초대권은 2015년, 주신 내역에는 2016년 6~7월로 적혀 있습니다. 군포문화재단 전시안내원도 연도가 똑같이 엇갈립니다.</span></div></li>
+<li><div><b>이음고등학교 강연을 실제로 하셨나요?</b></div></li>
+<li><div><b>2024년 12월 참여연대 ‘청년다음’ 강의와 11월 23일 마포청년나루 강의는 같은 일인가요?</b></div></li>
+<li><div><b>2026년 3월 청소년 기자학교 강의 날짜와 사진이 있나요?</b></div></li>
+<li><div><b>대학내일 805호에 실린 미식축구 사진은 언제 찍으셨나요?</b></div></li>
+<li><div><b>2021년 10월 라이브 중계는 기획하는사람들 일이 맞나요?</b></div></li>
+<li><div><b>2018년 12월 31일 지인 프로필 촬영은 의뢰였나요?</b></div></li>
+</ol>
+
+<h2 id="y16">2016년까지의 활동</h2>
+<ol class="todo">
+<li><div><b>각각 무슨 일이었나요?</b><span>2016년 5월 1일 MIRROR 이태원 촬영, 5월 2일 ‘SBS께서 저를?’, 5월 14일 십시일밥 모임, 9월 3일 새마을금고 선물 세트, 10월 15일 유화 작가 촬영</span></div></li>
+<li><div><b>2016년 8월 말 십시일밥 3기 오리엔테이션과 이사회 준비를 도우셨나요?</b></div></li>
+<li><div><b>네이버 BAND 동아리 서포터즈 경쟁률은 얼마였나요?</b><span>자료마다 650:1, 3600:1, 6000:1로 다릅니다.</span></div></li>
+<li><div><b>단국 리터러시 페스티벌 장려상은 어느 부문이었나요? 2015년 대학문화상도 받으셨나요?</b></div></li>
+<li><div><b>ARCON에서 어떤 일을 하셨나요?</b></div></li>
+<li><div><b>FIXER 소방관 처우 프로젝트는 언제 하셨나요?</b></div></li>
+</ol>
+
+<h2 id="y17">2017~2019년의 활동</h2>
+<ol class="todo">
+<li><div><b>푸른나눔에서의 직함은 인턴인가요, 홍보·마케터인가요?</b></div></li>
+<li><div><b>단캡 입학식 촬영은 2017년 2월 17일인가요, 18일인가요?</b></div></li>
+<li><div><b>2017년 2월 소셜이노베이션캠프36과 5월 일렉트로마트 행사에서 어떤 일을 하셨나요?</b></div></li>
+<li><div><b>2017년 9월 8일에 나온 MIRROR는 Vol.6인가요? 직접 쓰신 글은 무엇인가요?</b></div></li>
+<li><div><b>자드락 봄 공연과 투더문 두 번째 공연은 언제였나요?</b></div></li>
+<li><div><b>2018년에 각각 어떤 일을 맡으셨나요?</b><span>4월 13일 강연실 촬영, 6월 5일 BATTLE CAMPUS, 9월 19일 MIRROR 교내 부스</span></div></li>
+<li><div><b>2018년 규탄대회의 500여 명은 현장에 온 사람인가요, 서명한 사람까지 더한 수인가요?</b></div></li>
+<li><div><b>2018년 용인시 사회적기업가 육성사업의 결과는 어땠나요?</b></div></li>
+<li><div><b>빅이슈에는 몇 호에 실렸나요?</b></div></li>
+<li><div><b>2019년 3월 27일 전체학생총회 자유발언에서 어떤 말씀을 하셨나요?</b></div></li>
+<li><div><b>2019년에 각각 어떤 역할로 가셨나요?</b><span>8월 28일 서울대 촛불집회, 10월 13일 신촌 IF2019, 11월 전시 ‘간식행사를 넘어서’</span></div></li>
+<li><div><b>2019년 7월 소셜벤처경연대회 결과를 아시나요? 가대알리는 6월 며칠에 창간했나요?</b></div></li>
+<li><div><b>2019년 10월 오마이뉴스와 맺은 제휴로 기사가 실렸나요?</b></div></li>
+<li><div><b>2020년 1월 사회적경제 매거진에 대학알리 이야기가 실렸나요? 실렸다면 매거진 이름을 알려 주세요.</b></div></li>
+<li><div><b>2019년 5월 단국대 대자보를 다룬 대학알리 기사가 나갔나요?</b></div></li>
+<li><div><b>2019년 9월 10일 대학알리 기자 토론회는 예정대로 열렸나요?</b></div></li>
+<li><div><b>2019년 10월에 시작한 학생식당 비건 메뉴 활동은 어떻게 끝났나요?</b></div></li>
+</ol>
+
+<h2 id="y20">2020~2021년의 활동</h2>
+<ol class="todo">
+<li><div><b>2020년 4월 7일 유니브페미 항의서한 취재는 기사로 나갔나요? 4월 8일 대학생·정당 긴급 간담회에는 취재로 가셨나요?</b></div></li>
+<li><div><b>2020년 6월 민언련 대학언론강좌에서 강의도 하셨나요? 7월 9일 공모전 심사는 어느 공모전이었나요?</b></div></li>
+<li><div><b>2020년 8월 기고 ‘활동가의 노션폴리오 만들기’는 어디에 실렸나요?</b></div></li>
+<li><div><b>2020년에 각각 무슨 일이었나요?</b><span>10월 22일 혜화 모임, 12월 4일 제로웨이스트 촬영, 12월 9일 배달앱 배리어프리 제안, 미디어눈 ‘창작자의 방’</span></div></li>
+<li><div><b>대학언론 아카이브의 새 주소가 있나요?</b></div></li>
+<li><div><b>2021년 1월 AIESEC 포럼에서는 누가 발표했나요?</b></div></li>
+<li><div><b>2021년에 각각 무슨 일이었나요?</b><span>2월 25일 보라색 배경 촬영, 3월 9일 서재 인터뷰, 5월 28일 전시, 7월 19일 전주 방문, 8월 23일 ‘사진 기초’ 강의, 9월 16일 삼각지 인터뷰 촬영, 11월 11일 단국대 졸업전시, 12월 9일 수습기자 교육</span></div></li>
+<li><div><b>2021년 3월 25일 대학언론인 아카데미 박상규 대표 강연을 직접 여셨나요?</b></div></li>
+<li><div><b>유니브엑스포 서울 온라인 전시가 공개된 날짜와 카카오 100UP 기고 주소를 아시나요?</b></div></li>
+<li><div><b>2021년 12월 2일 홍익대 피케팅에는 함께하셨나요, 취재하셨나요?</b></div></li>
+<li><div><b>2021년 12월 30일 청년정책 보고 행사에서 직접 발표하셨나요? 2030 학생자치 컨퍼런스에도 함께하셨나요?</b></div></li>
+</ol>
+
+<h2 id="y22">2022~2023년의 활동</h2>
+<ol class="todo">
+<li><div><b>2022년 5월 10일 차별금지법 문화제에서 어떤 발언을 하셨나요?</b></div></li>
+<li><div><b>2022년 5월 4일 한국교육개발원 포럼과 6월 10일 6·10민주항쟁 기념식에는 어떤 자격으로 가셨나요?</b></div></li>
+<li><div><b>쿠키뉴스 청년기자단 3기는 언제 마쳤나요?</b></div></li>
+<li><div><b>2022년 대학기자상 특별상에 응모한 결과는 어땠나요?</b></div></li>
+<li><div><b>2022년 8월 이은주 의원실의 노란봉투법 편지와 봉투, 홍보 이미지를 직접 만드셨나요?</b></div></li>
+<li><div><b>2023년 7월 3일 ‘성범죄 예방 및 피해자 돌봄’ 국회 토론회는 예정대로 열렸나요?</b></div></li>
+<li><div><b>다큐멘터리 〈대학언론〉의 공개 주소가 있나요? 2022년 2월 EBS 다큐프라임은 방송됐나요?</b></div></li>
+<li><div><b>2022년 7월 20일 니트인베스트먼트 성과공유회에서 직접 발표하셨나요?</b></div></li>
+<li><div><b>의정보고서 7·8월호는 혼자 편집하셨나요?</b></div></li>
+<li><div><b>2022년에 각각 어떤 자리였나요?</b><span>8월 18일 국회 앞 농성, 8월 27일 서울동물권행진(기사로 나갔는지), 9월 17일 청년의 날 박람회(취재였는지), 9월 24일 대학알리 인터뷰 부스, 10월 10일 극한 인테리어 대회</span></div></li>
+<li><div><b>북저널리즘 만화 광고는 언제 실렸고 누가 그렸나요?</b><span><a href="v12/news/2023-02-d984da/">지금 실린 글</a></span></div></li>
+<li><div><b>2023년 SBS ‘따뜻한 나눔의 온도’는 언제 방송됐나요?</b></div></li>
+<li><div><b>2023년 9월 23일 청계천 사진 실습 강의는 어디에서 열었나요?</b></div></li>
+<li><div><b>2023년 11월 20일 ‘청년 연구활동가들이 만드는 의제 공론장’과 8월 25일 청년 현실 소통 간담회에는 어떤 역할로 가셨나요?</b></div></li>
+<li><div><b>청년아고라 2~6회도 맡으셨나요?</b></div></li>
+</ol>
+
+<h2 id="y24">2024~2025년의 활동</h2>
+<ol class="todo">
+<li><div><b>2024년 6월 13일 한국언론진흥재단 343기 교육은 2023년 7월 교육과 다른 것인가요?</b></div></li>
+<li><div><b>2024년 6월 28일 빠띠 시민회의에서 어떤 일을 맡으셨나요? 8월 8일 참관한 총회는 어느 단체였나요?</b></div></li>
+<li><div><b>2024년 8월 17~18일과 9월 28일 클럽FF에서 찍은 밴드와 공연 이름은 무엇인가요?</b></div></li>
+<li><div><b>2024년 11월 3일 대학언론 다큐멘터리의 제목과 주소를 아시나요?</b></div></li>
+<li><div><b>‘나홀로 맞는 죽음’ 대화모임은 며칠이었나요?</b></div></li>
+<li><div><b>2025년 7월 공익활동 사진전에는 어떤 사진을 내셨나요?</b></div></li>
+<li><div><b>함께살롱 시즌1 진행에 함께하셨나요?</b></div></li>
+<li><div><b>2025년 11월 4일 통일부 행사에는 어떤 계기로 가셨나요? 8월 2~3일에 보신 전시 이름은 무엇인가요?</b></div></li>
+<li><div><b>2025년 12월 13일 무연고 사망자 추모제는 어디에서 열었나요?</b></div></li>
+</ol>
+
+<h2 id="y26">2026년의 활동</h2>
+<ol class="todo">
+<li><div><b>각각 어떤 자리였나요?</b><span>2월 5일 서울대저널 방문, 2월 20일과 6월 5일 참여연대 방문, 4월 6일 기본소득당 간담회, 8월 23일 심사, 12월 5일 외대교지 응원</span></div></li>
+<li><div><b>5월 2일 이태석리더십스쿨 행사에는 취재로 가셨나요, 촬영으로 가셨나요?</b></div></li>
+<li><div><b>12·3 사진 공모전과 시사IN 사진 공모에 응모한 결과가 있나요?</b></div></li>
+<li><div><b>4월 28일 총원우회 글은 어디에 실렸나요? 6월에 신청하신 국민생각함 공모 두 건의 결과는 어땠나요?</b></div></li>
+<li><div><b>11월 슬로우뉴스 주거권 인터뷰는 기사로 나왔나요? 나왔다면 주소를 알려 주세요.</b></div></li>
+<li><div><b>충북대 간담회는 11월 11일 한 번이었나요?</b></div></li>
+<li><div><b>대언넷 의견글 「대학언론의 종속과 ‘미디어워싱’을 경계하며」의 주소를 알려 주세요.</b></div></li>
+</ol>
+
+<h2 id="press">언론보도와 사랑과 평화</h2>
+<ol class="todo">
+<li><div><b>기사 제목과 링크를 아시나요?</b><span>2020년 3월 2일 시사IN, 7월 4일 서울대 대학신문, 12월 서강학보, 2022년 3월 2일 한신학보 590호</span></div></li>
+<li><div><b>제1회 대학알리 기자상 수상작 가운데 태국 편의 주소를 아시나요?</b></div></li>
+<li><div><b>2008년에 만드신 에프킬라는 무엇으로 만들었고 효과가 있었나요?</b></div></li>
+<li><div><b>네모난 안경을 쓴 2015년 무렵 사진이 있나요?</b></div></li>
+</ol>
+
+<h2 id="found">취재 자료는 있는데 기사를 찾지 못한 것</h2>
+<p>기사로 나갔다면 주소만, 나가지 않았다면 ‘안 나감’이라고만 답해 주세요.</p>
+<ol class="todo">
+<li><div><b>2023년 6월 19일 국회 청소년 마약 예방 토론회와 8월 14일 국회 해외 청년 마약 토론회</b></div></li>
+<li><div><b>2024년 9월 13일 금강펜테리움 IX센터 현장</b></div></li>
+<li><div><b>2024년 9월 30일 이태원참사 관련 기자회견</b></div></li>
+<li><div><b>2024년 11월 고투몰 상인 취재</b></div></li>
+<li><div><b>2024년 12월 25일 크리스마스 상권 취재</b></div></li>
+<li><div><b>2025년 3월 17일 헌법재판소 앞 농성 영상</b></div></li>
+<li><div><b>2025년 4월 28일 과천 중앙선거관리위원회 앞 집회</b></div></li>
+<li><div><b>2025년 7월 4일 구로구청장 인터뷰</b><span><a href="https://www.newstomato.com/ReadNews.aspx?no=1268722">기사</a>에는 다른 기자 두 분의 이름만 있습니다. 사진만 찍으셨는지 알려 주세요.</span></div></li>
+<li><div><b>2025년 4월 전성수 서초구청장 인터뷰가 실린 날짜</b></div></li>
+</ol>
+
+<h2 id="look">소식 둘러보기</h2>
+<p><a href="v12/news/">소식</a>을 연도별로 둘러보시고 틀린 것만 제목과 함께 알려 주세요. 새로 보이는 소식은 <a href="changes-v11.html#news">이번에 바뀐 것</a>에 모아 두었습니다.</p>
+
+<p class="foot"><a href="./">← 11차 시안 안내 첫 쪽</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 12차 시안</title>
+<link rel="icon" href="v12/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.f8db9cdf16.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 8px 0 14px; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); display: flex; align-items: center; height: 44px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.pages a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; line-height: 1.35; font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); margin-top: 4px; }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ul.dots li:has(a) { margin: 4px 0; }
+ul.dots li:has(a)::before { top: 21px; }
+ul.dots a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin: 2px 0; }
+ul.dots a:focus-visible { outline-offset: 1px; }
+ol.qs { counter-reset: q; }
+ol.qs li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="w">
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="4" fill="#faf9f6"/><g fill="none" stroke="#1f2023" stroke-width="6"><path d="M12 11H26 M6 23H32 M20 23Q20 41 7 52 M17 36L30 52 M36 11H58 M47 11Q47 21 37 28 M46 18L57 28 M36 39H55V56"/></g></svg>
+<h1>차종관 사이트 12차 시안</h1>
+<p class="lead">보내 주신 답과 피드백을 반영했습니다. 하실 일은 ‘답해 주실 것’⁠과 ‘준비해 주실 것’⁠에 있습니다.</p>
+
+<h2>읽으실 쪽</h2>
+<ol class="pages">
+<li><div><a href="v12/">12차 시안</a><span>스토리(첫 쪽)부터 사이트 전체를 보실 수 있습니다</span></div></li>
+<li><div><a href="reply-v12.html">물어보신 것의 답</a><span>2020년과 2021년에 있던 일, 그 밖에 찾은 것, 적어 주신 것과 자료가 다른 것</span></div></li>
+<li><div><a href="changes-v12.html">이번에 바뀐 것</a><span>피드백을 어떻게 반영했는지, 더한 소식, 반영하지 못한 것</span></div></li>
+<li><div><a href="answer-v12.html">답해 주실 것</a><span>질문 10가지</span></div></li>
+<li><div><a href="prepare-v12.html">준비해 주실 것</a><span>보내 주실 것 6가지, 외주용역 목록 확인, 나중에 할 것 7가지</span></div></li>
+<li><div><a href="v12/admin/">관리자 페이지 체험판</a><span>고친 내용은 이 브라우저에만 남습니다</span></div></li>
+</ol>
+
+<h2>의견 주실 때</h2>
+<ul class="dots">
+<li>‘답해 주실 것’⁠은 “3번, 올려도 됨”⁠처럼 번호와 답만 적어 주시면 됩니다.</li>
+<li>휴대폰과 컴퓨터에서 배치가 다릅니다. 둘 다 봐 주시면 좋습니다.</li>
+</ul>
+
+<h2>사용한 토큰과 금액</h2>
+<p>금액은 쓴 토큰을 각 서비스의 API 정가로 환산한 값입니다.</p>
+<!--COST:START-->
+<table class="cost">
+<thead><tr><th scope="col">도구</th><th scope="col">토큰</th><th scope="col">금액</th></tr></thead>
+<tbody>
+<tr><th scope="row">Claude Code</th><td>37억 5,096만</td><td>2,223달러</td></tr>
+<tr><th scope="row">Codex</th><td>5억 8,565만</td><td>411달러</td></tr>
+<tr><th scope="row">agy</th><td>9억 2,960만</td><td>383달러</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">합계</th><td>52억 6,621만</td><td>3,017달러<small>약 401만 원</small></td></tr></tfoot>
+</table>
+<!--COST:END-->
+
+<h2>이전 자료</h2>
+<ul class="dots">
+<li>11차: <a href="reply-v11.html">물어보신 것의 답</a> ·&nbsp;<a href="changes-v11.html">바뀐 것</a> ·&nbsp;<a href="prepare-v11.html">준비해 주실 것</a> ·&nbsp;<a href="answer-v11.html">답해 주실 것</a></li>
+<li>10차: <a href="changes-v10.html">바뀐 것</a> · <a href="prepare-v10.html">준비해 주실 것</a> · <a href="answer-v10.html">답해 주실 것</a></li>
+<li>9차: <a href="changes-v9.html">바뀐 것</a> · <a href="prepare-v9.html">준비해 주실 것</a> · <a href="answer-v9.html">답해 주실 것</a></li>
+<li>8차: <a href="changes-v8.html">바뀐 것</a> · <a href="prepare-v8.html">준비해 주실 것</a> · <a href="answer-v8.html">답해 주실 것</a></li>
+<li><a href="favicon-1.html">파비콘 1차 후보</a>(3번으로 정함)</li>
+<li><a href="pairs.html">그때 남긴 말 짝 확인표(5차)</a></li>
+<li><a href="plan.html">사이트 기획안</a></li>
+</ul>
+<p class="foot">검색에 나오지 않게 해 둔 시안입니다. 글꼴: 원티드 산스(SIL OFL 1.1).</p>
+</main>
+</body>
+</html>

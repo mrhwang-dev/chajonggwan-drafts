@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>차종관 · 시안 B 대자보 벽</title>
+<meta name="claude:search" content="개인 홈페이지 디자인 시안입니다. 시멘트 벽에 손글씨 대자보와 손팻말, 테이프로 붙인 사진이 붙은 모습으로 홈, 사진 현장, 후원과 성과보고 달력, 연락 쪽을 보여 줍니다. 연락 쪽은 전단지 아래 뜯어 가는 쪽지 모양입니다. 캠퍼스 게시판, 대자보 벽을 닮았습니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#bdbbb4,#262624);--wall2:light-dark(#b3b1a9,#20201e);--paper:light-dark(#fdfdfb,#e8e7e2);--ink:#161616;--red:#c8231b;--tape:light-dark(rgba(244,240,226,.78),rgba(214,208,190,.55));--box:rgba(196,160,98,.72);--chrome:light-dark(#161616,#ecebe6);--shadow:light-dark(rgba(40,38,30,.38),rgba(0,0,0,.7));
+ --brush:"HanSeokbong",cursive;--board:"SeoulAlrim",sans-serif;--print:"MaruBuri",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;color:var(--chrome);font:16px/1.65 "Pretendard Variable",Pretendard,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;padding-bottom:96px;
+ background-color:var(--wall);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(180deg,transparent 0 238px,var(--wall2) 238px 241px)}
+:root[data-theme=dark] body{background-image:radial-gradient(1100px 700px at 12% -10%,rgba(255,236,190,.16),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(180deg,transparent 0 238px,var(--wall2) 238px 241px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-image:radial-gradient(1100px 700px at 12% -10%,rgba(255,236,190,.16),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(180deg,transparent 0 238px,var(--wall2) 238px 241px)}}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--red)}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:#fff}
+h1,h2,h3{margin:0;line-height:1.1}
+.hide{display:none!important}
+.nw{white-space:nowrap}
+.brush{font-family:var(--brush);font-weight:400;letter-spacing:0}
+/* 종이와 테이프 */
+.daeja,.sheet,.poster,.clip,.fly,.flyer,.print,.calsheet,.pad,.notice,.label{position:relative;background:var(--paper);color:var(--ink);transform:rotate(var(--r,0deg));box-shadow:0 1px 1px rgba(0,0,0,.12),0 10px 22px -12px var(--shadow)}
+.tp{position:absolute;top:-11px;left:18px;width:86px;height:24px;background:var(--tape);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08);z-index:2;
+ -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent calc(100% - 2px)),repeating-linear-gradient(180deg,#000 0 3px,transparent 3px 4px);mask-composite:add}
+.tp.r{left:auto;right:18px;transform:rotate(5deg)}
+.tp.b{top:auto;bottom:-11px;transform:rotate(3deg)}
+.tp.br{top:auto;bottom:-11px;left:auto;right:22px;transform:rotate(-6deg);background:var(--box)}
+.tp.s{width:60px;height:20px;left:50%;margin-left:-30px;transform:rotate(-2deg)}
+/* 빨간 매직 */
+.mk{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C40 3 80 8 120 5 S180 4 198 6' fill='none' stroke='%23c8231b' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% .42em no-repeat;padding-bottom:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ring{position:relative;display:inline-block;z-index:0;padding:0 .3em}
+.mis .ring{margin-left:.2em}.mis .ring::after{inset:-.36em -.5em -.3em -.4em}
+.ring::after{content:"";position:absolute;inset:-.36em -.55em -.3em -.75em;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M30 8 C80 -2 170 2 192 22 C206 40 150 56 90 55 C30 54 2 44 6 28 C9 14 40 6 70 5' fill='none' stroke='%23c8231b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+/* 머리: 테이프 띠 */
+header.top{position:sticky;top:0;z-index:20;padding:10px max(3vw,14px) 0}
+.strip{display:flex;align-items:center;gap:14px;background:var(--tape);backdrop-filter:blur(3px);color:#161616;min-height:56px;padding:4px 10px 4px 16px;box-shadow:0 6px 14px -10px var(--shadow);transform:rotate(-.25deg)}
+.brand{font-family:var(--brush);font-size:25px;text-decoration:none;line-height:1;flex:none}
+nav.mn{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.mn a{flex:none;text-decoration:none;padding:10px 11px;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.mn a[aria-current=page]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C40 3 80 8 120 5 S180 4 198 6' fill='none' stroke='%23c8231b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 50% 78%/80% 8px no-repeat}
+.placard{font-family:var(--board);font-weight:400;background:#fff;color:var(--ink);border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transform:rotate(var(--r,-2deg));box-shadow:0 1px 1px rgba(0,0,0,.15),0 10px 18px -10px var(--shadow);line-height:1}
+.hire{flex:none;min-height:46px;padding:0 16px;font-size:18px;--r:2deg;border-bottom:5px solid var(--red)}
+@media(max-width:820px){.strip{flex-wrap:wrap;gap:4px 6px;padding:8px 10px}nav.mn{order:3;flex-basis:100%;flex-wrap:wrap;overflow:visible;gap:0}nav.mn a{padding:6px 8px;font-size:14.5px;min-height:40px}.hire{margin-left:auto}}
+/* 아래 손팻말 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:14px;padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.dock a{pointer-events:auto;min-height:54px;padding:0 24px;font-size:22px}
+.dock .dgive{background:var(--red);color:#fff;--r:-3deg}
+.dock .drep{--r:2.5deg;border-bottom:5px solid var(--ink)}
+.dock a::after{content:"";position:absolute;left:50%;bottom:-18px;width:10px;height:18px;margin-left:-5px;background:#9a7a4f;border-radius:0 0 2px 2px}
+.dock a{position:relative}
+/* 벽 구획 */
+.wall{max-width:1280px;margin:0 auto;padding:clamp(34px,5vw,70px) max(4vw,16px)}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+.label{display:inline-block;font-family:var(--brush);font-weight:400;font-size:clamp(24px,3vw,36px);padding:8px 20px 6px;margin-bottom:26px;background:var(--tape);box-shadow:none}
+.row .label{margin-bottom:0}
+.label.big{font-size:clamp(28px,3.9vw,48px)}
+.note{margin:0;color:var(--chrome);font-weight:600}
+.note a{text-decoration-thickness:2px}
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-top:clamp(26px,4vw,56px)}
+.daeja{padding:clamp(26px,4vw,56px) clamp(22px,4vw,58px) clamp(22px,3vw,40px);min-height:min(72vh,680px);display:flex;flex-direction:column}
+.daeja h1{font-size:clamp(38px,6vw,80px);line-height:1.12;margin-bottom:.35em}
+.daeja .mis{font-family:var(--print);font-size:clamp(18px,1.75vw,22px);line-height:1.95;font-weight:700;max-width:30em;margin:0}
+.sign{margin:auto 0 0;padding-top:24px;text-align:right;font-size:30px;color:var(--red)}
+.side{display:grid;gap:26px;justify-items:center;padding-top:10px}
+.print{padding:10px 10px 12px}
+.print img{width:100%;object-fit:cover}
+.hero .print img{aspect-ratio:4/5}
+.print figcaption{font-size:13px;color:#4a4a48;margin-top:8px;line-height:1.45}
+.placard.big{flex-direction:column;padding:18px 26px 16px;gap:6px;border-bottom:6px solid var(--red)}
+.placard.big span{font-size:20px}.placard.big b{font-size:clamp(44px,5vw,64px);font-weight:400}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.daeja{min-height:0}.side{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}}
+@media(max-width:480px){.side{grid-template-columns:minmax(0,1fr)}}
+/* 지금 하는 일: 인쇄물 */
+.nowgrid{columns:3 260px;column-gap:26px}
+.sheet{break-inside:avoid;margin:0 0 30px;padding:24px 22px 18px;display:block}
+.sheet h3{font-family:var(--brush);font-weight:400;font-size:24px;color:var(--red);margin-bottom:8px}
+.sheet ul,.sheet ol{margin:0;padding-left:1.1em;font-family:var(--print);font-weight:700;line-height:1.75}
+.sheet li{margin:.25em 0}
+.sheet.intro p{margin:0;font-family:var(--print);font-weight:800;font-size:19px;line-height:1.85}
+.sheet.s1{padding-top:30px}.sheet.s2{padding-bottom:26px}
+/* 스토리라인: 옆으로 붙은 대자보 */
+.board{display:flex;align-items:flex-start;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px max(4vw,16px) 34px 8px;margin-right:calc(min(0px,640px - 50vw) - max(4vw,16px));scroll-padding-left:8px;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
+.poster{flex:0 0 min(420px,84vw);scroll-snap-align:start;margin-right:-14px;padding:30px 28px 24px;font-family:var(--print);font-weight:700;line-height:1.85}
+.poster:nth-child(even){margin-top:26px}
+.poster .yr{font-family:var(--board);font-weight:400;font-size:46px;line-height:1;color:var(--red);margin:0}
+.poster .lb{font-family:var(--brush);font-size:21px;margin:4px 0 12px;line-height:1.1}
+.poster .p1{font-size:17px;margin:0 0 .8em}
+.poster details p{font-size:16px;margin:0 0 .8em}
+.poster summary,.poster .next{font-family:"Pretendard Variable",sans-serif;font-weight:800;color:var(--red);min-height:44px;display:inline-flex;align-items:center;cursor:pointer;list-style:none;text-decoration:none}
+.poster summary::-webkit-details-marker{display:none}
+.poster .next{margin-top:6px}
+.poster .hd{min-height:172px;padding-right:46%}
+.snap{position:absolute;top:18px;right:-16px;width:44%;margin:0;padding:6px 6px 8px;background:#fff;transform:rotate(var(--r));box-shadow:0 8px 14px -8px var(--shadow);z-index:1}
+.snap img{aspect-ratio:1;object-fit:cover;width:100%}
+.boardnav{display:flex;gap:10px;justify-content:flex-end}
+.boardnav button,.calh button{min-width:48px;min-height:48px;background:var(--paper);color:var(--ink);border:0;display:inline-grid;place-items:center;box-shadow:0 6px 12px -8px var(--shadow)}
+.boardnav button:hover,.calh button:hover{color:var(--red)}
+.ar{display:inline-block;vertical-align:middle;flex:none}
+.poster .next .ar{margin-left:6px}
+.slip{position:absolute;right:14px;bottom:-12px;z-index:2;background:#f6f1df;color:#3a3a38;font:700 12px/1 "Pretendard Variable",sans-serif;padding:7px 10px 6px;text-decoration:none;transform:rotate(var(--r));box-shadow:0 4px 8px -5px var(--shadow)}
+.slip:hover{color:var(--red)}
+.closing{font-size:clamp(40px,5.4vw,72px);text-align:center;margin:36px 0 0;color:var(--chrome)}
+@media(max-width:700px){.board{padding:22px 16px 30px 4px}.poster{flex:0 0 84vw;margin-right:-10px;padding:26px 22px 22px}.poster:nth-child(even){margin-top:14px}.poster .yr{font-size:36px}.poster .hd{min-height:146px}.snap{right:8px;width:40%}}
+/* 언론보도·소식 */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.clips{display:flex;flex-wrap:wrap;gap:22px 18px}
+.clip{display:block;text-decoration:none;padding:20px 18px 14px;flex:1 1 220px;max-width:100%;font-family:var(--print)}
+.clip b{display:block;font-size:17px;line-height:1.45;font-weight:800}
+.clip span{display:block;font:13px/1.4 "Pretendard Variable",sans-serif;color:#5a5a58;margin-top:8px}
+.clip:hover{transform:rotate(0) translateY(-3px)}
+.flyers{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:16px}
+.fly{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:2px 14px;padding:14px 16px}
+.fly .d{font-family:var(--board);font-size:19px;color:var(--red);grid-row:span 2}
+.fly .k{font-size:13px;color:#5a5a58}
+.fly .t{font-family:var(--print);font-weight:800;line-height:1.5}
+.fly a{text-decoration:none}.fly a:hover{text-decoration:underline}
+@media(max-width:480px){.fly{grid-template-columns:minmax(0,1fr)}.fly .d{grid-row:auto}}
+.stub{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;background:var(--paper);color:var(--ink);border:0;font-weight:800;text-decoration:none;box-shadow:0 8px 14px -10px var(--shadow);transform:rotate(-1deg)}
+/* 전단지 + 뜯는 쪽지 */
+.flyer{padding:clamp(26px,4vw,48px) clamp(20px,4vw,48px) 0;max-width:920px;margin:0 auto;text-align:center}
+.flyer h1,.flyer h2{font-size:clamp(25px,3.3vw,42px);line-height:1.25;max-width:16em;margin:0 auto}
+.flyer .mail{font-family:var(--board);font-size:clamp(26px,4.2vw,46px);margin:.5em 0 .6em;overflow-wrap:anywhere}
+.tabs{display:flex;border-top:2px dashed #8a8a86;margin:18px calc(-1 * clamp(20px,4vw,48px)) 0}
+.tab{flex:1 1 0;min-height:150px;border:0;border-right:2px dashed #b4b4b0;background:var(--paper);color:var(--ink);padding:10px 0;display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.tab:last-child{border-right:0}
+.tab span{writing-mode:vertical-rl;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.tab.torn{transform:translateY(40px) rotate(8deg);opacity:0;pointer-events:none}
+@media(max-width:560px){.tab:nth-child(n+6){display:none}}
+.flyer.big{max-width:980px;padding-top:56px}
+.flyer .me{position:absolute;right:-18px;top:-26px;width:min(150px,28vw);padding:6px 6px 8px}
+.flyer .me img{aspect-ratio:1;object-fit:cover}
+.flyer.big h1{max-width:15em;padding:0 min(120px,14vw)}
+@media(max-width:700px){.flyer .me{position:relative;right:auto;top:auto;margin:0 auto 18px;width:150px}.flyer.big{padding-top:30px}.flyer.big h1{padding:0}}
+.snsl{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0;margin:0 0 8px}
+.snsl a{display:inline-flex;min-height:44px;align-items:center;padding:0 14px;background:var(--tape);font-weight:700;text-decoration:none}
+/* 사진 */
+.notice{margin:0;padding:14px 18px;font-weight:800;border:3px solid var(--red)}
+.gear{max-width:640px;font-size:14px}
+.salon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;margin-top:10px;align-items:start}
+.site{display:block;text-decoration:none;transition:transform .25s}
+.site:first-child{grid-column:span 2;grid-row:span 2;align-self:stretch;display:flex;flex-direction:column}
+.site:first-child img{flex:1 1 0;min-height:260px;aspect-ratio:auto;object-fit:cover}
+.salon .gear{grid-column:span 2;max-width:none;align-self:start}
+@media(max-width:860px){.salon{grid-template-columns:repeat(2,minmax(0,1fr))}.salon .gear{grid-column:1/-1}}
+@media(max-width:560px){.salon{grid-template-columns:minmax(0,1fr)}.site:first-child{grid-column:auto;grid-row:auto}.site:first-child img{flex:none;aspect-ratio:4/3;min-height:0}}
+.site:hover{transform:rotate(0) scale(1.02)}
+.site img{aspect-ratio:4/3}
+.site .cap{display:block;padding:10px 4px 2px}
+.site .cap b{display:block;font-family:var(--brush);font-weight:400;font-size:22px;line-height:1.2}
+.site .cap span{font-size:13px;color:#5a5a58}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.34fr);gap:26px;align-items:start}
+.gal .main img{max-height:76vh;object-fit:contain;background:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.th{border:0;padding:6px 6px 8px}
+.th img{aspect-ratio:1;object-fit:cover}
+.th[aria-pressed=true]{outline:4px solid var(--red);outline-offset:2px}
+.capt{max-width:720px;margin-top:28px}.capt p{margin:0;font-family:var(--print);font-weight:700}
+@media(max-width:860px){.gal{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}}
+/* 후원 */
+.gv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.gv .daeja{min-height:0}
+.gv .daeja h1{font-size:clamp(36px,5vw,68px)}
+.gv p{font-family:var(--print);font-weight:700;line-height:1.85}
+.gv .daeja .mis{margin-bottom:26px}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:8px 0 28px;padding:18px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.acct>span{font-weight:800;flex-basis:100%}
+.acct b small{font-size:.55em;margin-right:.3em}
+.acct b{font-family:var(--board);font-weight:400;font-size:clamp(26px,3.4vw,40px)}
+@media(max-width:480px){.acct b.ring{padding:.15em .75em .15em 1em}.acct b.ring::after{inset:-.3em -.35em -.3em -.2em}}
+.placard.sm{min-height:46px;padding:0 16px;font-size:18px;border-bottom:4px solid var(--red);--r:-2deg}
+.h{font-size:27px;color:var(--red);margin:18px 0 8px}
+.use ol{list-style:none;padding:0;counter-reset:u}
+.use li{counter-increment:u;display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:10px;font-size:22px;font-weight:800;padding:12px 0;border-bottom:2px dashed #c6c6c2}
+.use li::before{content:counter(u);font-family:var(--board);color:var(--red);font-size:30px;line-height:.9}
+@media(max-width:860px){.gv{grid-template-columns:minmax(0,1fr)}}
+/* 성과보고 달력 */
+.rep{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.rep{grid-template-columns:minmax(0,1fr)}}
+.calsheet{padding:24px 20px}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calh b{font-family:var(--board);font-weight:400;font-size:28px}
+.calh button{box-shadow:none;background:#f1f0ec}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:2px solid var(--ink);border-left:1px solid #cfcfca}
+.wd{font-size:12px;font-weight:800;text-align:center;padding:6px 0;border-right:1px solid #cfcfca;border-bottom:1px solid #cfcfca}
+.wd:first-child{color:var(--red)}
+.day{aspect-ratio:1/.9;border-right:1px solid #cfcfca;border-bottom:1px solid #cfcfca;padding:4px 6px;font-family:var(--board);font-size:16px;position:relative}
+.day.e{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,0,0,.04) 6px 7px)}
+.day:not(.has):not(.e)::before{content:"";position:absolute;right:10%;bottom:16%;width:46%;height:9px;background:rgba(214,206,182,.5);transform:rotate(-5deg);clip-path:polygon(0 18%,9% 0,22% 22%,37% 4%,52% 20%,68% 2%,83% 24%,100% 8%,100% 86%,88% 100%,71% 80%,55% 98%,40% 78%,24% 96%,10% 76%,0 92%)}
+.day:nth-child(3n):not(.has):not(.e)::before{transform:rotate(4deg);right:auto;left:12%;bottom:22%}
+.day:nth-child(5n+1):not(.has):not(.e)::before{display:none}
+.day.has::after{content:"";position:absolute;left:0;top:0;width:2.5em;height:2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M22 14 C52 2 92 12 94 46 C96 80 60 96 34 90 C10 84 2 58 8 36 C12 22 30 10 52 9' fill='none' stroke='%23c8231b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.pad{padding:24px 22px 18px;background-image:repeating-linear-gradient(transparent 0 33px,#d8e3ee 33px 34px);background-color:var(--paper)}
+.pad h3{font-family:var(--brush);font-weight:400;font-size:25px;color:var(--red);margin-bottom:8px}
+.pad ul{list-style:none;margin:0;padding:0}
+.pad li{padding:8px 0;line-height:1.5}
+.pad li .d{font-family:var(--board);color:var(--red);margin-right:8px}
+.pad li small{display:block;color:#5a5a58}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) rotate(-1deg);background:var(--paper);color:var(--ink);padding:12px 18px;font-weight:800;z-index:40;box-shadow:0 10px 20px -10px var(--shadow);max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+footer.ft{max-width:1280px;margin:0 auto;padding:20px max(4vw,16px) 40px;font-size:14px;color:var(--chrome)}
+</style>
+<style>
+@font-face{font-family:"HanSeokbong";src:url(fonts/hanseokbong.dea6ea5ff3.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"SeoulAlrim";src:url(fonts/alrim.8452f14885.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"MaruBuri";src:url(fonts/maru.1104ebdeba.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"MaruBuri";src:url(fonts/maruBold.775417af16.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Pretendard Variable";src:url(fonts/pretendard.ed492d89b7.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+</head>
+<body>
+<header class="top"><div class="strip"><a class="brand" href="#home">차종관</a>
+<nav class="mn" aria-label="주 메뉴"><a href="#home" data-r="home">홈</a><a href="#photo" data-r="photo">포트폴리오</a><a href="#" data-r="" data-later>소식</a><a href="#" data-r="" data-later>사랑과평화</a><a href="#" data-r="" data-later>커리어 플랜</a><a href="#contact" data-r="contact">연락</a></nav>
+<button class="placard hire" data-later>외주용역 의뢰</button></div></header>
+<main id="main"><section data-v="home">
+<div class="wall hero">
+ <article class="daeja" style="--r:-.6deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><i class="tp b" aria-hidden="true"></i><i class="tp br" aria-hidden="true"></i>
+  <h1 class="brush">‘나 그런 곳을 꿈꾸네’</h1>
+  <p class="mis">제 미션은 <span class="mk">시민들이 문제를 인식할 수 있는 공론장을 조성</span>하고, <span class="mk">문제 해결을 위한 지속가능한 모델을 시민 연대를 통해 만드는 것</span>입니다. <span class="ring">판을 까는 사람</span>으로 살며 세상을 작은 희망들이 살아있는 곳, 누구도 포기하지 않는 곳, 사랑할 수 있고 살아가고 싶은 곳으로 만드는 것이 비전입니다.</p>
+  <p class="sign brush">차종관</p>
+ </article>
+ <div class="side">
+  <figure class="print" style="--r:1.6deg"><i class="tp " aria-hidden="true"></i><img src="img/hero-m.webp" srcset="img/hero-m.webp 900w, img/hero.webp 2000w" sizes="(max-width: 860px) 100vw, 36vw" alt="밤거리에서 휴대폰 불빛을 든 대학생들의 행진" fetchpriority="high"><figcaption>「행진이 끝나고 난 뒤」 제9회 송건호 대학사진상 전시작 · 2022.5</figcaption></figure>
+  <p class="placard big" style="--r:-2.5deg"><span>공익 저널리스트</span><b>차종관</b></p>
+ </div>
+</div>
+<div class="wall">
+ <h2 class="label" style="--r:-1deg">현재 하고 있는 것</h2>
+ <div class="nowgrid"><div class="sheet intro" style="--r:.5deg"><i class="tp " aria-hidden="true"></i><p>공익 저널리스트 차종관입니다. 시민사회·사회연대경제·임팩트생태계 등을 출입하며 사회변화를 기록합니다. 대학언론의 위기, 주체적인 죽음 설계 등 사회문제 해결에 나서는 활동가이기도 합니다. 대학원에서는 당사자언론 등을 연구합니다. 대학 내 언론자유 및 민주주의, 지속가능한 시민공익활동 등 정책 제안에 나섭니다. 출강과 기록으로 밥벌이를 하고 있습니다.</p></div><div class="sheet s0" style="--r:-0.9deg"><i class="tp " aria-hidden="true"></i><h3>본업</h3><ul><li>의정활동 촬영 및 홍보</li></ul></div><div class="sheet s1" style="--r:-0.45deg"><i class="tp r" aria-hidden="true"></i><h3>부업</h3><ul><li>촬영 및 원고 작성</li><li>대학언론 수습기자 교육 및 청소년 진로 강연</li></ul></div><div class="sheet s2" style="--r:0deg"><i class="tp " aria-hidden="true"></i><h3>공익활동 주도</h3><ul><li>사각지대 공익활동가의 자생력을 확보하는 &lt;⁠틈새꽃⁠&gt; 운영</li><li>공익저널 취재 및 ‘N호 틈새꽃’ 연재, ‘정책배틀: 청청’ 제작, ‘당사자언론협의회’ 협력</li><li>대학 내 언론자유와 대학언론의 위기 극복을 위한 &lt;⁠대학언론인 네트워크⁠&gt; 집행</li></ul></div><div class="sheet s0" style="--r:0.45deg"><i class="tp r" aria-hidden="true"></i><h3>공익활동 참여</h3><ul><li>&lt;⁠참여연대⁠&gt;에서 ‘참여사회’를 편집하며 시민사회 여론을 형성</li><li>&lt;⁠Humans of Seoul⁠&gt;에서 시민의 삶이 담긴 진솔한 이미지 촬영</li></ul></div><div class="sheet s1" style="--r:0.9deg"><i class="tp " aria-hidden="true"></i><h3>문화생활</h3><ul><li>&lt;⁠레코더스⁠&gt;에서 사진 촬영</li></ul></div><div class="sheet s2" style="--r:-0.675deg"><i class="tp r" aria-hidden="true"></i><h3>연구</h3><ul><li>당사자언론, 대학언론자유지수, 대학언론의 위기 극복, 시민공익활동의 지속가능성 필요요건</li></ul></div></div>
+</div>
+<div class="wall story">
+ <div class="row"><h2 class="label" style="--r:1deg">스토리라인</h2><p class="note">긴 글은 <a href="https://www.chajonggwan.me/20s" target="_blank" rel="noopener">20대의 서사</a></p></div>
+ <div class="board" tabindex="0" aria-label="스토리라인 대자보, 옆으로 넘겨 보기"><article class="poster" id="story-1" style="--r:0deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i>
+<div class="hd"><p class="yr"><span class="nw">2015</span></p><p class="lb">십시일밥</p></div>
+<figure class="snap" style="--r:-1.7999999999999998deg"><img src="img/story-1.webp" alt="" loading="lazy"><i class="tp s" aria-hidden="true"></i></figure>
+<p class="p1">지난 20대는 공익활동의 연속이었습니다. 그 시작은 2015년 대학 새내기 시절 조직했던 ‘십시일밥’ 단국대학교 지부였습니다. 당시 캠퍼스 내에는 생활비 부족으로 남이 먹다 남긴 식판을 훔쳐 밥을 먹을 만큼 기본권을 위협받는 학우들이 존재했습니다. 안타까운 사연을 접하고 마음속 불씨가 타올라 봉사단체를 만들었습니다.</p><details><summary>이어서 읽기</summary><p>이 문제를 학생들이 공강 시간을 활용해 학생식당에서 배식과 설거지 등 노동력을 제공하고, 그 대가로 받은 식권을 모아 필요한 학우들에게 기부하는 방식으로 해결했습니다. 시험을 치르지 못할 만큼 펑크를 메우며 고군분투한 끝에, 6개월 만에 연간 200여 명의 봉사자가 참여하고 2,000여 장의 식권을 기부하는 성과를 냈습니다.</p><p>내가 속한 사회의 문제를 해결하기 위해 공동체를 조직하고, 성공적인 사업 모델을 만들어 사회문제의 해결에 이르렀다는 것. &quot;내가 말한다고 뭐가 달라지겠어&quot;라는 패배의식을 깨뜨리고 문제를 상대로 승리해보았던 이 작은 경험은 제 인생의 방향을 바꿔놓기에 충분했습니다.</p></details>
+<a class="next" href="#story-2" data-next>다음 대자보 <svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 7.4c7 1.2 15-.2 23 .6M19.5 2.6c2.1 2 3.9 3.7 5.9 5.6-2 1.6-3.9 3.3-5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="slip" href="https://www.chajonggwan.me/20s" target="_blank" rel="noopener" style="--r:3deg">출처 · 20대의 서사</a></article><article class="poster" id="story-2" style="--r:0.4deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i>
+<div class="hd"><p class="yr"><span class="nw">2017–</span><wbr><span class="nw">2022</span></p><p class="lb">대학알리</p></div>
+<figure class="snap" style="--r:-0.6deg"><img src="img/story-2.webp" alt="" loading="lazy"><i class="tp s" aria-hidden="true"></i></figure>
+<p class="p1">이후 대학에 산재하는 문제를 해결하기 위해 공익활동에 나섰습니다. 문제를 알릴 공식적인 창구는 대학언론 뿐입니다. 하지만 &quot;언론출판에 대한 허가나 검열은 인정되지 아니한다&quot;는 헌법 제21조 2항은 대학 담장 안으로 들어오지 못했고, 대학언론인의 35%가 기사를 검열당하고 80%의 대학에 검열 학칙이 존재하는 구조적 한계로 인해 학내 공론장이 제 기능을 못했습니다.</p><details><summary>이어서 읽기</summary><p>대학 내 언론자유를 실현하고 학내 공론장을 회복하여, 학우들이 문제를 인식하도록 도울 필요성을 느꼈습니다. 그래서 대학언론인이 되었습니다. 학교에 소속된 학보사라는 구조적 한계를 탈피하기 위해 대학으로부터 자유로운 편집권을 가진 대학생 당사자언론 &lt;⁠대학알리⁠&gt;를 재창간하고 지속가능성을 모색했습니다.</p><p>출근길 총장을 기습 인터뷰해 업무추진비 내역을 추적하고, 불법 촬영 피해자의 사연을 알리며, 학우들이 사건이 터지면 가장 먼저 찾는 독립 매체로 자리 잡았습니다. 알 권리에 갈증을 느낀 이들이 인프라를 지원받아 쉽고 편하게 자신의 대학에 독립언론 &lt;⁠N대알리⁠&gt;를 창간할 수 있도록 지원했습니다. 이 과정에서 서울시NPO지원센터와 다음세대재단, 사랑의열매의 비영리스타트업 지원을 수주하며 비영리 운영 모델을 실험했습니다.</p></details>
+<a class="next" href="#story-3" data-next>다음 대자보 <svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 7.4c7 1.2 15-.2 23 .6M19.5 2.6c2.1 2 3.9 3.7 5.9 5.6-2 1.6-3.9 3.3-5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="slip" href="https://www.chajonggwan.me/20s" target="_blank" rel="noopener" style="--r:-2.25deg">출처 · 20대의 서사</a></article><article class="poster" id="story-3" style="--r:0.8deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i>
+<div class="hd"><p class="yr"><span class="nw">2020–</span></p><p class="lb">대학언론인 네트워크</p></div>
+<figure class="snap" style="--r:0.6deg"><img src="img/story-3.webp" alt="" loading="lazy"><i class="tp s" aria-hidden="true"></i></figure>
+<p class="p1">하지만 독립언론 창간으로는 전국 모든 대학을 단기간에 변화시킬 수 없었습니다. 수십년간 이어져온 ‘대학언론의 위기’를 지속적으로 완화하기 위해 비영리단체 &lt;⁠대학언론인 네트워크⁠&gt;를 창립했습니다.</p><details><summary>이어서 읽기</summary><p>교육 프로그램인 ‘대학언론인 아카데미’는 8개 기수 동안 누적 1만 명의 수강생을 모객하며 예비 언론인들의 실무 역량을 강화했습니다. 또한 오프라인 공론장인 ‘대학언론인 콘퍼런스’를 총괄하며 전국적인 연대망을 형성했습니다. 대학 내 언론자유 및 민주주의 실현을 위해 ‘대학언론법 제정’과 ‘비민주적 학도호국단 학칙 폐지’ 등 정책 제안과 국회 토론회 개최에 나섰습니다. 이러한 노력은 대선 공약 반영과 교육부의 대응 지침 마련이라는 실질적인 성과로 이어졌습니다.</p></details>
+<a class="next" href="#story-4" data-next>다음 대자보 <svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 7.4c7 1.2 15-.2 23 .6M19.5 2.6c2.1 2 3.9 3.7 5.9 5.6-2 1.6-3.9 3.3-5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="slip" href="https://www.chajonggwan.me/20s" target="_blank" rel="noopener" style="--r:-0.75deg">출처 · 20대의 서사</a></article><article class="poster" id="story-4" style="--r:-0.6000000000000001deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i>
+<div class="hd"><p class="yr"><span class="nw">2023–</span><wbr><span class="nw">2025</span></p><p class="lb">쿠키뉴스 · 뉴스토마토</p></div>
+<figure class="snap" style="--r:1.7999999999999998deg"><img src="img/story-4.webp" alt="" loading="lazy"><i class="tp s" aria-hidden="true"></i></figure>
+<p class="p1">대학사회를 넘어 한국사회에서도 시민들이 문제를 인식하고 해결할 수 있는 환경을 조성하기 위해 취재기자로 일했습니다. 기획·취재부터 사진·영상 촬영, 라이브 스탠딩까지 소화하는 올라운더로 현장을 누볐습니다.</p><details><summary>이어서 읽기</summary><p>&lt;⁠쿠키뉴스⁠&gt;에서는 게임 산업과 e스포츠 분야를 출입했습니다. 전문지와 차별화된 관점으로 업계의 문제와 목소리를 짚고 CSR·ESG 이슈를 취재하는 등 독자적인 영역을 개척했습니다. 이후 &lt;⁠뉴스토마토⁠&gt;에서 서울시와 경기도를 출입하고, 윤석열의 내란과 탄핵 과정을 현장 취재했습니다.</p></details>
+<a class="next" href="#story-5" data-next>다음 대자보 <svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 7.4c7 1.2 15-.2 23 .6M19.5 2.6c2.1 2 3.9 3.7 5.9 5.6-2 1.6-3.9 3.3-5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="slip" href="https://www.chajonggwan.me/20s" target="_blank" rel="noopener" style="--r:0.75deg">출처 · 20대의 서사</a></article><article class="poster" id="story-5" style="--r:-0.2deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i>
+<div class="hd"><p class="yr"><span class="nw">2026.03–</span></p><p class="lb">틈새꽃 · 공익저널</p></div>
+<figure class="snap" style="--r:-2.4deg"><img src="img/story-5.webp" alt="" loading="lazy"><i class="tp s" aria-hidden="true"></i></figure>
+<p class="p1">단순 속보나 현상 나열을 넘어, 사안의 구조적 맥락과 당사자의 육성을 담아내야 했습니다. 기성영리언론이 사소하다고 취급하여 주목하지 않는 사각지대에 주목하며, 하루에도 수만 건이 나오는 자극적인 정치 기사보다 공익과 사회변화에 관한 기사가 더 절실하다고 확신했습니다.</p><details><summary>이어서 읽기</summary><p>그래서 비영리스타트업 &lt;⁠틈새꽃⁠&gt;을 동료들과 함께 창립했습니다. 저와 같은 사각지대 공익활동가가 각자의 영역에서 자생력을 확보하고 지속적으로 사회적 가치를 창출할 수 있도록 돕고 있으며, 시민(플레이어)과 공익활동가(체인지메이커)가 지치지 않도록 돕는 조력자(페이스메이커) 역할을 수행합니다.</p><p>산하 프로젝트 &lt;⁠공익저널⁠&gt;은 사회 전반의 틈새 뿐 아니라, 사각지대 공익 현장을 집중 조명합니다. 활동가 당사자들이 직접 기자가 되어 문제와 목소리를 알릴 수 있도록 조력하며, 사회변화를 삶으로 선택한 인물 등 공익적 서사를 사회적 자산으로 아카이빙하고 있습니다. 대안적인 공익 저널리즘을 연구하고 실천하며 언론계의 변화를 도모합니다.</p></details>
+<a class="next" href="#story-6" data-next>다음 대자보 <svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 7.4c7 1.2 15-.2 23 .6M19.5 2.6c2.1 2 3.9 3.7 5.9 5.6-2 1.6-3.9 3.3-5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="slip" href="https://www.chajonggwan.me/20s" target="_blank" rel="noopener" style="--r:2.25deg">출처 · 20대의 서사</a></article><article class="poster" id="story-6" style="--r:0.2deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i>
+<div class="hd"><p class="yr"><span class="nw">다음 계획</span></p><p class="lb">임팩트 신호등 · 대학원</p></div>
+<figure class="snap" style="--r:-1.2deg"><img src="img/story-6.webp" alt="" loading="lazy"><i class="tp s" aria-hidden="true"></i></figure>
+<p class="p1">차후에는 프로세스 저널리즘과 솔루션 저널리즘을 결합한 &#39;임팩트 신호등&#39;으로 사회 문제의 인식부터 해결까지 추적할 계획입니다. 나아가 독자들이 문제를 단순히 구경하지 않고 인식 확산과 해결에 주도적으로 나설 수 있는 액티비즘 생태계를 조성하고자 합니다. 임팩트 생태계의 파이를 키워 누구나 자신의 일상 속에서 공익활동을 수행하는 세상, 궁극적으로 세계의 UN 지속가능발전목표(SDGs) 달성과 민주주의 발전을 이룰 미래를 꿈꿉니다.</p><details><summary>이어서 읽기</summary><p>현장에서의 실무적 데이터가 축적될수록 이를 학문적으로 체계화할 필요성을 느꼈습니다. 최근 현장에서 나타나는 새로운 활동 유형을 이론적으로 정의하고 사회적 가치를 객관적으로 증명하고자 대학원에 진학했습니다. 실천과 이론이 괴리되지 않는 살아있는 연구를 수행하고자 합니다. 저의 연구 주제는 당사자언론 등 입니다.</p></details>
+<a class="next" href="#story-7" data-next>다음 대자보 <svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 7.4c7 1.2 15-.2 23 .6M19.5 2.6c2.1 2 3.9 3.7 5.9 5.6-2 1.6-3.9 3.3-5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="slip" href="https://www.chajonggwan.me/20s" target="_blank" rel="noopener" style="--r:-3deg">출처 · 20대의 서사</a></article><article class="poster" id="story-7" style="--r:0.6000000000000001deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i>
+<div class="hd"><p class="yr"><span class="nw">앞으로</span></p></div>
+<figure class="snap" style="--r:0deg"><img src="img/story-7.webp" alt="" loading="lazy"><i class="tp s" aria-hidden="true"></i></figure>
+<p class="p1">앞으로도 시민들이 문제를 인식할 수 있는 공론장을 조성하고, 문제 해결을 위한 지속가능한 모델을 시민 연대를 통해 만드는 삶을 살고자 합니다. 제가 판을 까는 사람으로 살며 땀흘린 만큼, 세상은 작은 희망들이 살아있는 곳, 누구도 포기하지 않는 곳, 사랑할 수 있고 살아가고 싶은 곳이 될 수 있을 겁니다.</p><details><summary>이어서 읽기</summary><p>언젠가는 정기 후원자를 충분히 모아 자립에 성공하고자 합니다. 기록과 활동, 연구를 자유롭게 오가는 멀티플레이어가 되어 우리 사회에 필요한 종합적 문제해결역량을 갖춘 인재가 되겠습니다.</p><p>중요한 것은 문제를 놓지 않고 꾸준히 노력하는 것입니다. 어떠한 사회 문제도 하루, 한 달, 일 년 안에 해결된다고 생각하지 않기 때문입니다. 지난 삶의 궤적에 이어 앞으로도 사회혁신가의 자세를 갖춘 민주시민으로 살아갈 것입니다.</p><p>앞으로도 저만의 서사와 맥락을 만들어가겠습니다. 전 그런 곳을 꿈꿉니다. 언제나.</p></details>
+
+<a class="slip" href="https://www.chajonggwan.me/20s" target="_blank" rel="noopener" style="--r:-1.5deg">출처 · 20대의 서사</a></article></div>
+ <div class="boardnav"><button data-board="-1" aria-label="앞 대자보"><svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M26 8.6C19 7.4 11 8.8 3 8M8.5 2.6C6.4 4.6 4.6 6.3 2.6 8.2c2 1.6 3.9 3.3 5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-board="1" aria-label="다음 대자보"><svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 7.4c7 1.2 15-.2 23 .6M19.5 2.6c2.1 2 3.9 3.7 5.9 5.6-2 1.6-3.9 3.3-5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+ <p class="closing brush">전 그런 곳을 꿈꿉니다. 언제나.</p>
+</div>
+<div class="wall two">
+ <div><h2 class="label" style="--r:-1.5deg">최근 언론보도</h2><div class="clips"><a class="clip" style="--r:-0.8deg" href="https://www.mediatoday.co.kr/news/articleView.html?idxno=332872" target="_blank" rel="noopener"><i class="tp " aria-hidden="true"></i><b>대학언론 활동을 하던 그가 새 매체를 창간한 이유는?</b><span>mediatoday.co.kr</span></a><a class="clip" style="--r:0deg" href="https://press.cnumedia.jnu.ac.kr/news/articleView.html?idxno=22674" target="_blank" rel="noopener"><i class="tp r" aria-hidden="true"></i><b>“대학언론이 무너지면 민주주의도 무너집니다”</b><span>press.cnumedia.jnu.ac.kr</span></a><a class="clip" style="--r:0.8deg" href="https://youtu.be/xmCBjNNzb_s?si=ONzT0rzZ2havMSMd" target="_blank" rel="noopener"><i class="tp " aria-hidden="true"></i><b>공익활동가 차종관의 이야기 | N호 틈새꽃</b><span>youtu.be</span></a><a class="clip" style="--r:1.6deg" href="https://youtu.be/fBg6wfoIpXU?si=764x1ObYMVKWOki3" target="_blank" rel="noopener"><i class="tp r" aria-hidden="true"></i><b>인간 차종관의 이야기 | N호 틈새꽃</b><span>youtu.be</span></a><a class="clip" style="--r:-1.2000000000000002deg" href="https://youtu.be/39L_TnWJadc?si=apR98_UFPXictueL" target="_blank" rel="noopener"><i class="tp " aria-hidden="true"></i><b>내가 학보사 노답이라고 했잖아! 2026 대학언론 실태, 차종관 공익 저널리스트</b><span>youtu.be</span></a></div></div>
+ <div><h2 class="label" style="--r:1deg">최근 소식</h2><ul class="flyers"><li class="fly" style="--r:0.55deg"><span class="d">2026.11.16</span><span class="k">기사 · 오마이뉴스</span><span class="t"><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003285175" target="_blank" rel="noopener">&quot;요즘 차니가 안 보이네?&quot; 이웃의 한마디가 마을을 바꿨다</a></span></li><li class="fly" style="--r:1.1deg"><span class="d">2026.11</span><span class="k">출강·외주 · 외주용역</span><span class="t">다큐멘터리 &lt;⁠수능창시자⁠&gt; 언론홍보</span></li><li class="fly" style="--r:-0.8250000000000001deg"><span class="d">2026.10.26</span><span class="k">기사 · 오마이뉴스</span><span class="t"><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003278618" target="_blank" rel="noopener">지리산 &#39;멋쟁이새&#39;가 산과 마을을 지키는 법</a></span></li><li class="fly" style="--r:-0.275deg"><span class="d">2026.10</span><span class="k">출강·외주 · 외주용역</span><span class="t">‘내 피드를 감성으로 채울 사진 찍기’ - 함께살롱</span></li><li class="fly" style="--r:0.275deg"><span class="d">2026.10</span><span class="k">출강·외주 · 외주용역</span><span class="t">&#39;새내기였던 나, 대학언론인이 된 이유&#39; - 신성고등학교</span></li><li class="fly" style="--r:0.8250000000000001deg"><span class="d">2026.10</span><span class="k">출강·외주 · 외주용역</span><span class="t">&#39;새내기였던 나, 대학언론인이 된 이유&#39; - 평촌고등학교</span></li></ul><button class="stub" data-later>소식 모두 보기</button></div>
+</div>
+<div class="wall">
+ <div class="flyer" style="--r:-.8deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i>
+  <h2 class="brush">취재&nbsp;· 프로젝트&nbsp;· 연구&nbsp;· 발제&nbsp;· 저술&nbsp;· 협업 요청은 이메일로</h2>
+  <p class="mail">chajonggwan.me<wbr>@gmail.com</p>
+  <div class="tabs" role="group" aria-label="이메일 주소 뜯어 가기"><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button></div>
+ </div>
+</div>
+</section><section data-v="photo" class="hide">
+<div class="wall">
+ <div class="row"><h1 class="label big" style="--r:-1deg">포토그래퍼 차종관</h1><p class="notice" style="--r:1.2deg"><i class="tp " aria-hidden="true"></i>모든 사진은 무단전재 및 재배포를 금지합니다.</p></div>
+ <div class="salon"><a class="print site" href="#photo-march" style="--r:-1deg"><i class="tp " aria-hidden="true"></i><img src="photos/march/01-960.webp" srcset="photos/march/01-480.webp 480w, photos/march/01-960.webp 960w, photos/march/01-1440.webp 1440w" sizes="(max-width: 700px) 100vw, 30vw" alt="" loading="lazy"><span class="cap"><b>행진이 끝나고 난 뒤</b><span>제9회 송건호 대학사진상 전시작 · 2022.5 · 1장</span></span></a><a class="print site" href="#photo-sqcf" style="--r:0deg"><i class="tp r" aria-hidden="true"></i><img src="photos/sqcf/01-960.webp" srcset="photos/sqcf/01-480.webp 480w, photos/sqcf/01-960.webp 960w, photos/sqcf/01-1440.webp 1440w" sizes="(max-width: 700px) 100vw, 30vw" alt="" loading="lazy"><span class="cap"><b>서울퀴어문화축제 공식촬영자</b><span>서울퀴어문화축제조직위원회 · 2024.05-2024.06 · 5장</span></span></a><a class="print site" href="#photo-hos" style="--r:1deg"><i class="tp " aria-hidden="true"></i><img src="photos/hos/01-960.webp" srcset="photos/hos/01-480.webp 480w, photos/hos/01-960.webp 960w, photos/hos/01-1440.webp 1440w" sizes="(max-width: 700px) 100vw, 30vw" alt="" loading="lazy"><span class="cap"><b>Humans of Seoul</b><span>포토그래퍼 · 2024.12-현재 · 5장</span></span></a><a class="print site" href="#photo-pspd" style="--r:2deg"><i class="tp r" aria-hidden="true"></i><img src="photos/pspd/01-960.webp" srcset="photos/pspd/01-480.webp 480w, photos/pspd/01-960.webp 960w, photos/pspd/01-1440.webp 1440w" sizes="(max-width: 700px) 100vw, 30vw" alt="" loading="lazy"><span class="cap"><b>참여연대 〈참여사회〉</b><span>참여사회 편집위원 · 2024.05-현재 · 4장</span></span></a><a class="print site" href="#photo-conf" style="--r:-1.5deg"><i class="tp " aria-hidden="true"></i><img src="photos/conf/01-960.webp" srcset="photos/conf/01-480.webp 480w, photos/conf/01-960.webp 960w, photos/conf/01-1440.webp 1440w" sizes="(max-width: 700px) 100vw, 30vw" alt="" loading="lazy"><span class="cap"><b>대학언론인 콘퍼런스</b><span>2024 불씨 · 2025 연대 · 2026 도약 · 5장</span></span></a><a class="print site" href="#photo-fun" style="--r:-0.5deg"><i class="tp r" aria-hidden="true"></i><img src="photos/fun/01-960.webp" srcset="photos/fun/01-480.webp 480w, photos/fun/01-960.webp 960w, photos/fun/01-1440.webp 1440w" sizes="(max-width: 700px) 100vw, 30vw" alt="" loading="lazy"><span class="cap"><b>더 나은 공영장례</b><span>FIXER · 2024.6-2024.9 · 5장</span></span></a><a class="print site" href="#photo-fitc" style="--r:0.5deg"><i class="tp " aria-hidden="true"></i><img src="photos/fitc/01-960.webp" srcset="photos/fitc/01-480.webp 480w, photos/fitc/01-960.webp 960w, photos/fitc/01-1440.webp 1440w" sizes="(max-width: 700px) 100vw, 30vw" alt="" loading="lazy"><span class="cap"><b>틈새에 핀 꽃: 시민공익활동·NPO의 자생력 확보 방안</b><span>틈새꽃 · 2026.03 · 3장</span></span></a><div class="sheet gear" style="--r:.6deg"><i class="tp " aria-hidden="true"></i><ul><li>[디지털] 소니 A7M4 + 삼양 35-150mm F2-2.8 + Vario Tessar T* 16-35mm F4 ZA / 소니 A7C + 삼양 35mm F2.8</li><li>[필름] 니콘 FM + 니코르 50mm F1.8D / 올림푸스 뮤(mju:) ZOOM 140 VF / 캐논 Z115</li></ul></div></div>
+</div>
+</section><section data-v="photo-march" data-top="photo" class="hide">
+<div class="wall">
+ <div class="row"><h1 class="label big" style="--r:-1deg">행진이 끝나고 난 뒤</h1><p class="note">제9회 송건호 대학사진상 전시작 · 2022.5</p></div>
+ <div class="gal" data-gal>
+  <figure class="print main" style="--r:-.8deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><img src="photos/march/01-960.webp" srcset="photos/march/01-480.webp 480w, photos/march/01-960.webp 960w, photos/march/01-1440.webp 1440w" sizes="(max-width: 860px) 100vw, 64vw" alt="행진이 끝나고 난 뒤 1" data-main></figure>
+  <div class="thumbs"><button class="print th" style="--r:0deg" data-src="photos/march/01" aria-label="1번째 사진 크게 보기" aria-pressed="true"><img src="photos/march/01-480.webp" alt="" loading="lazy"></button></div>
+ </div>
+ <div class="sheet capt" style="--r:.4deg"><i class="tp " aria-hidden="true"></i><p>11.14 더 이상 참을 수 없는 대학생들의 행진 &#39;출격&#39;은 2022 대학생 대선대응에서 주관했다. 전국의 대학생 300명이 모였으며, 61개 대학 학생회가 함께한 것으로 추산된다. 이날 대학생들은 취업, 주거, 등록금, 대학 지원, 국공립대, 사립대, 교육계열, 예술계열, 이공계열, 거버넌스 등 다양한 요구 사항을 외쳤다.</p></div>
+ <p><a class="stub" href="#photo">사진 현장 모두 보기</a></p>
+</div>
+</section><section data-v="photo-sqcf" data-top="photo" class="hide">
+<div class="wall">
+ <div class="row"><h1 class="label big" style="--r:-1deg">서울퀴어문화축제 공식촬영자</h1><p class="note">서울퀴어문화축제조직위원회 · 2024.05-2024.06</p></div>
+ <div class="gal" data-gal>
+  <figure class="print main" style="--r:-.8deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><img src="photos/sqcf/01-960.webp" srcset="photos/sqcf/01-480.webp 480w, photos/sqcf/01-960.webp 960w, photos/sqcf/01-1440.webp 1440w" sizes="(max-width: 860px) 100vw, 64vw" alt="서울퀴어문화축제 공식촬영자 1" data-main></figure>
+  <div class="thumbs"><button class="print th" style="--r:0deg" data-src="photos/sqcf/01" aria-label="1번째 사진 크게 보기" aria-pressed="true"><img src="photos/sqcf/01-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:1.3deg" data-src="photos/sqcf/02" aria-label="2번째 사진 크게 보기"><img src="photos/sqcf/02-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:2.6deg" data-src="photos/sqcf/03" aria-label="3번째 사진 크게 보기"><img src="photos/sqcf/03-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:-1.9500000000000002deg" data-src="photos/sqcf/04" aria-label="4번째 사진 크게 보기"><img src="photos/sqcf/04-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:-0.65deg" data-src="photos/sqcf/05" aria-label="5번째 사진 크게 보기"><img src="photos/sqcf/05-480.webp" alt="" loading="lazy"></button></div>
+ </div>
+ 
+ <p><a class="stub" href="#photo">사진 현장 모두 보기</a></p>
+</div>
+</section><section data-v="photo-hos" data-top="photo" class="hide">
+<div class="wall">
+ <div class="row"><h1 class="label big" style="--r:-1deg">Humans of Seoul</h1><p class="note">포토그래퍼 · 2024.12-현재</p></div>
+ <div class="gal" data-gal>
+  <figure class="print main" style="--r:-.8deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><img src="photos/hos/01-960.webp" srcset="photos/hos/01-480.webp 480w, photos/hos/01-960.webp 960w, photos/hos/01-1440.webp 1440w" sizes="(max-width: 860px) 100vw, 64vw" alt="Humans of Seoul 1" data-main></figure>
+  <div class="thumbs"><button class="print th" style="--r:0deg" data-src="photos/hos/01" aria-label="1번째 사진 크게 보기" aria-pressed="true"><img src="photos/hos/01-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:1.3deg" data-src="photos/hos/02" aria-label="2번째 사진 크게 보기"><img src="photos/hos/02-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:2.6deg" data-src="photos/hos/03" aria-label="3번째 사진 크게 보기"><img src="photos/hos/03-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:-1.9500000000000002deg" data-src="photos/hos/04" aria-label="4번째 사진 크게 보기"><img src="photos/hos/04-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:-0.65deg" data-src="photos/hos/05" aria-label="5번째 사진 크게 보기"><img src="photos/hos/05-480.webp" alt="" loading="lazy"></button></div>
+ </div>
+ 
+ <p><a class="stub" href="#photo">사진 현장 모두 보기</a></p>
+</div>
+</section><section data-v="photo-pspd" data-top="photo" class="hide">
+<div class="wall">
+ <div class="row"><h1 class="label big" style="--r:-1deg">참여연대 〈참여사회〉</h1><p class="note">참여사회 편집위원 · 2024.05-현재</p></div>
+ <div class="gal" data-gal>
+  <figure class="print main" style="--r:-.8deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><img src="photos/pspd/01-960.webp" srcset="photos/pspd/01-480.webp 480w, photos/pspd/01-960.webp 960w, photos/pspd/01-1440.webp 1440w" sizes="(max-width: 860px) 100vw, 64vw" alt="참여연대 〈참여사회〉 1" data-main></figure>
+  <div class="thumbs"><button class="print th" style="--r:0deg" data-src="photos/pspd/01" aria-label="1번째 사진 크게 보기" aria-pressed="true"><img src="photos/pspd/01-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:1.3deg" data-src="photos/pspd/02" aria-label="2번째 사진 크게 보기"><img src="photos/pspd/02-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:2.6deg" data-src="photos/pspd/03" aria-label="3번째 사진 크게 보기"><img src="photos/pspd/03-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:-1.9500000000000002deg" data-src="photos/pspd/04" aria-label="4번째 사진 크게 보기"><img src="photos/pspd/04-480.webp" alt="" loading="lazy"></button></div>
+ </div>
+ 
+ <p><a class="stub" href="#photo">사진 현장 모두 보기</a></p>
+</div>
+</section><section data-v="photo-conf" data-top="photo" class="hide">
+<div class="wall">
+ <div class="row"><h1 class="label big" style="--r:-1deg">대학언론인 콘퍼런스</h1><p class="note">2024 불씨 · 2025 연대 · 2026 도약</p></div>
+ <div class="gal" data-gal>
+  <figure class="print main" style="--r:-.8deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><img src="photos/conf/01-960.webp" srcset="photos/conf/01-480.webp 480w, photos/conf/01-960.webp 960w, photos/conf/01-1440.webp 1440w" sizes="(max-width: 860px) 100vw, 64vw" alt="대학언론인 콘퍼런스 1" data-main></figure>
+  <div class="thumbs"><button class="print th" style="--r:0deg" data-src="photos/conf/01" aria-label="1번째 사진 크게 보기" aria-pressed="true"><img src="photos/conf/01-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:1.3deg" data-src="photos/conf/02" aria-label="2번째 사진 크게 보기"><img src="photos/conf/02-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:2.6deg" data-src="photos/conf/03" aria-label="3번째 사진 크게 보기"><img src="photos/conf/03-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:-1.9500000000000002deg" data-src="photos/conf/04" aria-label="4번째 사진 크게 보기"><img src="photos/conf/04-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:-0.65deg" data-src="photos/conf/05" aria-label="5번째 사진 크게 보기"><img src="photos/conf/05-480.webp" alt="" loading="lazy"></button></div>
+ </div>
+ 
+ <p><a class="stub" href="#photo">사진 현장 모두 보기</a></p>
+</div>
+</section><section data-v="photo-fun" data-top="photo" class="hide">
+<div class="wall">
+ <div class="row"><h1 class="label big" style="--r:-1deg">더 나은 공영장례</h1><p class="note">FIXER · 2024.6-2024.9</p></div>
+ <div class="gal" data-gal>
+  <figure class="print main" style="--r:-.8deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><img src="photos/fun/01-960.webp" srcset="photos/fun/01-480.webp 480w, photos/fun/01-960.webp 960w, photos/fun/01-1440.webp 1440w" sizes="(max-width: 860px) 100vw, 64vw" alt="더 나은 공영장례 1" data-main></figure>
+  <div class="thumbs"><button class="print th" style="--r:0deg" data-src="photos/fun/01" aria-label="1번째 사진 크게 보기" aria-pressed="true"><img src="photos/fun/01-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:1.3deg" data-src="photos/fun/02" aria-label="2번째 사진 크게 보기"><img src="photos/fun/02-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:2.6deg" data-src="photos/fun/03" aria-label="3번째 사진 크게 보기"><img src="photos/fun/03-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:-1.9500000000000002deg" data-src="photos/fun/04" aria-label="4번째 사진 크게 보기"><img src="photos/fun/04-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:-0.65deg" data-src="photos/fun/05" aria-label="5번째 사진 크게 보기"><img src="photos/fun/05-480.webp" alt="" loading="lazy"></button></div>
+ </div>
+ 
+ <p><a class="stub" href="#photo">사진 현장 모두 보기</a></p>
+</div>
+</section><section data-v="photo-fitc" data-top="photo" class="hide">
+<div class="wall">
+ <div class="row"><h1 class="label big" style="--r:-1deg">틈새에 핀 꽃: 시민공익활동·NPO의 자생력 확보 방안</h1><p class="note">틈새꽃 · 2026.03</p></div>
+ <div class="gal" data-gal>
+  <figure class="print main" style="--r:-.8deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><img src="photos/fitc/01-960.webp" srcset="photos/fitc/01-480.webp 480w, photos/fitc/01-960.webp 960w, photos/fitc/01-1440.webp 1440w" sizes="(max-width: 860px) 100vw, 64vw" alt="틈새에 핀 꽃: 시민공익활동·NPO의 자생력 확보 방안 1" data-main></figure>
+  <div class="thumbs"><button class="print th" style="--r:0deg" data-src="photos/fitc/01" aria-label="1번째 사진 크게 보기" aria-pressed="true"><img src="photos/fitc/01-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:1.3deg" data-src="photos/fitc/02" aria-label="2번째 사진 크게 보기"><img src="photos/fitc/02-480.webp" alt="" loading="lazy"></button><button class="print th" style="--r:2.6deg" data-src="photos/fitc/03" aria-label="3번째 사진 크게 보기"><img src="photos/fitc/03-480.webp" alt="" loading="lazy"></button></div>
+ </div>
+ 
+ <p><a class="stub" href="#photo">사진 현장 모두 보기</a></p>
+</div>
+</section><section data-v="support" class="hide">
+<div class="wall gv">
+ <article class="daeja" style="--r:.5deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><i class="tp b" aria-hidden="true"></i>
+  <h1 class="brush">차종관을 후원하기</h1>
+  <p class="mis">저의 홈페이지를 찾아주신 여러분께서 도와주신다면, 저 자신을 갈아넣지 않으면서 지속적으로 공익활동을 해낼 수 있습니다.</p>
+  <div class="acct"><span>공익 저널리스트 차종관 후원계좌</span><b class="ring"><small>카카오뱅크</small> <span class="nw">3333-06-1733326</span></b><button class="placard sm" data-copy="3333-06-1733326">계좌번호 복사</button></div>
+  <h2 class="brush h">후원이 필요한 이유</h2><p>공익활동 만으로는 먹고 살 수 없습니다. 그래서 각종 아르바이트를 전전하고 있습니다. 사업비가 없어 대출을 받아왔고, 현재까지 누적 5000만원에 이릅니다.</p><p>본업에서 정기후원자를 충분히 모아 자립에 성공하고 싶습니다. 기록·실천·연구를 오가는 멀티플레이어가 되어, 종합적 문제해결역량을 갖춰 사회에 공헌하고자 합니다.</p>
+  <p>빠띠에서도 응원하실 수 있습니다! <a href="https://campaigns.do/users/chajonggwan" target="_blank" rel="noopener">차종관 빠띠즌</a></p>
+ </article>
+ <div class="sheet use" style="--r:-1deg"><i class="tp " aria-hidden="true"></i><h2 class="brush h">후원금 사용처</h2><ol><li>사각지대 공익활동가 업무추진비</li><li>공익 목적의 사업비</li><li>본인 및 동료의 인건비</li></ol></div>
+</div>
+<div class="wall" id="report">
+ <h2 class="label" style="--r:-1deg">성과보고</h2>
+ <div class="rep" data-report>
+  <div class="calsheet" style="--r:.6deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i><div class="calh"><button data-cal="-1" aria-label="이전 달"><svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M26 8.6C19 7.4 11 8.8 3 8M8.5 2.6C6.4 4.6 4.6 6.3 2.6 8.2c2 1.6 3.9 3.3 5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b data-month></b><button data-cal="1" aria-label="다음 달"><svg class="ar" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 7.4c7 1.2 15-.2 23 .6M19.5 2.6c2.1 2 3.9 3.7 5.9 5.6-2 1.6-3.9 3.3-5.6 5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="grid7" data-grid></div></div>
+  <div class="pad" style="--r:-.8deg"><i class="tp " aria-hidden="true"></i><h3 data-mtitle></h3><ul data-mlist></ul></div>
+ </div>
+</div>
+</section><section data-v="contact" class="hide">
+<div class="wall">
+ <div class="flyer big" style="--r:-.6deg"><i class="tp " aria-hidden="true"></i><i class="tp r" aria-hidden="true"></i>
+  <figure class="print me" style="--r:3deg"><i class="tp s" aria-hidden="true"></i><img src="img/me.webp" alt="차종관 사진"></figure>
+  <h1 class="brush">취재&nbsp;· 프로젝트&nbsp;· 연구&nbsp;· 발제&nbsp;· 저술&nbsp;· 협업 요청은 이메일로</h1>
+  <p class="mail">chajonggwan.me<wbr>@gmail.com</p>
+  <ul class="snsl"><li><a href="https://facebook.com/chajonggwan" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/chajonggwan/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/chaj0nggwan" target="_blank" rel="noopener">X</a></li><li><a href="https://www.linkedin.com/in/chajonggwan" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.ohmynews.com/NWS_Web/iRoom/articles/news_list.aspx?MEM_CD=00806476" target="_blank" rel="noopener">오마이뉴스 기자 페이지</a></li></ul>
+  <div class="tabs" role="group" aria-label="이메일 주소 뜯어 가기"><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button><button class="tab" data-copy="chajonggwan.me@gmail.com" aria-label="이메일 주소 복사"><span>chajonggwan.me@gmail.com</span></button></div>
+ </div>
+</div>
+</section></main>
+<footer class="ft">시안 B · 대자보 벽. 글은 모두 chajonggwan.me 원문입니다. 이 시안은 홈·포트폴리오(사진)·후원과 성과보고·연락만 만들었습니다.</footer>
+<nav class="dock" aria-label="후원과 성과보고"><a class="placard dgive" href="#support">후원하기</a><a class="placard drep" href="#report">성과보고</a></nav>
+<div id="toast" class="toast hide" role="status"></div>
+<script type="application/json" id="ev">[{"d":"2026-11-16","t":"\"요즘 차니가 안 보이네?\" 이웃의 한마디가 마을을 바꿨다","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003285175","k":"기사","o":"오마이뉴스"},{"d":"2026-11","t":"다큐멘터리 \u003c수능창시자> 언론홍보","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-10-26","t":"지리산 '멋쟁이새'가 산과 마을을 지키는 법","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003278618","k":"기사","o":"오마이뉴스"},{"d":"2026-10","t":"‘내 피드를 감성으로 채울 사진 찍기’ - 함께살롱","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-10","t":"'새내기였던 나, 대학언론인이 된 이유' - 신성고등학교","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-10","t":"'새내기였던 나, 대학언론인이 된 이유' - 평촌고등학교","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-10","t":"‘쉽고 빠른 대학언론 입문’ - 강남대학보","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-09-21","t":"생계 위해 도시락 만들던 자립준비청년, 마을의 '비빌 언덕' 되다","u":"https://omn.kr/2jv7w","k":"기사","o":"오마이뉴스"},{"d":"2026-08-13","t":"쓰레기산 위에서 춤추는 청년 \"기후위기를 일상의 언어로\"","u":"https://omn.kr/2jee6","k":"기사","o":"오마이뉴스"},{"d":"2026-08-04","t":"K팝 '청각 접근성 개선' 프로젝트, 현장 목소리 들어보니","u":"https://omn.kr/2jace","k":"기사","o":"오마이스타"},{"d":"2026-08","t":"‘쉽고 빠른 대학언론 입문’ - 한대신문","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-08","t":"‘쉽고 빠른 청소년 언론 입문’ - 토끼풀신문 역량강화 교육","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-07","t":"‘어르신 인터뷰 잘해보기’ - 이천 시민기자 아카데미 1기","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-06-08","t":"\"정치색 떠나 참정권 문제\" 옆에선 \"중국과 짜고 친 선거\"... 혼돈의 올림픽공원","u":"https://omn.kr/2ilzt","k":"기사","o":"오마이뉴스"},{"d":"2026-06","t":"'새내기였던 나, 대학언론인이 된 이유' - 양명여자고등학교","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-05-26","t":"\"나쁜 어른들 참 많아... 좋은 어른 한 명만 있었어도\"","u":"https://omn.kr/2ic6a","k":"기사","o":"오마이뉴스"},{"d":"2026-05","t":"‘쉽고 빠른 대학언론 입문’ - 부경대신문","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-05","t":"‘쉽고 빠른 대학언론 입문’ - 수원대학보사","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-05","t":"‘쉽고 빠른 대학언론 입문’ - 아주대 언론 3사","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-05","t":"제3회 MCC 대학생 미디어비평 콘테스트 심사위원","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-04-27","t":"\"내 죽음이 짐이 아니라 힘이 되길 바란다\"","u":"https://omn.kr/2hyla","k":"기사","o":"오마이뉴스"},{"d":"2026-04-20","t":"흙먼지 택한 인플루언서들... \"봉사를 힙하고 섹시한 취미로\"","u":"https://omn.kr/2hurh","k":"기사","o":"오마이뉴스"},{"d":"2026-04-10","t":"\"집은 자산 증식 수단 아냐... 세입자와 집주인 이분법 넘어야죠\"","u":"https://omn.kr/2hosy","k":"기사","o":"오마이뉴스"},{"d":"2026-04","t":"‘쉽고 빠른 대학언론 입문’ - 한성대신문사","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-04","t":"‘쉽고 빠른 청소년 언론 입문’ - 거꾸로캠퍼스 청소년 언론 키클","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-03-14","t":"종군기자, 대학 강단에서 '사랑의 제도화'를 외치다","u":"https://omn.kr/2hd21","k":"기사","o":"오마이뉴스"},{"d":"2026-03-05","t":"전세사기 중개사가 말한 '제육볶음', 그 완벽한 기만","u":"https://omn.kr/2h8rn","k":"기사","o":"오마이뉴스"},{"d":"2026-03","t":"‘2026 대학언론인 콘퍼런스: 도약’ 스태프 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2026-03","t":"‘당사자언론 및 지원단체 상호협력체계 구축을 위한 협약’ 체결 및 ‘당사자언론협의회’ 구축","u":"","k":"활동 소식","o":"틈새꽃"},{"d":"2026-03","t":"‘대학알리 역사와 보도사진’ - 대학알리 신입기자교육","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-03","t":"‘대학언론 기본 개념’ - 대학언론인 아카데미 시그니처 코스 9기","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-03","t":"‘틈새꽃과 공익저널이 필요한 이유’ - 틈새에 핀 꽃: 시민공익활동·NPO의 자생력 확보 방안","u":"","k":"발제·저술","o":"저작"},{"d":"2026-03","t":"‘틈새에 핀 꽃: 시민공익활동·NPO의 자생력 확보 방안’ 개최","u":"","k":"활동 소식","o":"틈새꽃"},{"d":"2026-03","t":"‘학내 취재 아이템 발굴, 기사 작성 기초, 보도사진’ - 청소년 기자학교 제1기","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-02-13","t":"독립언론을 ‘운동의 도구’로 여기는 ‘자칭 진보’","u":"https://www.tokipul.net/news/articleView.html?idxno=1062","k":"기사","o":"토끼풀신문"},{"d":"2026-02","t":"‘대학언론인 인권 부칙’ 제작","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2026-02","t":"대표취재 및 공유자료 배포 - \"정외과 왔는데 정치 얘기할 곳 없어...대화가 고팠습니다\"","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2026-02","t":"청와대 대구경북 청년 간담회 참석해 정책 제안","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2026-01","t":"‘쉽고 빠른 대학언론 입문’ - 한국체육대학보","u":"","k":"출강·외주","o":"외주용역"},{"d":"2026-01","t":"논평 - 에브리타임의 ‘대학언론 지원’, 공론장 회복을 위한 변화의 첫걸음을 기대한다","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2026-01","t":"우원식 국회의장에 '대학 내 언론자유' 대표발언","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2026-01","t":"한국체육대학보 출강 - '쉽고 빠른 대학언론 입문'","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-12-30","t":"자치언론 탄압, '대학교지 네트워크'로 뚫는다","u":"https://omn.kr/2gj6i","k":"기사","o":"오마이뉴스"},{"d":"2025-12-06","t":"\"학교 안팎 가르지 않는 청소년 정책 필요\"... LED들의 성장 스토리","u":"https://omn.kr/2gasa","k":"기사","o":"오마이뉴스"},{"d":"2025-12","t":"'제1회 대학언론인 어워드' 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-12","t":"2025 대학교지좌담회 공동주최","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-12","t":"대표취재 및 공유자료 배포 - 기상천외한 자치언론 탄압, '대학교지 네트워크'로 뚫는다","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-11-19","t":"서울대 총학 회계감사위 '자치언론기금' 해산 요구 논란","u":"https://omn.kr/2g3qs","k":"기사","o":"오마이뉴스"},{"d":"2025-11","t":"‘대학언론의 현재와 미래’ - '함께 쓰는 부산대 80년의 역사' 부산대언론사 세미나","u":"","k":"발제·저술","o":"저작"},{"d":"2025-11","t":"국가인권위원회 아동청소년인권과 면담","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-11","t":"대표취재 및 공유자료 배포 - 독립유공자 기부로 이어진 대학생 러닝문화","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-11","t":"부산대언론사(채널PNU) '함께 쓰는 부산대 80년 역사' 세미나 발표 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-11","t":"토끼풀신문 기고 - 학생기자들이 여는 '일상 속 민주주의'","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-10","t":"마석 모란공원 이형관 열사 28주기 추모제 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-09-03","t":"수능은 왜 이럴까? \"차라리 없애는 게 낫다\"는 말 나온 까닭","u":"https://omn.kr/2f64x","k":"기사","o":"오마이스타"},{"d":"2025-09","t":"미래세대 국민국정감사 단체 대표자 현장 간담회 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-08","t":"'1020 미래세대 국민국감' 프로젝트 발표 기자회견 대표 발언","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-07-24","t":"죽음 준비 90% 전무... \"당신은 죽음을 준비하고 있습니까?\"","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003151159","k":"기사","o":"오마이뉴스"},{"d":"2025-07-15","t":"\"군대 대신 대체복무, 후회 안한다... 더 많은 이들 참여할 수 있길\"","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003142742","k":"기사","o":"오마이뉴스"},{"d":"2025-07-02","t":"(현장+)3000원 내고 극한체험…한강 달리는 '찜통버스'","u":"https://www.newstomato.com/ReadNews.aspx?no=1267136","k":"기사","o":"뉴스토마토"},{"d":"2025-07-01","t":"'비건 버거' 먹으며 오키나와 말하는 자리, 왜 만들었냐면","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003144890","k":"기사","o":"오마이뉴스"},{"d":"2025-07","t":"대학언론법 지지 서명(175명) - 이진숙 교육부 장관 후보자에게 전달","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-07","t":"더불어민주당 전국대학생위원회 MOU 체결 및 정책전달식 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-07","t":"방송통신위원회 2030자문위원 대상 정책 제안","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-07","t":"서울시공익활동지원센터 '공익활동 사진전' 참가","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-06","t":"‘대학언론, 총체적 난국…예산은 줄고, 인력은 없다’ 자료 제작","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-06","t":"동덕여대 목화 교지편집위원회 예산지급중단사태 - 연대 대자보 부착","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-05-12","t":"(현장+)중장년 1인가구의 '혼밥탈출'","u":"https://www.newstomato.com/ReadNews.aspx?no=1261599","k":"기사","o":"뉴스토마토"},{"d":"2025-05-07","t":"(현장+)역대급 산불피해…아직 끝나지 않은 상처","u":"https://www.newstomato.com/ReadNews.aspx?no=1261128","k":"기사","o":"뉴스토마토"},{"d":"2025-04-24","t":"생전 꿈처럼, 장례식에 그림 전시... 우리는 다른 죽음을 꿈꿉니다","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003122205","k":"기사","o":"오마이뉴스"},{"d":"2025-04-16","t":"대학언론의 자유와 독립, 법으로 보장한다","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003119376","k":"기사","o":"오마이뉴스"},{"d":"2025-04","t":"‘대학언론의 독립성 확보를 위한 대학언론법 입법간담회’ 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-04","t":"법무법인 리버티 - 홍지형 자문변호사 위촉 조력","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2025-03-14","t":"(시민 인터뷰)윤석열 파면돼야 하는 50가지 이유","u":"https://www.newstomato.com/ReadNews.aspx?no=1255880","k":"기사","o":"뉴스토마토"},{"d":"2025-03-09","t":"윤석열, 체포 52일 만에 '석방'","u":"https://www.newstomato.com/ReadNews.aspx?no=1255450","k":"기사","o":"뉴스토마토"},{"d":"2025-03-06","t":"(단독)감사원, 서울혁신파크 부지매각 공익감사청구에 \"실시 필요성 적다\" 종결","u":"https://www.newstomato.com/ReadNews.aspx?no=1255224","k":"기사","o":"뉴스토마토"},{"d":"2025-03-02","t":"윤석열씨 탄핵 반대로 물든 3·1절…광화문광장 꽉 채워","u":"https://youtu.be/mQwR5X94U-E?si=oY-zO4SXZABx-EOL","k":"기사","o":"뉴스토마토"},{"d":"2025-03-02","t":"이재명 \"내란 아직 안 끝나…함께 상식과 도의를 복구하자\"","u":"https://youtu.be/Wx_MG-piUGQ?si=S6t8j4-U2t_7AFcv","k":"기사","o":"뉴스토마토"},{"d":"2025-02-14","t":"노무현 내세운 김동연…광주서 ‘출정식’","u":"https://youtu.be/0Hd3eFKCdlI?si=0T8wStegRF4ozUFp","k":"기사","o":"뉴스토마토"},{"d":"2025-02","t":"‘2025 대학언론인 콘퍼런스: 연대’ 포토그래퍼 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2024-12-16","t":"(현장+)\"국경 없는 그곳에선 자유롭기를\"","u":"https://www.newstomato.com/ReadNews.aspx?no=1248243","k":"기사","o":"뉴스토마토"},{"d":"2024-12-08","t":"(현장+)탄식·분노로 뒤덮인 여의도…'촛불'은 계속된다","u":"https://www.newstomato.com/ReadNews.aspx?no=1247372","k":"기사","o":"뉴스토마토"},{"d":"2024-12-04","t":"(현장+)맨몸으로 계엄 성토…민주 시민의 힘","u":"https://www.newstomato.com/ReadNews.aspx?no=1246998","k":"기사","o":"뉴스토마토"},{"d":"2024-12","t":"‘쉽고 빠른 사진 기초’ - 청년다음","u":"","k":"출강·외주","o":"외주용역"},{"d":"2024-11-28","t":"'부식·노후' 기계식주차장 골치…보수도 철거도 못해","u":"https://www.newstomato.com/ReadNews.aspx?no=1246420","k":"기사","o":"뉴스토마토"},{"d":"2024-11-26","t":"편집권 침해·기자 해임 '그만'…‘대학언론법’ 발의","u":"https://www.newstomato.com/ReadNews.aspx?no=1246158","k":"기사","o":"뉴스토마토"},{"d":"2024-11-21","t":"동덕여대 사태 '보름'…학생들은 광장에 모였다","u":"https://www.newstomato.com/ReadNews.aspx?no=1245802","k":"기사","o":"뉴스토마토"},{"d":"2024-11-15","t":"(단독)소각장 노동자 '우울증 30.8%·불면증 49%'","u":"https://www.newstomato.com/ReadNews.aspx?no=1245297&inflow=N","k":"기사","o":"뉴스토마토"},{"d":"2024-11-13","t":"(마지막 존엄, 공영장례)①외롭고 가난한 죽음 막는 '공영장례'","u":"https://www.newstomato.com/ReadNews.aspx?no=1244879","k":"기사","o":"뉴스토마토"},{"d":"2024-11-13","t":"(마지막 존엄, 공영장례)②(현장+)존엄과 애도권 지키는 '그리다' 빈소","u":"https://www.newstomato.com/ReadNews.aspx?no=1244877","k":"기사","o":"뉴스토마토"},{"d":"2024-11-13","t":"(마지막 존엄, 공영장례)③지역마다 제각각인 공영장례…사각지대 속출","u":"https://www.newstomato.com/ReadNews.aspx?no=1244881","k":"기사","o":"뉴스토마토"},{"d":"2024-11-13","t":"(마지막 존엄, 공영장례)④지원상담센터 확대하고 관련 예산 책정해야","u":"https://www.newstomato.com/ReadNews.aspx?no=1244880","k":"기사","o":"뉴스토마토"},{"d":"2024-10-18","t":"'책 도시' 고양은 옛말…이동환 취임 후 작은도서관 16→6","u":"https://www.newstomato.com/ReadNews.aspx?no=1242701&fbclid=IwY2xjawGAWcZleHRuA2FlbQIxMQABHRTctR9y-HQTXBKHMYaqdh2w3kFM43iIJUR_yF62jgYxzP6s1xIIdkkcTw_aem_rYo7JphWbY7Qh_fwTSQqGA","k":"기사","o":"뉴스토마토"},{"d":"2024-10-11","t":"노인생활지원사, 최저시급인데 식대·교통비도 없다","u":"https://www.newstomato.com/ReadNews.aspx?no=1242140&fbclid=IwY2xjawGAWcpleHRuA2FlbQIxMQABHaJkRbV3d31XjEQmKRH5czGavnoIUQuWQ9-u6hHniZpE6MCf8fZWE-lQZA_aem_CJdUQZDM69OlTHLXknQqaw","k":"기사","o":"뉴스토마토"},{"d":"2024-10-02","t":"(천공 영상 5년치 분석)①윤 대통령 당선되자 천공 유튜브 4개 중 1개는 '국정분야'","u":"https://www.newstomato.com/ReadNews.aspx?no=1241503&fbclid=IwY2xjawGAWdJleHRuA2FlbQIxMAABHWlOTCrUOnIBmB48dzGBlFLd8G6HUohaSPG_wE8XHBQwURv7YyQuadDdNA_aem_90FwU3UDBXGo1elH-b6zWw","k":"기사","o":"뉴스토마토"},{"d":"2024-10-02","t":"(천공 영상 5년치 분석)②천공 \"서울·경기 통합\" 꺼내자 여당은 '메가서울'","u":"https://www.newstomato.com/ReadNews.aspx?no=1241371&fbclid=IwY2xjawGAWc9leHRuA2FlbQIxMAABHS5L0dFf2X5QXoBNsIZyakwnsVBwurJ1KDcl9daSg4kGOolyAGwAaba7bg_aem_da4B2P8ngo51WEgpg0_aWQ","k":"기사","o":"뉴스토마토"},{"d":"2024-09-28","t":"기어코 승리를 이룬 아이유에 대하여","u":"https://www.newstong.co.kr/view3.aspx?seq=1241356&allSeq=19672&txtSearch&cate=19672&cnt=-4&subCate&order=default&newsNo=0&fbclid=IwY2xjawGAWddleHRuA2FlbQIxMAABHauNsTm1vp1hUNFwJ-CGwAm0c2pQc-WXjtZo7aEmyaKIN7BTf8uItLYM-A_aem_EYRE5HyHYq1yGNwCJQixgw","k":"기사","o":"뉴스통"},{"d":"2024-09-20","t":"(명절도 비켜간 쪽방촌)①\"고향 갈 차비라도 있었으면…\"","u":"https://www.newstomato.com/ReadNews.aspx?no=1240550","k":"기사","o":"뉴스토마토"},{"d":"2024-08-23","t":"위기를 넘어, 대학언론 변화 방향을 논하다","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003056735","k":"기사","o":"오마이뉴스"},{"d":"2024-07-08","t":"T1, e스포츠 월드컵 초대 우승팀 등극 … MVP는 페이커","u":"https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003044341","k":"기사","o":"오마이스타"},{"d":"2024-06","t":"‘공익 활동을 위한 사진 기초’ - 마포청년나루","u":"","k":"출강·외주","o":"외주용역"},{"d":"2024-04-07","t":"1분 만에 마감되는 MZ세대 봉사활동... 그 인기 비결","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003018458","k":"기사","o":"오마이뉴스"},{"d":"2024-04","t":"‘렛츠 테이크 어 포-토’ - 한국체육대학보","u":"","k":"출강·외주","o":"외주용역"},{"d":"2024-02-09","t":"5천만원까지 무이자 대출... 반지하 탈출기","u":"https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003001291","k":"기사","o":"오마이뉴스"},{"d":"2024-01-25","t":"콜업 직후 광동 프릭스 ‘업셋’ 이끈 ‘불’ 송선규를 만나다 [LCK]","u":"https://www.kukinews.com/article/view/kuk202401250001","k":"기사","o":"쿠키뉴스"},{"d":"2024-01-24","t":"불 \"언젠가는 기회가 온다는 마음으로 간절히 임했다\" / 쿠키뉴스","u":"https://www.youtube.com/watch?v=0kuRAF-YwUk","k":"기사","o":"쿡깸 / 쿠키뉴스 게임"},{"d":"2024-01-22","t":"새롭게 등장한 ‘공허 유충’, 각 구단의 밸류 판단은 [LCK]","u":"https://www.kukinews.com/article/view/kuk202401210020","k":"기사","o":"쿠키뉴스"},{"d":"2024-01-17","t":"장혜영 의원, “약자 위한 꺾이지 않는 목소리 낼 것” [쿠키인터뷰]","u":"https://www.kukinews.com/article/view/kuk202401170279","k":"기사","o":"쿠키뉴스"},{"d":"2024-01-04","t":"비행선까지 띄운 강성 이용자 시위…업계·전문가는 “우려”","u":"https://www.kukinews.com/article/view/kuk202401030247","k":"기사","o":"쿠키뉴스"},{"d":"2024-01-01","t":"구기향 총괄 “라이엇 게임즈, 2024년엔 국외 문화유산 환수에 집중” [쿠키인터뷰]","u":"https://www.kukinews.com/article/view/kuk202312250052","k":"기사","o":"쿠키뉴스"},{"d":"2024-01","t":"'2024 대학언론인 콘퍼런스: 불씨' 주도","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2023-12-29","t":"계약 60% 해지, 넥슨 하청 탓…‘뿌리’는 버티고 있다","u":"https://www.kukinews.com/article/view/kuk202312290213","k":"기사","o":"쿠키뉴스"},{"d":"2023-12-19","t":"게임 스토리텔링 끝판왕, ‘GCL’ [겜튜버]","u":"https://www.kukinews.com/article/view/kuk202312180305","k":"기사","o":"쿠키뉴스"},{"d":"2023-12-15","t":"표식 \"'데프트'의 마지막 시즌, 후회 없게 해주겠다\" / 쿠키뉴스","u":"https://www.youtube.com/watch?v=39Tl6oQ_cFE","k":"기사","o":"쿡깸 / 쿠키뉴스 게임"},{"d":"2023-12","t":"‘현직 기자가 알려주는 필름카메라’ - 이천청년성장아카데미 시즌2","u":"","k":"출강·외주","o":"외주용역"},{"d":"2023-11-27","t":"‘집게손’이 뭐라고…연이은 사과로 ‘페미 사상검증’ 부추기는 게임업계","u":"https://www.kukinews.com/article/view/kuk202311270024","k":"기사","o":"쿠키뉴스"},{"d":"2023-11","t":"‘취업, 창업 대신 활동가’ - 이천청년성장아카데미 시즌2","u":"","k":"출강·외주","o":"외주용역"},{"d":"2023-10-14","t":"‘카트라이더’ 중국 서버로 이주하는 이용자들…후속작 ‘드리프트’는 외면","u":"https://www.kukinews.com/article/view/kuk202310140027","k":"기사","o":"쿠키뉴스"},{"d":"2023-10-09","t":"드디어 시작된 ‘LoL 2023 월드 챔피언십’…당신이 알아야 할 모든 것","u":"https://www.kukinews.com/article/view/kuk202310060203","k":"기사","o":"쿠키뉴스"},{"d":"2023-10-09","t":"팀 BDS, WQS 승리해 2023 롤드컵 막차 탔다…창단 첫 진출 [롤드컵]","u":"https://www.kukinews.com/article/view/kuk202310090060","k":"기사","o":"쿠키뉴스"},{"d":"2023-10","t":"‘렛츠 테이크 어 포-토’ - 닛커넥트 니트컬쳐데이","u":"","k":"출강·외주","o":"외주용역"},{"d":"2023-10","t":"대학언론인 아카데미 시그니처 코스 4기 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2023-09-27","t":"못 깨는데 어떻게 리뷰를 써요…‘P의 거짓’ 해봤더니","u":"https://www.kukinews.com/article/view/kuk202309260243","k":"기사","o":"쿠키뉴스"},{"d":"2023-09-24","t":"‘리그 오브 레전드’, 들어는 봤는데 볼 줄 모른다면 [아시안게임]","u":"https://www.kukinews.com/article/view/kuk202309230021","k":"기사","o":"쿠키뉴스"},{"d":"2023-09-23","t":"오너 “꼭 이 멤버들과 함께 우승을 한번 해보고 싶다” / 쿠키뉴스","u":"https://www.youtube.com/watch?v=dTAgu0xYYh0","k":"기사","o":"쿡깸 / 쿠키뉴스 게임"},{"d":"2023-08-19","t":"‘도장깨기’ T1, KT 제치고 ‘2023 LCK 서머’ 결승 진출 [쿠키포토]","u":"https://www.kukinews.com/article/view/kuk202308190036","k":"기사","o":"쿠키뉴스"},{"d":"2023-08","t":"대학언론인 아카데미 클래스 - 쿠키뉴스 민수미 기자의 '잘 쓰기 보다 어려운 잘 고치기' 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2023-07-13","t":"“핫둘셋넷!” 우리 역사 배우는 ‘티모 문화유산 원정대’ [가봤더니]","u":"https://www.kukinews.com/article/view/kuk202307090047","k":"기사","o":"쿠키뉴스"},{"d":"2023-06-27","t":"모험가들에게 물었다…“왜 ‘로스트아크’에 화가 나셨나요”","u":"https://www.kukinews.com/article/view/kuk202306270073","k":"기사","o":"쿠키뉴스"},{"d":"2023-06-17","t":"‘마비노기’ 19주년, 밀레시안과 함께 만든 ‘판타지 파티’ [가봤더니]","u":"https://www.kukinews.com/article/view/kuk202306170015","k":"기사","o":"쿠키뉴스"},{"d":"2023-06","t":"‘새내기였던 나, 대학언론인이 된 이유’ - 크로플 라이브 ‘현직 언론인과 함께하는 청소년 진로 특강’","u":"","k":"출강·외주","o":"외주용역"},{"d":"2023-06","t":"대학언론인 아카데미 세션 - 전성현 디자이너 코스 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2023-05-17","t":"지상과 지하 사이, 질량 보존의 법칙 [아직, 반지하③]","u":"https://www.kukinews.com/article/view/kuk202305120096","k":"기사","o":"쿠키뉴스"},{"d":"2023-05-15","t":"도망쳐야 한다, 물이 차오르기 전에 [아직, 반지하①]","u":"https://www.kukinews.com/article/view/kuk202305120051","k":"기사","o":"쿠키뉴스"},{"d":"2023-04","t":"대학언론인 아카데미 시그니처 코스 3기 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2023-02","t":"북저널리즘 광고 협업","u":"","k":"활동 소식","o":"대학알리"},{"d":"2023-01","t":"아름다운재단 변화의 시나리오 프로젝트 사업 선정","u":"","k":"활동 소식","o":"대학알리"},{"d":"2022-12","t":"2022 국정감사 - 교육부 서면 질의","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-12","t":"국회 운영위원회 2023년도 예산안 심사 - 국가인권위원회 서면 질의","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-12","t":"대학알리 - ﻿대학언론의 위기 극복과 대학 내 언론자유 실현을 위한 협약","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-12","t":"대학언론인 네트워크 - 대학언론의 위기 극복과 대학 내 언론자유 실현을 위한 협","u":"","k":"활동 소식","o":"대학알리"},{"d":"2022-12","t":"쿠키뉴스 청년기자단 4기 운영진 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-11","t":"‘대학 내 언론자유 실현을 위하여’ - MAS(미디어액티비즘스쿨)","u":"","k":"출강·외주","o":"외주용역"},{"d":"2022-11","t":"‘새내기였던 나, 미디어 액티비스트가 된 이유’ - 한남대학교 사회적경제기업학과","u":"","k":"출강·외주","o":"외주용역"},{"d":"2022-11","t":"미디어 액티비즘 스쿨(MAS) - '대학 내 언론자유 실현을 위해' 출강","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-11","t":"서울시 공익활동공간 삼각지 성과공유회 참여","u":"","k":"활동 소식","o":"대학알리"},{"d":"2022-11","t":"서울시 시민 개방 홍보 공모 선정","u":"","k":"활동 소식","o":"대학알리"},{"d":"2022-11","t":"한남대학교 사회적경제기업학과 - '새내기였던 나, 미디어 액티비스트가 된 이유' 출강","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-10","t":"‘대학 내 언론자유 국회가 나서서 실현하라’ 공동 성명","u":"","k":"활동 소식","o":"대학알리"},{"d":"2022-10","t":"2022 국정감사 - 서울대학교 총장 대면 질의","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-10","t":"대학 내 언론자유, 국회가 나서서 실현하라 성명","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-08","t":"‘자생력을 갖춘 대외학생단체 사례 공유’ - ‘제1회 대학생활 콘퍼런스’ 유니브엑스포 서울","u":"","k":"발제·저술","o":"저작"},{"d":"2022-08","t":"‘젠더 갈등의 원인 해소 및 성평등 실현’ 토론회 공동 주관","u":"","k":"활동 소식","o":"대학알리"},{"d":"2022-08","t":"‘젠더갈등의 원인 해소 및 성평등 실현을 위한 토론회’ 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-08","t":"제1회 대학생활 콘퍼런스 기조발제","u":"","k":"활동 소식","o":"대학알리"},{"d":"2022-07","t":"2022 서울청년정책콘테스트 참가","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-07","t":"고등교육법 개정안(대학언론법) 제작, 윤영덕 의원 대표 발의","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-06","t":"‘청년 정책 사각지대 발견 및 형평성 제안’ 토론회 공동 주관","u":"","k":"활동 소식","o":"대학알리"},{"d":"2022-06","t":"‘청년정책 사각지대 발견 및 방향성 제안 토론회' 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-06","t":"쿠키뉴스 청년기자단 3기 운영진 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-05","t":"8회 지방선거 대응 - 대학언론 탄압 발생 시 대응 서약 및 학생자치활동 및 학업 외 활동 지원 조례 요청","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-04","t":"'대학 내 언론자유 실현을 위한 국회 토론회' 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-02","t":"‘졸업을 미뤘다, 대학언론을 위해’ - 청년을 위한 나라는 없다","u":"","k":"발제·저술","o":"저작"},{"d":"2022-02","t":"더불어민주당의 대학 내 언론자유 실현을 위한 정책협약","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-02","t":"제1회 대학알리 기자상 개최","u":"","k":"활동 소식","o":"대학알리"},{"d":"2022-02","t":"청년정의당의 대학 내 언론자유 실현을 위한 정책협약, 대선 공약화","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-01","t":"2022 대선대응 청년행동 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-01","t":"비민주적 학칙 폐지 캠페인 주도","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2022-01","t":"쿠키뉴스 기고 - ‘대학언론에 대한 여전한 탄압과 정책제언’","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-12","t":"'룰은 우리가 정한다, 비민주적 학칙 부수기' - 제10회 전국대학학생회캠프","u":"","k":"발제·저술","o":"저작"},{"d":"2021-12","t":"‘시민참여와 시민사회 활성화를 위한 국회 토론회’ - 국회","u":"","k":"발제·저술","o":"저작"},{"d":"2021-12","t":"‘헌법 위의 학칙, 인권 없는 학생’ - 대통령직속 국가교육회의 - 제1차 학생자치포럼 '대학의 미래, 학생이 말하다’","u":"","k":"발제·저술","o":"저작"},{"d":"2021-12","t":"대통령직속 국가교육회의 - 제1차 학생자치포럼 '대학의 미래, 학생이 말하다' 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-12","t":"숭대시보 언론탄압사태 - 대학 본부 규탄 기자회견 집행, 연대 대자보 부착, 성명 작성","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-12","t":"제10회 전국대학학생회캠프 - '룰은 우리가 정한다, 비민주적 학칙 부수기' 출강","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-12","t":"쿠키뉴스 청년기자단 2기 운영진 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-11","t":"'2022 대선 후보들과 MZ 세대, 청년 정책을 이야기하다' - 새로운물결 김동연 대선 후보 편","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-11","t":"2021 국정감사 - 국가인권위원회 대면 질의","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-11","t":"2021 국정감사 - 한국대학교육협의회, 한국전문대학교육협의회 서면 질의","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-11","t":"2021 유니브페스티벌 참가","u":"","k":"활동 소식","o":"대학알리"},{"d":"2021-11","t":"2022 대선 후보들과 MZ 세대, 청년 정책을 이야기하다' - 정의당 심상정 대선 후보 편","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-11","t":"교육부 대학재정장학과, 청년정책과 면담","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-10","t":"'2022 대선 후보들과 MZ 세대, 청년 정책을 이야기하다' - 국민의힘 유승민 대선 후보 편","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-10","t":"'2022 대선후보들과 MZ세대, 청년 정책을 이야기하다' 국민의힘 원희룡 대선 후보 편","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-10","t":"2021 NPO 파트너페어 참가","u":"","k":"활동 소식","o":"대학알리"},{"d":"2021-10","t":"2021 NPO파트너페어 참가","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-10","t":"2021 국정감사 - 교육부 서면 질의","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-10","t":"대학언론인 아카데미 시그니처 코스 2기 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-09","t":"'열악한 학생자치 실태와 대학 공공성 강화를 위한 지원 정책 방향' 국회 토론회 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-09","t":"‘헌법 위의 학칙, 인권 없는 학생’ - 열악한 학생자치 실태와 대학 공공성 강화를 위한 지원 정책 방향 : 학생자치 전환 및 지속가능성을 위한 연속 공론장 3, 국회 토론회","u":"","k":"발제·저술","o":"저작"},{"d":"2021-09","t":"대학생, 언론중재법을 이야기하다 : 국회의원 초청 토론 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-09","t":"대학언론인 상담센터 개시","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-09","t":"충청지역 학보사 포럼 : 충청권 학보 위기와 미래 발제","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-09","t":"학생자치 전환 및 지속가능성을 위한 연속 공론장 공동 주최","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-08","t":"대학언론인 아카데미 클래스 - 한겨레 김진철 기자의 \u003c글쓰기와 논작문>","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-08","t":"쿠키뉴스 객원기자 1기 운영진 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-08","t":"쿠키뉴스의 대학언론인 성장 지원을 통한 사회공헌 실현에 관한 협약","u":"","k":"활동 소식","o":"대학알리"},{"d":"2021-07","t":"‘대학의 독립언론과 대학알리’ - 우물밖개구리 ‘지역 미디어가 궁금해’","u":"","k":"출강·외주","o":"외주용역"},{"d":"2021-07","t":"'학생자치를 대하는 우리들의 자세' - 제9회 전국대학학생회캠프","u":"","k":"발제·저술","o":"저작"},{"d":"2021-07","t":"대학언론인 아카데미 클래스 집행 - '씨리얼' 황민아 PD의 \u003c시선을 담는 영상, 시선을 비추는 사람>","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-07","t":"서울시 공익활동공간 삼각지 입주","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-07","t":"제9회 전국대학학생회캠프 - '학생자치를 대하는 우리들의 자세' 출강","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-06","t":"‘헌법 위의 학칙, 인권 없는 학생’ - 더불어민주당 국회 교육위원 소통, 경청 정책간담회 '대학생과 대학원생에 듣는 문재인 정부 고등교육정책 평가와 향후 과제’","u":"","k":"발제·저술","o":"저작"},{"d":"2021-06","t":"2021 비영리스타트업 오픈아카데미 - 사회문제 대안 찾기를 위한 탐색활동 지원사업 수주","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-06","t":"2021 유니브엑스포 서울 참가","u":"","k":"활동 소식","o":"대학알리"},{"d":"2021-06","t":"국민신문고를 통한 교육부 민원","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-06","t":"대학언론인 아카데미 클래스 집행 - 천관율 대담","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-06","t":"더불어민주당 국회 교육위원 소통, 경청 정책간담회 '대학생과 대학원생에 듣는 문재인 정부 고등교육정책 평가와 향후 과제' 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-05","t":"대학언론인 아카데미 시그니처 코스 1기 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-05","t":"대학언론인 아카데미 클래스 집행 - '추적단 불꽃'의 디지털 성범죄 추적기","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2021-05","t":"천원펀딩 캠페인 진행","u":"","k":"활동 소식","o":"대학알리"},{"d":"2021-03-15","t":"간식행사를 넘어서 : 2010년대 대학 총학생회 아카이브","u":"https://univalli.com/news/article.html?no=23329","k":"기사","o":"대학알리"},{"d":"2021-03","t":"‘사진 기초’, ‘대학언론의 위기 원인 분석 및 대안 토론, 실천하기’, ‘대학독립언론, 학생자치언론기구 창간하기’ - 대학언론인 아카데미 시그니처 코스 1기","u":"","k":"출강·외주","o":"외주용역"},{"d":"2021-03","t":"‘서울시 청년정책의 발전방향 정책간담회’ - 서울시의회","u":"","k":"발제·저술","o":"저작"},{"d":"2021-03","t":"서울시 비영리민간단체 공익활동지원사업 수주","u":"","k":"활동 소식","o":"대학알리"},{"d":"2021-01","t":"AIESEC in Korea YouthSpeak Forum 2021 참가","u":"","k":"활동 소식","o":"대학알리"},{"d":"2021-01","t":"비영리민간단체 등록","u":"","k":"활동 소식","o":"대학알리"},{"d":"2020-12","t":"'대학언론의 위기와 미래' 온라인 포럼 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2020-12","t":"'삶을 추구하는 과정과 비영리스타트업 창업' - 단국대학교","u":"","k":"출강·외주","o":"외주용역"},{"d":"2020-12","t":"\u003c건대알리>, \u003c중부알리> 창간","u":"","k":"활동 소식","o":"대학알리"},{"d":"2020-11","t":"‘헌법 위의 학칙, 인권 없는 학생’ - 국무조정실 청년정책추진단 ‘대학, 누구를 위한 것인가’","u":"","k":"발제·저술","o":"저작"},{"d":"2020-11","t":"국무조정실 청년정책추진단 '대학, 누구를 위한 것인가' 공론장 참여","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2020-11","t":"대학사회의 언론자유실현을 위한 법률 개정 요청 - 청년정의당","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2020-10","t":"2020 NPO 파트너페어 참가","u":"","k":"활동 소식","o":"대학알리"},{"d":"2020-10","t":"2020 소셜벤처 경연대회 대학생 부문 서울권역 입상","u":"","k":"활동 소식","o":"대학알리"},{"d":"2020-10","t":"뉴스전문포털 검색 제휴","u":"","k":"활동 소식","o":"대학알리"},{"d":"2020-10","t":"대학사회의 언론자유실현을 위한 법률 개정 요청 - 이탄희 의원실","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2020-09","t":"코로나19 대학등록금 추적뉴스 객원기자단 운영","u":"","k":"활동 소식","o":"대학알리"},{"d":"2020-08","t":"ㅍㅍㅅㅅ 콘텐트 제휴","u":"","k":"활동 소식","o":"대학알리"},{"d":"2020-07","t":"유니브엑스포 서울 참가","u":"","k":"활동 소식","o":"대학알리"},{"d":"2020-06","t":"‘대학알리의 방향성과 재창간’ - 비영리스타트업 인큐베이팅 사업 성과공유회","u":"","k":"발제·저술","o":"저작"},{"d":"2020-06","t":"서울시NPO지원센터 비영리스타트업 콘텐츠 제작 대행 사업 수주","u":"","k":"활동 소식","o":"대학알리"},{"d":"2020-05","t":"'대학언론인, 만납시다' 대전 간담회 집행","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2020-03","t":"비영리단체 \u003c대학언론인 네트워크> 기획 및 출범","u":"","k":"활동 소식","o":"대학언론인 네트워크"},{"d":"2020-02","t":"서울시NPO지원센터 비영리스타트업 후속지원 사업 수주","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-12","t":"사랑의열매 다음세대재단 비영리스타트업 인큐베이팅 사업 수주","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-11","t":"‘비영리독립언론 대학알리’ - 2019 비영리스타트업 쇼케이스","u":"","k":"발제·저술","o":"저작"},{"d":"2019-11","t":"2019 비영리스타트업 쇼케이스 참가","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-11","t":"서울청년주간 청년활동박람회","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-11","t":"줌인터넷, 뉴스랭키 검색 제휴","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-10","t":"2019 NPO 파트너페어 참가","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-09","t":"구글 검색 제휴","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-09","t":"대학알리 재창간","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-08","t":"‘대학생의 알권리를 위하여’ - 비영리스타트업 1차네트워킹포럼 ‘사회문제DIY-스스로 만들어가는 공익활동들’","u":"","k":"발제·저술","o":"저작"},{"d":"2019-06","t":"\u003c가대알리> 창간","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-06","t":"비영리스타트업 네트워킹 포럼 참가","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-05","t":"대학언론협동조합 퇴임식, 대학알리 MT","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-03","t":"서울시NPO지원센터 비영리스타트업 지원사업 수주","u":"","k":"활동 소식","o":"대학알리"},{"d":"2019-02","t":"대학알리 재창간 TF 출범","u":"","k":"활동 소식","o":"대학알리"}]</script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/&lt;(?=S)/g,'&lt;⁠').replace(/(S)&gt;/g,'$1⁠&gt;');
+const safe=u=>/^https?:\/\//.test(u||'')?esc(u):'';
+const EV=JSON.parse($('#ev').textContent);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.add('hide'),2400)};
+const views=$$('main>section[data-v]');
+function show(){
+  let h=location.hash.slice(1)||'home',target=null;
+  if(h==='report'){h='support';target='report'}
+  if(h.startsWith('story-')){target=h;h='home'}
+  const v=views.find(s=>s.dataset.v===h)||views[0];
+  views.forEach(s=>s.classList.toggle('hide',s!==v));
+  const top=v.dataset.top||v.dataset.v;
+  $$('nav.mn a').forEach(a=>a.dataset.r===top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(v.dataset.v==='support')cal();
+  if(target){const t=document.getElementById(target);if(t){t.scrollIntoView({block:'center',inline:'start',behavior:reduce?'auto':'smooth'});return}}
+  scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+// 성과보고 달력
+const t0=new Date(),nowKey=t0.getFullYear()+'-'+String(t0.getMonth()+1).padStart(2,'0');
+const withDay=EV.filter(e=>e.d.length===10&&e.d.slice(0,7)<=nowKey);
+let cur=withDay.length?withDay[0].d.slice(0,7):nowKey;
+function cal(){
+  const box=$('[data-report]');const[y,m]=cur.split('-').map(Number);
+  const days={},mo=[];EV.forEach(e=>{if(e.d.startsWith(cur)){if(e.d.length===10)(days[+e.d.slice(8)]=days[+e.d.slice(8)]||[]).push(e);else mo.push(e)}});
+  const first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate();
+  let h=['일','월','화','수','목','금','토'].map(w=>'<div class="wd">'+w+'</div>').join('');
+  for(let i=0;i<first;i++)h+='<div class="day e"></div>';
+  for(let d=1;d<=n;d++)h+='<div class="day'+(days[d]?' has':'')+'"'+(days[d]?' title="'+esc(days[d].map(e=>e.t).join(' / '))+'"':'')+'>'+d+'</div>';
+  $('[data-grid]',box).innerHTML=h;$('[data-month]',box).textContent=y+'년 '+m+'월';$('[data-mtitle]',box).textContent=m+'월에 한 일';
+  const list=Object.keys(days).sort((a,b)=>b-a).flatMap(d=>days[d]).concat(mo);
+  $('[data-mlist]',box).innerHTML=list.length?list.map(e=>'<li><span class="d">'+esc(e.d.replace(/-/g,'.'))+'</span>'+(safe(e.u)?'<a href="'+safe(e.u)+'" target="_blank" rel="noopener">'+esc(e.t)+'</a>':esc(e.t))+'<small>'+esc(e.k)+' · '+esc(e.o)+'</small></li>').join(''):'<li>이 달은 비어 있습니다.</li>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-later],[data-next]');if(!b)return;
+  if(b.hasAttribute('data-later')){e.preventDefault();toast('이 시안에서는 홈·사진·후원·연락 쪽만 만들었습니다');return}
+  if(b.dataset.cal){const[y,m]=cur.split('-').map(Number);const d=new Date(y,m-1+Number(b.dataset.cal),1);cur=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');cal();return}
+  if(b.dataset.board){const bd=$('.board');bd.scrollBy({left:Number(b.dataset.board)*Math.min(420,bd.clientWidth),behavior:reduce?'auto':'smooth'});return}
+  if(b.dataset.copy){const v=b.dataset.copy;const done=()=>{toast(b.classList.contains('tab')?'이메일 주소를 복사했습니다':'계좌번호를 복사했습니다');if(b.classList.contains('tab'))b.classList.add('torn')};(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(done,()=>toast(v));return}
+  if(b.dataset.src){const g=b.closest('[data-gal]'),im=$('[data-main]',g),s=b.dataset.src;im.src=s+'-960.webp';im.srcset=s+'-480.webp 480w, '+s+'-960.webp 960w, '+s+'-1440.webp 1440w';$$('.th',g).forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+});
+document.addEventListener('keydown',e=>{if(document.activeElement===$('.board')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();$('.board').scrollBy({left:(e.key==='ArrowRight'?1:-1)*420,behavior:reduce?'auto':'smooth'})}});
+show();
+}
+</script>
+</body>
+</html>

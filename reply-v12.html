@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차종관 사이트 12차 시안 · 물어보신 것의 답</title>
+<link rel="icon" href="v12/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/wanted.f8db9cdf16.woff2) format("woff2");font-weight:400 950;font-style:normal;font-display:swap}
+:root { color-scheme: light dark; --paper:#faf9f6; --surface:#f2f0eb; --line:#e4e1da; --line-2:#cbc7be; --ink:#1f2023; --ink-2:#4f5156; --ink-3:#6b6d72; --lamp:#ffd84a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#18191b; --surface:#202124; --line:#2f3135; --line-2:#45484d; --ink:#e9e7e2; --ink-2:#bdbbb5; --ink-3:#9c9a95; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 "Wanted Sans Variable", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+.w { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 40px) 96px; }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.35; margin: 64px 0 12px; padding-top: 32px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; line-height: 1.4; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 18px; color: var(--ink-2); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pages { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+.pages li { counter-increment: n; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pages li:last-child { border-bottom: 1px solid var(--line); }
+.pages li::before { content: counter(n); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 1px; }
+.pages a { font-weight: 600; font-size: 18px; }
+.pages span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots, ol.qs, ol.todo { padding: 0; list-style: none; margin: 0; }
+ul.dots li { position: relative; padding-left: 16px; margin: 8px 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+ol.qs { counter-reset: q; }
+ol.qs > li { counter-increment: q; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; margin: 12px 0; }
+ol.qs > li::before { content: "Q" counter(q); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-3); padding-top: 2px; }
+ol.todo { counter-reset: t; }
+ol.todo li { counter-increment: t; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+ol.todo li:last-child { border-bottom: 1px solid var(--line); }
+ol.todo li::before { content: counter(t); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+ol.todo + p { margin-top: 16px; }
+ol.todo b { font-weight: 600; }
+ol.todo span { display: block; font-size: 15px; color: var(--ink-3); }
+ul.dots li > b:first-child { display: block; font-weight: 600; }
+.mark { width: 32px; height: 32px; display: block; margin-bottom: 20px; }
+.foot { margin-top: 64px; font-size: 14px; color: var(--ink-3); }
+table.cost { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+table.cost th, table.cost td { padding: 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+table.cost th, table.cost td { padding-left: 20px; }
+table.cost th:first-child, table.cost td:first-child { text-align: left; padding-left: 0; }
+table.cost thead th { border-top: 0; padding-top: 0; font-size: 15px; color: var(--ink-3); }
+table.cost tfoot th, table.cost tfoot td { font-weight: 600; border-top-color: var(--line-2); border-bottom: 1px solid var(--line-2); }
+table.cost small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+ol.qs p { margin: 0 0 .5em; }
+ol.qs ul.dots { margin: 6px 0 10px; }
+ol.qs ul.dots li { font-size: 16px; }
+.back { font-size: 15px; color: var(--ink-3); margin: 0 0 28px; }
+nav.toc { margin: 24px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14em; column-gap: 24px; }
+nav.toc li { margin: 0; font-size: 16px; break-inside: avoid; }
+nav.toc a, .back a, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+nav.toc a { min-width: 44px; }
+a[href="review/"] { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 3px 4px 0; }
+a[href="review/"]:focus-visible { outline-offset: 1px; }
+ol.todo b a { display: block; padding: 10px 0; margin: -10px 0; }
+</style>
+</head>
+<body>
+<main class="w">
+
+<p class="back"><a href="./">← 12차 시안 안내 첫 쪽</a></p>
+<h1>물어보신 것의 답</h1>
+<p class="lead">보내 주신 답과 피드백에서 물어보시거나 자세히 알려 달라고 하신 것에 답을 적었습니다.</p>
+<nav class="toc" aria-label="차례"><ol>
+<li><a href="#sns">SNS 자료 알림</a></li>
+<li><a href="#auto">자동으로 만들기와 에이전트 연동</a></li>
+<li><a href="#work">외주용역 전체 목록</a></li>
+<li><a href="#y20">2020년에 무슨 일이었나요</a></li>
+<li><a href="#y21">2021년에 무슨 일이었나요</a></li>
+<li><a href="#found">그 밖에 찾은 것</a></li>
+<li><a href="#differ">적어 주신 것과 자료가 다른 것</a></li>
+</ol></nav>
+
+<h2 id="sns">SNS 자료 알림</h2>
+<p>만들었습니다. 관리자 페이지 첫 화면에 한 달에 한 번 ‘SNS 자료 받을 때입니다’가 뜨고, 인스타그램과 페이스북에서 JSON 파일을 내려받는 순서가 함께 나옵니다. 받으신 뒤 ‘이번 달은 했어요’를 누르면 다음 달까지 사라집니다. 메일이나 문자로 보내는 알림은 아니어서 관리자 페이지를 여셔야 보입니다.</p>
+
+<h2 id="auto">자동으로 만들기와 에이전트 연동</h2>
+<p>말씀하신 대로 나중에 차근히 하겠습니다. 시작하기 전에 필요한 일은 <a href="prepare-v12.html#later">준비해 주실 것</a>에 적었습니다.</p>
+
+<h2 id="work">외주용역 전체 목록</h2>
+<p>지금까지 찾은 외주용역과 아르바이트를 <a href="prepare-v12.html#work">연도별 목록</a>으로 만들었습니다. 빠진 일만 알려 주시면 됩니다.</p>
+
+<h2 id="y20">2020년에 무슨 일이었나요</h2>
+<ul class="dots">
+<li><b>8월 21일 ‘창작자의 방’</b>미디어눈의 청년 모임 ‘눈랩’과 함께한 온라인 자리입니다. 오후 5시부터 6시까지 열렸고, ‘대학 알리’라는 이름으로 들어가 계셨습니다. 만드신 결과물이 없어 싣지 않았습니다.</li>
+<li><b>10월 22일 혜화</b>학생회와 학생자치를 연구하는 분들의 집단 인터뷰로 보입니다. 저녁 7시부터 9시까지였습니다.</li>
+<li><b>12월 4일 촬영</b>낮에는 구성안을 들고 알맹상점 인터뷰 촬영에 함께하셨습니다. 이 촬영은 영상 두 편으로 나왔고, <a href="v12/news/2021-01-27-8d9ee4/">새 글</a>로 올렸습니다. 저녁에는 평창으로 출장을 가셨습니다. 이 출장으로 만든 다큐멘터리도 <a href="v12/news/2020-12-29-c34eb8/">새 글</a>로 올렸습니다.</li>
+<li><b>12월 9일 배달앱 제안</b>장애 유형별로 이용할 수 있는 매장을 배달앱에 표시하자는 제안서입니다. 메일 초안은 있지만 보내셨다는 기록은 없습니다.</li>
+</ul>
+
+<h2 id="y21">2021년에 무슨 일이었나요</h2>
+<ul class="dots">
+<li><b>2월 25일 보라색 배경</b>‘21세기 가족사진 챌린지’ 영상을 찍은 날입니다. 이 캠페인을 기획하셨습니다. 현장 사진을 <a href="v12/news/2021-04-01-cdd855/">챌린지 글</a>에 넣었습니다.</li>
+<li><b>3월 9일 책장 앞 인터뷰</b>같은 챌린지에 참여한 닥터베르 작가의 인터뷰를 찍은 날입니다. ‘PQ빈티지상점’ 14화로 나왔고, <a href="v12/news/2021-04-01-cdd855/">챌린지 글</a>에 더했습니다.</li>
+<li><b>5월 28일 전시</b>사랑의열매와 다음세대재단이 연 비영리스타트업 성과공유회입니다. 관람 신청을 하고 보러 가셨습니다.</li>
+<li><b>7월 19일 전주</b>낮에 도착해 저녁 기차로 돌아오신 것까지만 확인했습니다. 무슨 일로 가셨는지 적힌 자료가 없어 싣지 않았습니다.</li>
+<li><b>8월 23일 사진 강의</b>강의를 하신 날이 아니라, 사진 강의를 듣고 싶은지 묻는 투표를 올리신 날입니다.</li>
+<li><b>9월 16일 인터뷰</b>비영리스타트업 ‘무브아이티’ 인터뷰입니다. 10월 15일 대학알리 기사로 실렸고, 찍으신 사진으로 <a href="v12/news/2021-10-15-f200c3/">새 글</a>을 올렸습니다.</li>
+<li><b>11월 11일 단국대</b>아는 분의 졸업전시를 축하하러 가신 것으로 보입니다.</li>
+<li><b>12월 9일 수습기자 교육</b>글은 9일에 올리셨지만 교육은 8일 저녁이었습니다. 장소는 찾지 못했습니다.</li>
+</ul>
+
+<h2 id="found">그 밖에 찾은 것</h2>
+<ul class="dots">
+<li><b>빅이슈</b>MIRROR가 실린 호는 174호입니다. MIRROR 12기 모집 공고에 적혀 있습니다.</li>
+<li><b>오마이뉴스</b>제휴를 맺었다는 자료는 없습니다. 대학알리를 소개한 기사가 2020년 9월에 두 건, 2021년 8월에 한 건 실렸습니다.</li>
+<li><b>2019년 소셜벤처 경연대회</b>1차 서류에서 떨어졌다고 이듬해에 쓰셨습니다.</li>
+<li><b>IF2019</b>2019년 10월 신촌에서 열린 스타트업 거리축제입니다. 구경하러 가신 것으로 보고 싣지 않았습니다.</li>
+<li><b>언론재단 343기 교육</b>2023년 7월에 들으신 교육이 343기로 보입니다. 언론재단 누리집에 직접 쓰신 343기 후기가 있습니다. 말씀하신 대로 글에서는 기수를 뺐고, 2023년 7월에 들으신 것으로 적었습니다.</li>
+<li><b>2022년 6월 10일 민주항쟁 기념식</b>이은주 의원실 일로 가셨습니다. 그날 저녁 의원 이름으로 올라간 기념일 글을 두고 “첫 글을 써봤다”고 적으셨습니다.</li>
+<li><b>2022년 5월 4일 한국교육개발원 포럼</b>오후 2시에 시작했고 2시 43분에는 이미 국회 밖에 계셨습니다. 잠깐 들르신 것으로 보고 싣지 않았습니다.</li>
+<li><b>2026년 2월 5일 서울대저널</b>대학교지 네트워크를 준비하던 모임입니다. 결과물이 없어 싣지 않았습니다.</li>
+<li><b>2026년 2월 20일 참여연대</b>〈참여사회〉 회원 인터뷰를 촬영하신 날입니다. <a href="v12/news/2026-03-03-44723e/">실린 글</a>에 넣었습니다.</li>
+<li><b>2026년 8월 23일 심사</b>새 심사가 아니라 5월에 하신 심사를 돌아본 글이었습니다.</li>
+<li><b>2026년 12월 5일 외대교지</b>대언넷 성명문을 공유하신 글이었습니다.</li>
+<li><b>2016년 5월 밴드프로젝트</b>네이버 BAND 서포터즈 과제로 낸 카드뉴스 ‘통학생이 자취하고 싶어지는 순간들’의 사진이었습니다. <a href="v12/news/2016-05-15-c16920/">글</a>에 더했습니다.</li>
+<li><b>2014년 11월 새마을금고</b>명절 선물 배송 말고 아르바이트가 하나 더 있었습니다. 달력을 나눠 주신 일이고, <a href="v12/news/2014-11-24-5a7c1e/">새 글</a>로 올렸습니다.</li>
+<li><b>한신학보 590호</b>대학언론인 네트워크 집행위원장으로 하신 인터뷰가 실려 있습니다. 드라이브에 있는 신문 PDF에서 확인했고, 언론보도에 실린 글은 그대로 두었습니다.</li>
+<li><b>‘나홀로 맞는 죽음’ 대화모임</b>아름다운재단에 ‘1인가구 나의 죽음, 떠올려본 적 있나요?’라는 글로 실린 것으로 보입니다. 디-톡스 글에 링크를 달았습니다.</li>
+<li><b>토끼풀 인터뷰 사진</b>오마이뉴스 기사 두 건에 실린 사진 네 장을 모두 넣었습니다.</li>
+<li><b>수원대학보 홈페이지</b>주소를 찾아 <a href="v12/news/2026-09-29-c8dc66/">글</a>에 링크와 첫 화면을 넣었습니다.</li>
+<li><b>박소은 공연 두 건</b>8월 30일은 웨스트브릿지, 12월 21일은 현대카드 언더스테이지입니다. 공연 이름도 넣었습니다.</li>
+<li><b>연구 두 편의 제목</b>최근 2주 안에 만든 파일이 드라이브에 없었습니다. 가장 최근 것이 12월 10일에 고친 문서라 제목은 그대로 두었습니다.</li>
+</ul>
+
+<h2 id="differ">적어 주신 것과 자료가 다른 것</h2>
+<ul class="dots">
+<li><b>공룡·곤충 체험전</b>적어 주신 대로 2016년 6~7월로 실었습니다. 다만 일하시는 사진과 초대권은 모두 2015년 것입니다. 2015년이 맞으면 알려 주세요.</li>
+<li><b>전체학생총회 자유발언</b>기억이 없다고 하셨지만 2019년 3월 27일에 “전총에서 즉석으로 한 자유발언”이라고 쓰신 글이 있어 남겨 두었습니다.</li>
+<li><b>의류 피팅 사진</b>“사진이 없어”라고 하셨는데 드라이브에서 그날 찍으신 네 장을 찾아 <a href="v12/news/2024-07-12-d5b681/">글</a>의 표지와 본문에 넣었습니다. 싣지 말라는 뜻이었으면 빼겠습니다.</li>
+</ul>
+
+<p class="foot"><a href="./">← 12차 시안 안내 첫 쪽</a></p>
+</main>
+</body>
+</html>
