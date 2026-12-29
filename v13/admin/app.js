@@ -1214,7 +1214,7 @@ async function viewRecords() {
     count.textContent = hits.length ? `${hits.length}건` : '0건. 맞는 기록이 없습니다. 찾는 말이나 조건을 바꿔 보세요.';
     list.replaceChildren(...hits.slice(0, f.n).map(({ data: r }) => h('li', { class: 'rec-row' }, h('a', { class: 'item', href: '#record/' + r.id },
       h('span', { class: 'm', text: `${dot(r.date)} · ${r.kind || ''} · ${r.org || ''}` }),
-      h('span', { class: 't' }, r.title || '(제목 없음)', r.hidden ? h('span', { class: 'tag hid', text: r.deleted_at ? '삭제함' : '숨김' }) : null)), r.hidden && !r.deleted_at ? null : deleteBtn(r))));
+      h('span', { class: 't' }, r.title || '(제목 없음)', r.hidden ? h('span', { class: 'tag hid', text: r.deleted_at ? '삭제함' : '숨김' }) : null)), deleteBtn(r))));
     more.hidden = hits.length <= f.n;
   };
   more.addEventListener('click', () => { f.n += 40; draw(); });
@@ -1273,7 +1273,7 @@ function deletedNotice(r, on, res) {
   return box;
 }
 const afterDelete = (r, on, hash = null) => res => { idle(); S.flash = deletedNotice(r, on, res); if (hash && location.hash.slice(1) !== hash) go(hash); else reroute(); };
-const deleteBtn = r => r.deleted_at
+const deleteBtn = r => r.hidden
   ? h('button', { class: 'btn small ghost', type: 'button', 'aria-label': `${r.title} 되살리기`, text: '되살리기', onclick: e => setDeleted(r, false, e.currentTarget, afterDelete(r, false)) })
   : h('button', { class: 'btn small ghost', type: 'button', 'aria-label': `${r.title} 삭제`, text: '삭제', onclick: e => setDeleted(r, true, e.currentTarget, afterDelete(r, true)) });
 async function purgeRecord(rec, btn) {
@@ -1302,9 +1302,28 @@ async function viewDeleted() {
   const old = d.records.filter(r => r.data.hidden && !r.data.deleted_at).length;
   show(back('records', '소식'), h('div', { class: 'head' }, h('h1', { text: '삭제한 글' })),
     h('p', { class: 'muted', text: '삭제한 글은 사이트에 나오지 않습니다. 되살리면 전과 같은 자리에 다시 실립니다.' }),
+    DEMO ? h('label', { class: 'note' }, '이전에 내린 글 검토하기 · 별도로 받은 소식-복구.json을 선택하세요. 이 탭에서만 열립니다. ',
+      h('input', { type: 'file', accept: '.json', onchange: async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const items = JSON.parse(await file.text());
+          if (!Array.isArray(items) || !items.length || items.some(r =>
+            r.hidden !== true || typeof r.title !== 'string' ||
+            !/^\d{4}-[a-z0-9-]+$/.test(r.id) || !/^\d{4}-\d\d(-\d\d)?$/.test(r.date))) throw Error();
+          const seen = new Set(demoBase.records.map(r => r.data.id));
+          for (const r of items) {
+            if (seen.has(r.id)) continue;
+            seen.add(r.id);
+            demoBase.records.push({ path: 'content/records/' + r.date.slice(0,4) + '/' + r.id + '.json', sha: null, data: r });
+          }
+          S.data.stale = true;
+          reroute();
+        } catch { e.target.value = ''; alert('소식 복구 파일을 확인해 주세요.'); }
+      } })) : null,
     list.length ? h('ul', { class: 'list' }, list.map(rec => h('li', { class: 'rec-row' }, h('a', { class: 'item', href: '#record/' + rec.data.id }, h('span', { class: 'm', text: `${dot(rec.data.date)} · ${rec.data.kind || ''} · ${dot(rec.data.deleted_at)} 삭제` }), h('span', { class: 't', text: rec.data.title || '(제목 없음)' })),
       h('span', { class: 'row' }, deleteBtn(rec.data), isAdmin() ? h('button', { class: 'btn small bad', type: 'button', 'aria-label': `${rec.data.title} 완전히 지우기`, text: '완전히 지우기', onclick: e => purgeRecord(rec, e.currentTarget) }) : null)))) : h('p', { text: '삭제한 글이 없습니다.' }),
-    old ? h('p', { class: 'small muted' }, `삭제 단추가 생기기 전부터 숨겨 둔 기록 ${old}건은 여기에 없습니다. `, h('a', { class: 'tap-link', href: '#records', text: '소식에서 찾기', onclick: () => { S.filter = { ...S.filter, show: 'hidden', n: 40 }; } })) : null);
+    old ? h('p', { class: 'small muted' }, `전부터 숨긴 글 ${old}건도 소식에서 열어 보고 되살릴 수 있습니다. `, h('a', { class: 'tap-link', href: '#records', text: '소식에서 찾기', onclick: () => { S.filter = { ...S.filter, show: 'hidden', n: 40 }; } })) : null);
 }
 // 공개 게시글의 '삭제' 단추가 여는 화면. 바로 지우지 않고 제목을 보이고 묻는다
 async function viewDelete(id) {
@@ -1313,7 +1332,7 @@ async function viewDelete(id) {
   if (S.view !== here || !d) return;
   const r = d.records.find(x => x.data.id === id)?.data;
   if (!r) { show(back('records', '소식'), problemsBox('글을 찾지 못했습니다: ' + id)); return; }
-  const btn = r.hidden && !r.deleted_at ? null : deleteBtn(r);
+  const btn = deleteBtn(r);
   show(back('records', '소식'), h('div', { class: 'head' }, h('h1', { text: r.deleted_at ? '삭제한 글입니다' : r.hidden ? '숨긴 글입니다' : '글 삭제' })), h('p', {}, h('b', { text: r.title }), ` · ${dot(r.date)} · ${r.kind || ''}`),
     r.hidden ? null : h('p', { class: 'muted', text: '삭제하면 사이트와 소식 목록에서 내려가고, "삭제한 글"에서 되살릴 수 있습니다.' }), row(btn, h('a', { class: 'btn small ghost', href: '#record/' + id, text: '글 고치기' })));
   if (btn && !r.hidden) S.jump = () => btn.click();
@@ -2259,7 +2278,7 @@ function recordForm(rec, opts = {}) {
     !rec && !branch ? draftStarter(d, { orgNames, alive }) : null,
     opts.draft ? evidenceBox(opts.draft, r) : null,
     rec?.old_body_broken ? h('p', { class: 'note bad-note', role: 'status', text: rec.old_body_broken }) : null,
-    rec && r.hidden ? h('div', { class: 'note' }, h('p', { text: r.deleted_at ? `${dot(r.deleted_at)}에 삭제한 글입니다. 사이트에는 보이지 않습니다.` : '숨긴 기록입니다. 사이트에는 보이지 않습니다.' }), base.deleted_at && !branch ? deleteBtn(base) : null) : null,
+    rec && r.hidden ? h('div', { class: 'note' }, h('p', { text: r.deleted_at ? `${dot(r.deleted_at)}에 삭제한 글입니다. 사이트에는 보이지 않습니다.` : '숨긴 기록입니다. 사이트에는 보이지 않습니다.' }), base.hidden && !branch ? deleteBtn(base) : null) : null,
     errBox, formEl,
     rec && !branch ? historyBox(rec.path, { current: () => repo.data, sha: () => repo.sha, ...saver.revertHooks }) : null,
     rec && !branch && !base.hidden ? h('section', { class: 'box del-box' }, h('h2', { text: '글 삭제' }), h('p', { class: 'small muted', text: '사이트와 소식 목록에서 내립니다. "삭제한 글"에서 되살릴 수 있습니다.' }), h('button', { class: 'btn small bad', type: 'button', text: '이 글 삭제', onclick: e => setDeleted(base, true, e.currentTarget, afterDelete(base, true, 'deleted')) })) : null,

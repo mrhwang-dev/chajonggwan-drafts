@@ -382,29 +382,17 @@
     return true;
   };
   // 접어 둔 것을 모두 편다: 화면에서 바로 고치기 전, 뒤로 가기로 돌아왔을 때
-  const settle = () => { $$('.wait, .go').forEach(el => { unfold(el); el.k?.(); }); pics.forEach(plain); pics = []; };
-  // 스토리 사진(13차): 덮개가 걷히고 흑백에서 제 색이 된다. 이미 화면에 있거나 지나친 사진은 건드리지 않는다
-  let pics = [];
-  const plain = p => { p.el.classList.remove('dev'); p.el.style.removeProperty('--r'); p.el.style.removeProperty('--s'); };
-  // 사진 가운데가 화면의 [위치, 채도]. 0이 위, 1이 아래
-  const TONE = [[1, .1], [.75, .4], [.6, .75], [.5, 1]];
-  const tone = y => {
-    if (y >= 1) return .1;
-    for (let i = 1; i < TONE.length; i++) {
-      const [a, sa] = TONE[i - 1], [b, sb] = TONE[i];
-      if (y >= b) return sa + (sb - sa) * (a - y) / (a - b);
-    }
-    return 1;
-  };
+  const settle = () => { $$('.wait, .go').forEach(el => { unfold(el); el.k?.(); }); };
   function initMotion(root) {
-    const mis = $('.mis', root), now = $('.nowl', root), map = $('.story .cmap', root), last = $('.last', root);
+    const mis = $('.mis', root), now = $('.nowl', root), map = $('.cmap', root), last = $('.last', root);
     if (mis) hold(mis, $$('b', mis), false); // 글은 그대로 있고 밑칠만 다시 그으므로 첫 화면에 걸쳐 있어도 된다
     if (now) hold(now, $$('.nowg', now));
     if (map) hold(map, $$('.cm-s', map));
     $('.tl', root)?.classList.add('live');
-    if (reveal && !still.matches) for (const el of $$('.tl .story-pics figure', root)) {
-      const b = el.getBoundingClientRect();
-      if (b.height && b.top >= innerHeight) { el.classList.add('dev'); pics.push({ el, r: 0, s: .1, t: 0 }); }
+    for (const el of $$('.nt, .cards > li:nth-child(-n+36), .pg2, .org, .stg', root)) {
+      if (!el.closest('.tl') && hold(el, [])) {
+        el.classList.add('rise');
+      }
     }
     if (last && !last.children.length) {
       const text = last.textContent, words = text.split(' ');
@@ -422,7 +410,7 @@
   }
   // 읽은 정도, 지금 읽는 장, 첫 화면 사진: 스크롤 한 번에 한 번만 셈한다
   const read = $('[data-read]'), drift = !CSS.supports('animation-timeline: scroll()');
-  let tick = 0, prev = 0;
+  let tick = 0;
   const onScroll = now => {
     tick = 0;
     const y = Math.max(0, scrollY), max = root.scrollHeight - innerHeight;
@@ -430,32 +418,10 @@
     // 머리와 아래 단추에 가린 곳을 뺀, 실제로 보이는 높이. 연도(장 위에서 54px)가 그 가운데에 닿으면 그 장을 읽는 것으로 본다
     const top = $('header.top')?.offsetHeight || 0, d = $('.dock')?.getBoundingClientRect();
     const bottom = d && d.height && d.width > innerWidth * .9 ? d.top : innerHeight, h = bottom - top;
-    const chs = $$('.ch'), tops = chs.map(c => c.getBoundingClientRect().top), boxes = pics.map(p => p.el.getBoundingClientRect());
+    const chs = $$('.ch'), tops = chs.map(c => c.getBoundingClientRect().top);
     let cur = -1;
     tops.forEach((v, i) => { if (v + 54 <= top + h * .5) cur = i; });
     chs.forEach((c, i) => { c.classList.toggle('past', i < cur); c.classList.toggle('here', i === cur); });
-    // 지난 화면 이후의 시간으로 따라붙어, 화면 주사율이 달라도 빠르기가 같다
-    const k = 1 - Math.exp(-Math.min(64, now - prev || 16) / 90);
-    let busy = false;
-    prev = now;
-    pics = pics.filter((p, i) => {
-      const b = boxes[i];
-      if (b.top > bottom + 40) return true; // 아직 화면 아래
-      const side = b.left > p.el.parentNode.getBoundingClientRect().left + 40 ? .05 : 0; // 나란한 사진은 오른쪽이 살짝 늦다
-      const passed = b.bottom < top; // 목차로 건너뛰어 지나친 사진
-      const s = Math.max(p.s, tone((b.top + b.height / 2 - top) / h + side)); // 드러난 만큼은 되돌리지 않는다
-      // 걷히기는 시작하면 끝까지 간다. 스크롤을 멈춰도 잘린 채 남지 않는다
-      if (!p.t && bottom - b.top > Math.min(b.height, h) * (.34 + side * 2)) p.t = now;
-      const q = p.t ? Math.min(1, (now - p.t) / 1000) : 0;
-      p.r = 1 - (1 - q) ** 3 * (1 + 3 * q);
-      p.s += (s - p.s) * k;
-      if (passed || still.matches || (p.r > .998 && p.s > .998)) { plain(p); return false; }
-      if ((p.t && p.r < 1) || s - p.s > .001) busy = true;
-      p.el.style.setProperty('--r', p.r.toFixed(4));
-      p.el.style.setProperty('--s', p.s.toFixed(4));
-      return true;
-    });
-    if (busy) ask(); else prev = 0;
     // 스크롤에 맞춘 CSS 애니메이션이 없는 브라우저에서만 사진을 직접 옮긴다(움직이는 폭은 site.css의 drift와 같다)
     const pic = drift && !still.matches && $('.hero-img');
     if (pic) pic.style.transform = `translate3d(0, ${Math.min(y, 1000) * .14}px, 0)`;

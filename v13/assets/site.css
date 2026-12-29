@@ -934,10 +934,8 @@ html:not(.js) .topics { display: none; }
   .wd { display: inline-block; }
   .last.wait .wd { opacity: 0; }
   .last.go .wd { transition: opacity 1.4s ease; transition-delay: calc(var(--i, 0) * .28s); }
-  /* 스토리 사진: 덮개(--r)가 위에서 아래로 걷히고, 화면 가운데로 올수록 흑백에서 제 색(--s)이 된다. .dev는 site.js가 아직 안 본 사진에만 붙이고 다 되면 뗀다 */
-  .dev { position: relative; overflow: hidden; background: var(--surface); }
-  .dev img { filter: saturate(var(--s, .1)) contrast(calc(.86 + .14 * var(--s, .1))); transform: scale(calc(1.08 - .08 * var(--r, 0))); }
-  .dev::after { content: ""; position: absolute; inset: -1px; background: var(--surface); transform: scaleY(calc(1 - var(--r, 0))); transform-origin: 50% 0; pointer-events: none; }
+  .rise.wait:not(:focus-within) { opacity: 0; transform: translateY(12px); }
+  .rise.go { transition: opacity .55s, transform .65s var(--ease); }
   /* 첫 화면 사진은 1,000px 내려가는 동안 140px 덜 따라간다. 위쪽 틈은 늘 이미 지나간 자리라 보이지 않는다 */
   @supports (animation-timeline: scroll()) {
     .hero-img { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 1000px; }
